@@ -14,7 +14,7 @@ const subject: Subject = {
   slug: 'kognitive-psychologie',
   title: 'Kognitive Psychologie',
   description:
-    'Einführung & Reaktionszeitmethoden (Donders, Sternberg), Wahrnehmung (Sehbahn, Gestalt, Objekterkennung, SDT), mentale Vorstellungen (Rotation, Imagery Debate, V1), Aufmerksamkeit (Filter, Dämpfung, Perceptual Load, Spatial Cueing, visuelle Suche, Merkmals-Integrations-Theorie).',
+    'Einführung & Reaktionszeitmethoden (Donders, Sternberg), Wahrnehmung (Sehbahn, Gestalt, Objekterkennung, SDT), mentale Vorstellungen (Rotation, Imagery Debate, V1), Aufmerksamkeit (Filter, Dämpfung, Perceptual Load, Spatial Cueing, visuelle Suche, Merkmals-Integrations-Theorie, illusorische Verbindungen, Dual-Pfad-Modell).',
   accent: '#a855f7',
   custom: 'kognitiv',
   sections: chapters.map((c) => ({ id: c.id, title: `${c.nr} · ${c.short}` })),

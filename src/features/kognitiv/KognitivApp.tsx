@@ -7,6 +7,7 @@ import { Overview, type Tab } from './components/Overview';
 import { ChapterView } from './components/ChapterView';
 import { QuizView } from './components/QuizView';
 import { ControlQuestions, Flashcards, Pitfalls } from './components/Study';
+import { StudyMemory } from './components/StudyMemory';
 import '../entwicklung/entwicklung.css';
 import '../persoenlichkeit/persoenlichkeit.css';
 import './kognitiv.css';
@@ -15,6 +16,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'start', label: 'Übersicht' },
   { id: 'kapitel', label: 'Kapitel' },
   { id: 'karten', label: 'Karteikarten' },
+  { id: 'memory', label: 'Studien-Memory' },
   { id: 'fallen', label: 'Stolperfallen' },
   { id: 'fragen', label: 'Kontrollfragen' },
   { id: 'quiz', label: 'Quiz' },
@@ -82,6 +84,7 @@ export default function KognitivApp({ progressKey }: { progressKey: string }) {
         />
       )}
       {tab === 'karten' && <Flashcards />}
+      {tab === 'memory' && <StudyMemory />}
       {tab === 'fallen' && <Pitfalls />}
       {tab === 'fragen' && <ControlQuestions />}
       {tab === 'quiz' && <QuizView onFullRun={(s) => recordQuiz(progressKey, s)} />}

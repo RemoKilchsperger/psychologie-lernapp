@@ -1003,3 +1003,517 @@ export function Effizienz() {
     </Shell>
   );
 }
+
+/* ══════════════ Exkurs: Illusorische Verbindungen – Selbstversuch ══════════════ */
+
+type Shape = 'Dreieck' | 'Kreis' | 'Quadrat';
+const SHAPES: Shape[] = ['Dreieck', 'Kreis', 'Quadrat'];
+const IC_COLORS: Record<string, string> = {
+  rot: '#dc2626',
+  blau: '#2563eb',
+  grün: '#16a34a',
+  gelb: '#eab308',
+  braun: '#92400e',
+  rosa: '#f472b6',
+};
+const IC_NAMES = Object.keys(IC_COLORS);
+
+interface IcItem {
+  shape: Shape;
+  color: string;
+}
+interface IcTrial {
+  items: IcItem[];
+  digits: [number, number];
+  probe: Shape;
+  options: string[];
+  absent: string;
+}
+type IcStage = 'fix' | 'show' | 'mask' | 'digits' | 'color' | 'fb';
+type IcMode = 'ziffern' | 'formen';
+type IcKind = 'korrekt' | 'illusorisch' | 'nicht gezeigt';
+
+function makeIcTrial(): IcTrial {
+  const cols = shuffle(IC_NAMES);
+  const items = shuffle(SHAPES).map((shape, k) => ({ shape, color: cols[k] }));
+  const absent = cols[3];
+  const [d1, d2] = shuffle([2, 3, 4, 5, 6, 7, 8, 9]);
+  const probe = SHAPES[Math.floor(Math.random() * 3)];
+  return { items, digits: [d1, d2], probe, absent, options: shuffle([...items.map((it) => it.color), absent]) };
+}
+
+function IcShape({ shape, color, x, y, s = 1 }: { shape: Shape; color: string; x: number; y: number; s?: number }) {
+  const r = 15 * s;
+  if (shape === 'Kreis') return <circle cx={x} cy={y} r={r} fill="none" stroke={color} strokeWidth={6 * s} />;
+  if (shape === 'Quadrat') return <rect x={x - r} y={y - r} width={2 * r} height={2 * r} fill={color} />;
+  return <path d={`M ${x} ${y - r * 1.15} L ${x + r * 1.15} ${y + r} L ${x - r * 1.15} ${y + r} Z`} fill={color} />;
+}
+
+/** Maske: viele überlagerte Formen in allen Farben */
+function IcMask() {
+  const parts = useMemo(
+    () =>
+      Array.from({ length: 26 }, () => ({
+        shape: SHAPES[Math.floor(Math.random() * 3)],
+        color: IC_COLORS[IC_NAMES[Math.floor(Math.random() * IC_NAMES.length)]],
+        x: 20 + Math.random() * 280,
+        y: 18 + Math.random() * 84,
+        s: 0.5 + Math.random() * 0.6,
+      })),
+    [],
+  );
+  return (
+    <>
+      {parts.map((p, k) => (
+        <IcShape key={k} {...p} />
+      ))}
+    </>
+  );
+}
+
+const IC_N = 8;
+
+export function Illusorisch() {
+  const [mode, setMode] = useState<IcMode>('ziffern');
+  const [trial, setTrial] = useState<IcTrial | null>(null);
+  const [n, setN] = useState(0);
+  const [stage, setStage] = useState<IcStage>('fix');
+  const [picked, setPicked] = useState<number[]>([]);
+  const [last, setLast] = useState<{ kind: IcKind; color: string; digitsOk: boolean | null } | null>(null);
+  const [res, setRes] = useState<{ kind: IcKind; digitsOk: boolean | null }[]>([]);
+  const [maskKey, setMaskKey] = useState(0);
+  const done = res.length >= IC_N && !trial;
+
+  useEffect(() => {
+    if (!trial) return;
+    let id: number | undefined;
+    if (stage === 'fix') id = window.setTimeout(() => setStage('show'), 600);
+    else if (stage === 'show') id = window.setTimeout(() => setStage('mask'), 200);
+    else if (stage === 'mask') id = window.setTimeout(() => setStage(mode === 'ziffern' ? 'digits' : 'color'), 400);
+    return () => window.clearTimeout(id);
+  }, [trial, stage, mode]);
+
+  const next = (count: number) => {
+    if (count >= IC_N) {
+      setTrial(null);
+      return;
+    }
+    setTrial(makeIcTrial());
+    setN(count + 1);
+    setPicked([]);
+    setLast(null);
+    setMaskKey((k) => k + 1);
+    setStage('fix');
+  };
+
+  const start = () => {
+    setRes([]);
+    next(0);
+  };
+
+  const pickDigit = (d: number) => setPicked((p) => (p.includes(d) || p.length >= 2 ? p : [...p, d]));
+
+  useEffect(() => {
+    if (stage === 'digits' && picked.length === 2) setStage('color');
+  }, [stage, picked]);
+
+  const pickColor = (c: string) => {
+    if (!trial) return;
+    const truth = trial.items.find((it) => it.shape === trial.probe)!.color;
+    const kind: IcKind = c === truth ? 'korrekt' : c === trial.absent ? 'nicht gezeigt' : 'illusorisch';
+    const digitsOk = mode === 'ziffern' ? picked.length === 2 && picked.every((d) => trial.digits.includes(d)) : null;
+    setLast({ kind, color: c, digitsOk });
+    setRes((r) => [...r, { kind, digitsOk }]);
+    setStage('fb');
+  };
+
+  const count = (k: IcKind) => res.filter((r) => r.kind === k).length;
+  const digitTrials = res.filter((r) => r.digitsOk !== null);
+  const kinds: [IcKind, string][] = [
+    ['korrekt', 'var(--ew-s3)'],
+    ['illusorisch', 'var(--ew-s2)'],
+    ['nicht gezeigt', 'var(--muted)'],
+  ];
+  const xs = [100, 160, 220];
+
+  const display = (t: IcTrial) => (
+    <>
+      <text x={34} y={72} className="kg-ic-digit">
+        {t.digits[0]}
+      </text>
+      <text x={286} y={72} className="kg-ic-digit">
+        {t.digits[1]}
+      </text>
+      {t.items.map((it, k) => (
+        <IcShape key={it.shape} shape={it.shape} color={IC_COLORS[it.color]} x={xs[k]} y={60} />
+      ))}
+    </>
+  );
+
+  return (
+    <Shell
+      title="Selbstversuch: Illusorische Verbindungen (Treisman & Schmidt, 1982)"
+      note="Exkurs (F. 31–32; LB S. 62). Kurz gezeigt werden zwei schwarze Ziffern und drei farbige Formen, danach eine Maske. Gezählt wird, welche Farbe du der abgefragten Form zuschreibst: **korrekt**, **illusorisch** (Farbe einer anderen Form im Bild) oder **nicht gezeigt**. Reines Raten ergäbe illusorisch : nicht gezeigt ≈ 2 : 1."
+    >
+      {!trial && !done ? (
+        <div className="pk-detail">
+          <Seg
+            label="Aufgabe"
+            value={mode}
+            onChange={setMode}
+            options={[
+              ['ziffern', 'Aufmerksamkeit auf den Ziffern'],
+              ['formen', 'Aufmerksamkeit auf den Formen'],
+            ]}
+          />
+          <p>
+            {mode === 'ziffern' ? (
+              <>
+                <strong>Hauptaufgabe wie bei Treisman & Schmidt:</strong> Merke dir die <strong>zwei schwarzen Ziffern</strong> am Rand. Erst danach wird
+                zusätzlich nach der Farbe einer Form gefragt.
+              </>
+            ) : (
+              <>
+                <strong>Vergleichsbedingung:</strong> Keine Ziffernaufgabe – achte ganz auf die <strong>Formen und ihre Farben</strong>.
+              </>
+            )}{' '}
+            Das Bild erscheint nur <strong>200 ms</strong>.
+          </p>
+          <button className="btn small" onClick={start}>
+            Versuch starten ({IC_N} Durchgänge)
+          </button>
+        </div>
+      ) : trial ? (
+        <div className="kg-stroop">
+          <div className="muted small">
+            Durchgang {n} / {IC_N} · {mode === 'ziffern' ? 'Ziffern merken!' : 'auf die Formen achten'}
+          </div>
+          <div className="kg-ic-stage">
+            <svg viewBox="0 0 320 120" aria-label="Darbietung">
+              {stage === 'fix' && (
+                <text x={160} y={70} className="kg-search-fix">
+                  +
+                </text>
+              )}
+              {stage === 'show' && display(trial)}
+              {stage === 'mask' && <IcMask key={maskKey} />}
+              {stage === 'fb' && display(trial)}
+            </svg>
+          </div>
+          {stage === 'digits' && (
+            <div className="pk-detail">
+              <p className="small">
+                <strong>Hauptaufgabe:</strong> Welche zwei Ziffern waren es? ({picked.length}/2)
+              </p>
+              <div className="kg-ic-digits">
+                {[2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
+                  <button key={d} className={'btn small' + (picked.includes(d) ? '' : ' ghost')} onClick={() => pickDigit(d)}>
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {stage === 'color' && (
+            <div className="pk-detail">
+              <p className="small">
+                Welche Farbe hatte das <strong>{trial.probe}</strong>?
+              </p>
+              <div className="kg-ic-colors">
+                {trial.options.map((c) => (
+                  <button key={c} className="btn ghost small" onClick={() => pickColor(c)}>
+                    <span className="kg-ic-swatch" style={{ background: IC_COLORS[c] }} /> {c}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {stage === 'fb' && last && (
+            <div className="pk-detail">
+              <p className="small">
+                {last.digitsOk !== null && (
+                  <>
+                    Ziffern:{' '}
+                    <span className={'kg-fb ' + (last.digitsOk ? 'ok' : 'bad')}>{last.digitsOk ? 'richtig' : `falsch (${trial.digits.join(' und ')})`}</span> ·{' '}
+                  </>
+                )}
+                Farbe «{last.color}» →{' '}
+                <span className={'kg-fb ' + (last.kind === 'korrekt' ? 'ok' : 'bad')}>
+                  {last.kind === 'korrekt'
+                    ? 'korrekt gebunden'
+                    : last.kind === 'illusorisch'
+                      ? 'illusorische Verbindung – die Farbe war da, aber an einer anderen Form'
+                      : 'diese Farbe kam gar nicht vor'}
+                </span>
+              </p>
+              <button className="btn small" onClick={() => next(n)}>
+                {n >= IC_N ? 'Auswertung' : 'Weiter'}
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="pk-detail">
+          <h4>Dein Ergebnis ({mode === 'ziffern' ? 'Aufmerksamkeit auf den Ziffern' : 'Aufmerksamkeit auf den Formen'})</h4>
+          {kinds.map(([k, col]) => (
+            <div key={k} className="ew-bar-row">
+              <span>{k}</span>
+              <span className="ew-bar-track">
+                <span className="ew-bar-fill" style={{ width: `${(count(k) / IC_N) * 100}%`, background: col }} />
+              </span>
+              <span className="ew-bar-value">
+                {count(k)} / {IC_N}
+              </span>
+            </div>
+          ))}
+          {digitTrials.length > 0 && (
+            <p className="small pk-mt">
+              Ziffern richtig: {digitTrials.filter((r) => r.digitsOk).length} / {digitTrials.length}
+            </p>
+          )}
+          <p className="small">
+            <Rich
+              text={
+                count('illusorisch') > count('nicht gezeigt')
+              ? 'Du hast öfter Farben **aus dem Bild** falsch zugeordnet als Farben erfunden: Die **Merkmale** waren erfasst, nur ihre **Bindung** fehlte.'
+              : count('korrekt') >= IC_N - 1
+                ? 'Fast alles korrekt gebunden – mit Aufmerksamkeit auf den Formen gelingt die Bindung meist.'
+                    : 'Bei nur 8 Durchgängen schwanken die Werte stark – probier es nochmals.'
+              }
+            />{' '}
+            Treisman & Schmidt fanden illusorische Verbindungen <strong>fast so häufig wie korrekte</strong>, wenn die Aufmerksamkeit auf den Ziffern lag → korrekte
+            Bindung braucht Aufmerksamkeit, stützt die FIT. (LB S. 62)
+          </p>
+          <div className="ew-chiprow">
+            <button className="btn small" onClick={start}>
+              Nochmals
+            </button>
+            <button className="btn ghost small" onClick={() => setRes([])}>
+              Bedingung wechseln
+            </button>
+          </div>
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+/* ══════════════ Exkurs: vor, während, nach der Aufmerksamkeit ══════════════ */
+
+type ProtoState = 'vor' | 'waehrend' | 'nach';
+const PROTO_TEXT: Record<ProtoState, { head: string; quote: string; text: string }> = {
+  vor: {
+    head: 'Vor der Aufmerksamkeit: Proto-Objekt',
+    quote: '«Ich bin ein oranges, blaues, vertikales, horizontales Ding!»',
+    text: 'Ein **loses Bündel von Merkmalen** (proto-object): Alle Merkmale sind vorhanden, aber **nicht verbunden** – welche Farbe zu welcher Orientierung gehört, ist offen. (F. 33) [Ergänzung] Begriff aus **Rensinks Kohärenztheorie**: Proto-Objekte entstehen schnell und **parallel** über das ganze Gesichtsfeld.',
+  },
+  waehrend: {
+    head: 'Während der Aufmerksamkeit: gebundenes Objekt',
+    quote: '«Ich bin ein PLUS mit blauen, horizontalen und orangen, vertikalen Regionen.»',
+    text: 'Die Aufmerksamkeit **bündelt** die Merkmale zu einem **erkennbaren Objekt**: Orange gehört zu **vertikal**, Blau zu **horizontal**. (F. 34; LB S. 63)',
+  },
+  nach: {
+    head: 'Nach der Aufmerksamkeit: Zerfall?',
+    quote: '«… wieder ein oranges, blaues, vertikales, horizontales Ding?»',
+    text: 'Zerfällt das Objekt in seine **einzelnen Merkmale**, sobald die Aufmerksamkeit weiterzieht? Folienbeispiel «Dancing chickens» (F. 35). [Ergänzung] **Wolfe («post-attentive vision»):** Die Repräsentation gleicht danach wieder der präattentiven – die **Bindung hält nur, solange die Aufmerksamkeit auf dem Objekt liegt**.',
+  },
+};
+
+export function ProtoObjekt() {
+  const [st, setSt] = useState<ProtoState>('vor');
+  const bound = st === 'waehrend';
+  const t = PROTO_TEXT[st];
+  const chips: { label: string; x: number; y: number; bx: number; by: number; col: string }[] = [
+    { label: 'orange', x: 250, y: 34, bx: 275, by: 62, col: '#f97316' },
+    { label: 'vertikal', x: 330, y: 50, bx: 275, by: 62, col: '#52525b' },
+    { label: 'blau', x: 262, y: 150, bx: 285, by: 128, col: '#2563eb' },
+    { label: 'horizontal', x: 340, y: 132, bx: 285, by: 128, col: '#52525b' },
+  ];
+  return (
+    <Shell title="Interaktiv: Proto-Objekt – vor, während, nach der Aufmerksamkeit" note="Exkurs (F. 33–35). Schematisch nach Abb. 24: dasselbe Kreuz in drei Phasen.">
+      <Seg
+        label="Phase"
+        value={st}
+        onChange={setSt}
+        options={[
+          ['vor', '1 · vorher'],
+          ['waehrend', '2 · während'],
+          ['nach', '3 · nachher'],
+        ]}
+      />
+      <svg viewBox="0 0 420 190" className="pk-svg kg-proto" role="img" aria-label={t.head}>
+        <circle cx={st === 'nach' ? 175 : 95} cy={st === 'nach' ? 40 : 95} r={bound ? 72 : 26} className={'kg-proto-spot' + (st === 'vor' ? ' off' : '')} />
+        {st === 'nach' && (
+          <text x={175} y={44} className="pk-t s kg-proto-mid">
+            anderswo
+          </text>
+        )}
+        <g className={'kg-proto-cross' + (bound ? ' bound' : '')}>
+          <rect x={83} y={45} width={24} height={100} fill="#f97316" />
+          <rect x={45} y={83} width={100} height={24} fill="#2563eb" />
+          <rect x={83} y={83} width={24} height={24} fill="#18181b" />
+        </g>
+        {bound ? (
+          <>
+            <line x1={107} y1={60} x2={240} y2={50} className="kg-proto-link" />
+            <line x1={145} y1={95} x2={240} y2={140} className="kg-proto-link" />
+            <rect x={240} y={30} width={170} height={40} rx={8} className="kg-proto-box" />
+            <text x={325} y={55} className="pk-t kg-proto-mid">
+              orange + vertikal
+            </text>
+            <rect x={240} y={120} width={170} height={40} rx={8} className="kg-proto-box" />
+            <text x={325} y={145} className="pk-t kg-proto-mid">
+              blau + horizontal
+            </text>
+            <text x={325} y={98} className="pk-t kg-proto-mid kg-proto-plus">
+              = «PLUS»
+            </text>
+          </>
+        ) : (
+          chips.map((c, k) => (
+            <g key={c.label} className="kg-proto-chip" style={{ transform: `translate(${(k % 2 ? 1 : -1) * 6}px, ${(k < 2 ? -1 : 1) * 4}px)` }}>
+              <rect x={c.x - 38} y={c.y - 14} width={76} height={26} rx={13} className="kg-proto-box loose" />
+              <text x={c.x} y={c.y + 4} className="pk-t s b kg-proto-mid" style={{ fill: c.col }}>
+                {c.label}
+              </text>
+            </g>
+          ))
+        )}
+      </svg>
+      <div className="pk-detail">
+        <strong>{t.head}</strong>
+        <p className="small">
+          <em>{t.quote}</em>
+        </p>
+        <p className="small">
+          <Rich text={t.text} />
+        </p>
+      </div>
+    </Shell>
+  );
+}
+
+/* ══════════════ Exkurs: Dual-Pfad-Modell (Wolfe et al., 2011) ══════════════ */
+
+type DpNode = 'early' | 'selektiv' | 'flaschenhals' | 'merkmal' | 'bindung' | 'nonselektiv' | 'szene';
+const DP_INFO: Record<DpNode, { title: string; text: string; bezug?: string }> = {
+  early: { title: '(a) Early vision – frühes Sehen', text: '**Parallele** Verarbeitung des **ganzen Bildes**. Von hier zweigen beide Pfade ab. (F. 42)' },
+  selektiv: {
+    title: '(b) Selective pathway – selektiver Pfad',
+    text: 'Läuft durch den **Aufmerksamkeits-Flaschenhals**; Kandidatenobjekte werden **einzeln** zur Erkennung ausgewählt ([Ergänzung]) → **Bindung** → Erkennung eines Objekts (z. B. **Wasserhahn**). (F. 42)',
+    bezug: 'Selektiver Pfad ≈ **FIT**: Bindung braucht Aufmerksamkeit (F. 30).',
+  },
+  flaschenhals: {
+    title: 'Attentional bottleneck – Aufmerksamkeits-Flaschenhals',
+    text: '**Kapazitätsbegrenzt** – nur der selektive Pfad muss hier durch. (F. 42)',
+    bezug: 'Derselbe **serielle Flaschenhals**, dem die elementaren Merkmale entkommen (F. 26; LB S. 53).',
+  },
+  merkmal: {
+    title: 'Feature guidance – Merkmalslenkung',
+    text: '**Farbe, Orientierung, Grösse, Tiefe, Bewegung …** steuern, welche Kandidaten den Flaschenhals passieren. (F. 42)',
+    bezug: 'Merkmalslenkung ≈ **elementare Merkmale** (F. 26) und Lenkung 1 (Tomate = rot + rund + gross, F. 37).',
+  },
+  bindung: {
+    title: 'Binding – Bindung',
+    text: 'Erst nach dem Flaschenhals werden die Merkmale **gebunden** → erkanntes Objekt. (F. 42)',
+    bezug: 'Ohne Aufmerksamkeit keine korrekte Bindung → **illusorische Verbindungen** (F. 32).',
+  },
+  nonselektiv: {
+    title: '(c) Nonselective pathway – nicht-selektiver Pfad',
+    text: 'Liefert **direkt die Szene** (Küche) – **ohne Flaschenhals**. [Ergänzung] Er gewinnt Information aus **globalen bzw. statistischen** Eigenschaften der Szene. (F. 42)',
+  },
+  szene: {
+    title: 'Scene guidance – Szenenlenkung',
+    text: 'Von der erkannten Szene wirkt Wissen **zurück auf den selektiven Pfad**: Ein Wasserhahn ist am Spülbecken, nicht an der Decke. (F. 42)',
+    bezug: 'Szenenlenkung ≈ **effiziente Szenensuche**: 4/5 ms/Item (F. 38–39).',
+  },
+};
+
+export function DualPfad() {
+  const [sel, setSel] = useState<DpNode>('early');
+  const [scene, setScene] = useState(true);
+  const info = DP_INFO[sel];
+  const node = (id: DpNode, x: number, y: number, w: number, h: number, label: string[], cls = '') => (
+    <g
+      className={'kg-dp-node ' + cls + (sel === id ? ' on' : '')}
+      role="button"
+      tabIndex={0}
+      aria-label={DP_INFO[id].title}
+      onClick={() => setSel(id)}
+      onKeyDown={keyAct(() => setSel(id))}
+    >
+      <rect x={x} y={y} width={w} height={h} rx={7} />
+      {label.map((l, k) => (
+        <text key={k} x={x + w / 2} y={y + h / 2 + 4 + (k - (label.length - 1) / 2) * 13} className="pk-t s kg-proto-mid">
+          {l}
+        </text>
+      ))}
+    </g>
+  );
+  return (
+    <Shell title="Interaktiv: Dual-Pfad-Modell der Suche in Szenen (Wolfe et al., 2011)" note="Exkurs (F. 42). Schematisch nach Abb. 26 – Baustein anklicken für Erklärung und Bezug zum Hauptstoff. Der Wert ohne Szene stammt aus der Literatur [Ergänzung].">
+      <svg viewBox="0 0 460 250" className="pk-svg kg-dp" role="img" aria-label="Dual-Pfad-Modell">
+        <defs>
+          <marker id="kg-dp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" />
+          </marker>
+        </defs>
+        {/* Pfade */}
+        <path d="M 112 112 C 180 112, 200 40, 330 40" className="kg-dp-path non" onClick={() => setSel('nonselektiv')} />
+        <path d="M 112 128 C 170 128, 160 205, 215 205" className="kg-dp-path sel" onClick={() => setSel('selektiv')} />
+        <line x1={262} y1={205} x2={298} y2={205} className="kg-dp-path sel" />
+        <line x1={358} y1={205} x2={372} y2={205} className="kg-dp-arrow" markerEnd="url(#kg-dp-arr)" />
+        <line x1={238} y1={150} x2={238} y2={190} className="kg-dp-arrow" markerEnd="url(#kg-dp-arr)" />
+        <path d="M 380 62 C 380 120, 300 150, 252 192" className={'kg-dp-arrow scene' + (scene ? '' : ' off')} markerEnd="url(#kg-dp-arr)" />
+        <g className="kg-dp-eye" aria-hidden="true">
+          <ellipse cx={30} cy={120} rx={16} ry={10} />
+          <circle cx={36} cy={120} r={5} />
+        </g>
+        <line x1={46} y1={120} x2={50} y2={120} className="kg-dp-arrow" />
+        {node('early', 50, 95, 62, 50, ['(a) Early', 'vision'])}
+        {node('nonselektiv', 150, 52, 92, 32, ['(c) nicht-', 'selektiver Pfad'], 'blue')}
+        {node('selektiv', 120, 165, 82, 32, ['(b) selektiver', 'Pfad'], 'red')}
+        {node('merkmal', 196, 100, 84, 50, ['Merkmals-', 'lenkung'], 'violet')}
+        {node('flaschenhals', 215, 192, 47, 26, ['▼'], 'red')}
+        {node('bindung', 298, 190, 60, 30, ['Bindung'])}
+        {node('nonselektiv', 330, 16, 100, 46, ['Szene', '«Küche»'], 'blue')}
+        {node('szene', 330, 104, 94, 32, ['Szenenlenkung'], 'violet' + (scene ? '' : ' off'))}
+        <g className="kg-dp-obj">
+          <rect x={374} y={190} width={78} height={30} rx={7} />
+          <text x={413} y={209} className="pk-t s kg-proto-mid">
+            «Wasserhahn»
+          </text>
+        </g>
+        <text x={238} y={236} className="pk-t s kg-proto-mid">
+          Flaschenhals = kapazitätsbegrenzt
+        </text>
+      </svg>
+      <div className="pk-detail">
+        <strong>{info.title}</strong>
+        <p className="small">
+          <Rich text={info.text} />
+        </p>
+        {info.bezug && (
+          <p className="small">
+            <strong>Bezug:</strong> <Rich text={info.bezug} />
+          </p>
+        )}
+      </div>
+      <label className="ew-check">
+        <input type="checkbox" checked={scene} onChange={(e) => setScene(e.target.checked)} /> Szenenlenkung aktiv
+      </label>
+      <p className="small">
+        {scene ? (
+          <>
+            <strong>Mit Szene:</strong> Suche nach beliebigen Objekten ≈ <strong>4–5 ms/Item</strong> – extrem effizient (F. 38).
+          </>
+        ) : (
+          <>
+            <strong>Ohne Szene</strong> (isolierte Objekte): ca. <strong>41–45 ms/Item</strong>. Nur noch die Merkmalslenkung hilft – die «funktionale» Set Size
+            wird nicht verkleinert. <Rich text="[Ergänzung]" />
+          </>
+        )}
+      </p>
+    </Shell>
+  );
+}

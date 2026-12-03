@@ -16,7 +16,7 @@ import {
   TreismanRiley,
   V1Karte,
 } from './Widgets3';
-import { CueSort, Cueing, Effizienz, Fit, Soa, Spotlight, SucheSort, VisuelleSuche } from './Widgets4';
+import { CueSort, Cueing, DualPfad, Effizienz, Fit, Illusorisch, ProtoObjekt, Soa, Spotlight, SucheSort, VisuelleSuche } from './Widgets4';
 
 export function Widget({ id }: { id: WidgetId }) {
   switch (id) {
@@ -84,6 +84,12 @@ export function Widget({ id }: { id: WidgetId }) {
       return <Fit />;
     case 'effizienz':
       return <Effizienz />;
+    case 'illusorisch':
+      return <Illusorisch />;
+    case 'proto-objekt':
+      return <ProtoObjekt />;
+    case 'dual-pfad':
+      return <DualPfad />;
   }
 }
 

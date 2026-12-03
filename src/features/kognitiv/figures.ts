@@ -21,6 +21,10 @@ import suchfunktionen from './img/suchfunktionen.png';
 import fit from './img/fit.png';
 import wolfe from './img/wolfe-szenen.png';
 import wolfeKontrolle from './img/wolfe-kontrolle.png';
+import illusorisch from './img/illusorische-verbindungen.png';
+import protoObjekt from './img/proto-objekt.png';
+import reachspace from './img/reachspace.jpg';
+import dualPfad from './img/dual-pfad.png';
 
 export interface Figure {
   nr: number;
@@ -201,5 +205,36 @@ export const figures: Record<FigureKey, Figure> = {
     caption:
       '(A) Mehr Zielinstanzen → kürzere RT, höhere Trefferquote. (B) Singletons insgesamt langsamer, aber gleiche Steigungen (korrekt abwesend 5, Singletons 4, alle Treffer 7 ms/Item).',
     source: 'Aufm. F. 39',
+  },
+  illusorisch: {
+    nr: 23,
+    src: illusorisch,
+    title: 'Exkurs: Illusorische Verbindungen (Demo)',
+    caption:
+      'Tatsächlich gezeigtes Bild der Demo: Die Aufmerksamkeit liegt auf den Ziffern 6 und 7. Berichtet werden danach oft falsche Farb-Form-Kombinationen (z. B. ein «gelbes Dreieck») – die Merkmale sind erfasst, aber falsch gebunden (Treisman & Schmidt, 1982).',
+    source: 'Aufm. F. 32',
+  },
+  'proto-objekt': {
+    nr: 24,
+    src: protoObjekt,
+    title: 'Exkurs: Proto-Objekt vs. gebundenes Objekt',
+    caption:
+      'Dasselbe Kreuz vor (links) und während (rechts) der Aufmerksamkeit: vorher ein loses Bündel («oranges, blaues, vertikales, horizontales Ding»), mit Aufmerksamkeit ein erkennbares Objekt («PLUS mit blauen, horizontalen und orangen, vertikalen Regionen»).',
+    source: 'Aufm. F. 33–34',
+  },
+  reachspace: {
+    nr: 25,
+    src: reachspace,
+    title: 'Exkurs: Was ist eine Szene?',
+    caption: 'Objekt (Brotlaib) · «reachspace» (Tablett mit Teller und Besteck) · Szene (Küche) · «?» (Boden mit Krümeln – auf der Folie offen gelassen).',
+    source: 'Aufm. F. 40',
+  },
+  'dual-pfad': {
+    nr: 26,
+    src: dualPfad,
+    title: 'Exkurs: Dual-Pfad-Modell der Suche in Szenen (Wolfe et al., 2011)',
+    caption:
+      '(a) Early vision verarbeitet das ganze Bild parallel. (b) Der selektive Pfad läuft durch den kapazitätsbegrenzten Aufmerksamkeits-Flaschenhals; Merkmalslenkung (Farbe, Orientierung, Grösse, Tiefe, Bewegung …) → Bindung → Objekt (Wasserhahn). (c) Der nicht-selektive Pfad liefert direkt die Szene (Küche), von der die Szenenlenkung zurückwirkt.',
+    source: 'Aufm. F. 42',
   },
 };

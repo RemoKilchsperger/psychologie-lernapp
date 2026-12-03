@@ -5,8 +5,8 @@ export const kap4: Chapter = {
   nr: 4,
   short: 'Aufmerksamkeit',
   title: 'Aufmerksamkeit (Teil 1 und 2)',
-  pages: 'S. 14–16 + Teil 2 S. 1–6',
-  lit: 'Foliensatz «Aufmerksamkeit» F. 1–21 (Teil 1) und F. 22–42 (Teil 2; Exkurs F. 31–35, 40 und 42 nicht behandelt); Teil 2 mit Lehrbuch Anderson (2013) Kap. 3',
+  pages: 'S. 14–16 + Teil 2 S. 1–8',
+  lit: 'Foliensatz «Aufmerksamkeit» F. 1–21 (Teil 1) und F. 22–42 (Teil 2 inkl. Exkurse F. 31–35, 40 und 42); Teil 2 mit Lehrbuch Anderson (2013) Kap. 3',
   color: '#ea580c',
   kern: [
     'Aufmerksamkeit ist ein (serieller) **Flaschenhals**: Nicht alles kann gleichzeitig verarbeitet werden (Wimmelbild, change blindness). (F. 2); (LB S. 74)',
@@ -21,6 +21,7 @@ export const kap4: Chapter = {
     '**Merkmalssuche:** Pop-out, RT **unabhängig von der Set Size** (≈ 0 ms/Objekt). **Verbindungssuche:** RT steigt **linear**; Steigung bei abwesendem Ziel **≈ doppelt so gross** → **selbstabbrechende** Suche. (F. 25–29)',
     '**Merkmals-Integrations-Theorie (Treisman & Gelade, 1980):** Merkmale liegen in getrennten **Merkmalskarten**; erst **Aufmerksamkeit auf einen Ort bindet** sie zu einem Objekt. (F. 30; LB S. 62)',
     '**Reale Suche** wird gelenkt durch (1) **Merkmale/Verbindungen**, (2) **Szene**, (3) **Suchverlauf**; Suche in echten Szenen ist **extrem effizient** (≈ 4–5 ms/Item; Wolfe et al., 2011). (F. 36–41)',
+    '**Exkurs:** Ohne Aufmerksamkeit werden Merkmale **falsch kombiniert** (**illusorische Verbindungen**, Treisman & Schmidt, 1982); Szenensuche lässt sich mit einem **Dual-Pfad-Modell** (selektiver + nicht-selektiver Pfad) erklären. (F. 32, 42)',
   ],
   sections: [
     {
@@ -234,7 +235,7 @@ export const kap4: Chapter = {
           t: 'callout',
           tone: 'notiz',
           title: 'Teil 2 – visuelle Aufmerksamkeit',
-          text: 'Ab hier folgt die **Zusammenfassung «Aufmerksamkeit, Teil 2»** (Folien 22–42, Lehrbuch Anderson Kap. 3). Teil 1 drehte sich um **auditive** Selektion (früh vs. spät); Teil 2 fragt, **wo** und **wie** visuelle Aufmerksamkeit auswählt. Nicht behandelt: Exkurs F. 31–35 (Bindungsproblem) sowie F. 40 und 42.',
+          text: 'Ab hier folgt die **Zusammenfassung «Aufmerksamkeit, Teil 2»** (Folien 22–42, Lehrbuch Anderson Kap. 3). Teil 1 drehte sich um **auditive** Selektion (früh vs. spät); Teil 2 fragt, **wo** und **wie** visuelle Aufmerksamkeit auswählt. Die **Exkurse** der Vorlesung (F. 31–35 Bindungsproblem; F. 40 und 42 Szenenwissen) sind eigene, als «Exkurs» markierte Abschnitte – vertiefend, nicht Teil des Hauptstrangs.',
         },
         {
           t: 'defs',
@@ -485,6 +486,84 @@ export const kap4: Chapter = {
       ],
     },
     {
+      id: 'bindung',
+      title: 'Teil 2 · Exkurs: Bindungsproblem',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'notiz',
+          title: 'Exkurs der Vorlesung (F. 31–35)',
+          text: '**Vertiefend, nicht Teil des Hauptstrangs.** Der Exkurs zeigt, **warum** die FIT Aufmerksamkeit für die Bindung braucht.',
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Bindungsproblem (binding problem)',
+              text: 'Die Merkmale eines Objekts (**Farbe, Orientierung, Bewegung**) werden von **verschiedenen Neuronen** repräsentiert. Wie weiss das Gehirn bei mehreren Objekten, **welche Merkmale zusammengehören** (rot-vertikal + grün-horizontal vs. rot-horizontal + grün-vertikal)? (F. 31; LB S. 62)',
+            },
+            {
+              term: 'Illusorische Verbindungen (illusory conjunctions)',
+              text: 'Merkmale werden **wahrgenommen**, aber **falsch kombiniert** (z. B. «gelbes Dreieck»), weil die Aufmerksamkeit **woanders** war. (F. 32)',
+            },
+          ],
+        },
+        {
+          t: 'p',
+          text: '**Demo (F. 31–32):** Schnell wechselnde Ziffern- und Buchstabengruppen; die Aufgabe richtet die Aufmerksamkeit auf die **Ziffern**. Danach die Frage: Welche Formen und Farben wurden gezeigt? (Animation im PDF nicht sichtbar – der Selbstversuch unten bildet sie nach.)',
+        },
+        { t: 'widget', w: 'illusorisch' },
+        { t: 'figure', fig: 'illusorisch' },
+        {
+          t: 'study',
+          title: 'Illusorische Verbindungen',
+          source: 'Treisman & Schmidt (1982) (LB S. 62)',
+          method: '**Hauptaufgabe:** zwei **schwarze Ziffern** berichten. Daneben kurz **farbige Buchstaben** (z. B. **rosa T**, **gelbes S**, **blaues N**); danach nach den Buchstaben gefragt.',
+          result: '**Illusorische Verbindungen** (z. B. **rosa S**) traten **fast so häufig** auf wie korrekte Verbindungen.',
+          takeaway: '**Korrekte Bindung braucht Aufmerksamkeit** → stützt die **FIT**.',
+        },
+        {
+          t: 'list',
+          title: 'Weiterer Beleg (Lehrbuch)',
+          items: [
+            'Patienten mit Schädigung des **Parietalkortex** verwechseln die Farben von Buchstaben **sogar bei 10 s Darbietung** (**Friedman-Hill, Robertson & Treisman, 1995**). (LB S. 62)',
+          ],
+        },
+        {
+          t: 'steps',
+          items: [
+            {
+              title: 'Vor der Aufmerksamkeit',
+              text: 'Loses Bündel von Merkmalen, sog. **Proto-Objekt** (proto-object) – «oranges, blaues, vertikales, horizontales Ding». (F. 33)',
+            },
+            {
+              title: 'Während der Aufmerksamkeit',
+              text: '**Bündelung** zu einem erkennbaren Objekt – «PLUS mit blauen, horizontalen und orangen, vertikalen Regionen». (F. 34; LB S. 63)',
+            },
+            {
+              title: 'Nach der Aufmerksamkeit',
+              text: '**Zerfall** in die einzelnen Merkmale? Beispiel «Dancing chickens». (F. 35; Video im PDF nicht enthalten)',
+            },
+          ],
+        },
+        { t: 'widget', w: 'proto-objekt' },
+        { t: 'figure', fig: 'proto-objekt' },
+        {
+          t: 'callout',
+          tone: 'ergaenzung',
+          text: [
+            '**Proto-Objekt** ist ein Begriff aus **Rensinks Kohärenztheorie**: Proto-Objekte entstehen schnell und **parallel** über das Gesichtsfeld; Aufmerksamkeit wählt **wenige** davon aus. [Ergänzung]',
+            '**Wolfe («post-attentive vision»):** Die Repräsentation nach Abzug der Aufmerksamkeit scheint der **präattentiven** zu gleichen – die Bindung hält nur, **solange die Aufmerksamkeit auf dem Objekt liegt**. [Ergänzung]',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          text: '**Illusorische Verbindung ≠ Fehlwahrnehmung eines Merkmals:** Die **einzelnen Merkmale** sind korrekt erfasst (die Farbe kam im Bild vor) – nur ihre **Kombination** ist falsch.',
+        },
+      ],
+    },
+    {
       id: 'realwelt',
       title: 'Teil 2 · Suche in der realen Welt',
       blocks: [
@@ -541,6 +620,78 @@ export const kap4: Chapter = {
             'Die Steigungen in realen Szenen (**F. 38: 4/5 ms/Item**) und in der Kontrollanalyse (**F. 39: 5/4/7 ms/Item**) unterscheiden sich, weil **andere Teilmengen bzw. Binning** verwendet wurden – beide Zahlensätze kennen!',
             'F. 38: **abwesend 4**, **anwesend 5**. F. 39: **korrekt abwesend 5**, **Singletons 4**, **alle Treffer 7**.',
           ],
+        },
+      ],
+    },
+    {
+      id: 'szenen',
+      title: 'Teil 2 · Exkurs: Szenenwissen und Dual-Pfad-Modell',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'notiz',
+          title: 'Exkurs der Vorlesung (F. 40, 42)',
+          text: '**Vertiefend, nicht Teil des Hauptstrangs.** Der Exkurs ordnet die effiziente Szenensuche (F. 38–39) in ein Modell ein.',
+        },
+        {
+          t: 'table',
+          head: ['Kategorie (F. 40)', 'Beispiel auf der Folie'],
+          rows: [
+            ['**Objekt**', 'Brotlaib'],
+            ['**«reachspace»**', 'Tablett mit Teller und Besteck'],
+            ['**Szene**', 'Küche'],
+            ['**«?»**', 'Boden mit Krümeln – Bedeutung auf der Folie **offen**'],
+          ],
+          caption: 'Was ist eine Szene? Abgrenzung auf F. 40.',
+        },
+        { t: 'figure', fig: 'reachspace' },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Reachspace (Greifraum)',
+              text: '**Nahe Umgebung**, die Handlungen **mit der Hand** erlaubt (z. B. Schreibtisch), aus der Ich-Perspektive; aktiviert im visuellen Kortex ein **eigenes Muster**, verschieden von Szenen und Einzelobjekten (**Josephs & Konkle, 2020**). [Ergänzung]',
+            },
+            {
+              term: 'Szene',
+              text: 'Eine **navigierbare Umgebung** (z. B. Küche). [Ergänzung]',
+            },
+          ],
+        },
+        {
+          t: 'steps',
+          items: [
+            { title: '(a) Early vision', text: '**Frühes Sehen:** parallele Verarbeitung des **ganzen Bildes**. (F. 42)' },
+            {
+              title: '(b) Selective pathway',
+              text: '**Selektiver Pfad:** durch den **attentional bottleneck** (Aufmerksamkeits-Flaschenhals) = **kapazitätsbegrenzt**; gesteuert durch **feature guidance** (Merkmalslenkung: Farbe, Orientierung, Grösse, Tiefe, Bewegung …) → **Binding** (Bindung) → Erkennung eines Objekts (z. B. Wasserhahn). (F. 42)',
+            },
+            {
+              title: '(c) Nonselective pathway',
+              text: '**Nicht-selektiver Pfad:** liefert **direkt die Szene** (Küche); von dort wirkt **scene guidance** (Szenenlenkung) **zurück** auf den selektiven Pfad. (F. 42)',
+            },
+          ],
+        },
+        { t: 'widget', w: 'dual-pfad' },
+        { t: 'figure', fig: 'dual-pfad' },
+        {
+          t: 'list',
+          title: 'Bezüge zum Hauptstoff (F. 42)',
+          items: [
+            '**Selektiver Pfad ≈ FIT:** Bindung braucht Aufmerksamkeit. (F. 30)',
+            '**Merkmalslenkung ≈ elementare Merkmale.** (F. 26, 37)',
+            '**Szenenlenkung ≈ effiziente Szenensuche.** (F. 38–39)',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'ergaenzung',
+          text: 'Auf dem **selektiven Pfad** werden Kandidatenobjekte **einzeln** zur Erkennung ausgewählt; der **nicht-selektive Pfad** gewinnt Information aus **globalen bzw. statistischen** Eigenschaften der Szene. [Ergänzung]',
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          text: 'Im Dual-Pfad-Modell ist **nur der selektive Pfad kapazitätsbegrenzt**; der **nicht-selektive** Pfad liefert die Szene **ohne Flaschenhals**.',
         },
       ],
     },

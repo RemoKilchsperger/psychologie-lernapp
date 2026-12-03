@@ -35,7 +35,11 @@ export type FigureKey =
   | 'suchfunktionen'
   | 'fit'
   | 'wolfe'
-  | 'wolfe-kontrolle';
+  | 'wolfe-kontrolle'
+  | 'illusorisch'
+  | 'proto-objekt'
+  | 'reachspace'
+  | 'dual-pfad';
 
 export type WidgetId =
   | 'interpretiert'
@@ -69,7 +73,10 @@ export type WidgetId =
   | 'visuelle-suche'
   | 'suche-sort'
   | 'fit'
-  | 'effizienz';
+  | 'effizienz'
+  | 'illusorisch'
+  | 'proto-objekt'
+  | 'dual-pfad';
 
 export type Tone = 'merke' | 'ergaenzung' | 'notiz' | 'achtung' | 'beispiel' | 'pruefung';
 

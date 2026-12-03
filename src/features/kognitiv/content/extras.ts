@@ -55,6 +55,8 @@ export const keyNumbers: KeyNumber[] = [
   { ch: 'aufmerksamkeit', value: '5–15 / 10–30 ms', text: 'Verbindungssuche pro Objekt: Ziel anwesend / abwesend → selbstabbrechend', src: 'F. 29' },
   { ch: 'aufmerksamkeit', value: '5 / 4 ms/Item', text: 'Wolfe et al. (2011): reale Szenen, Ziel anwesend / abwesend (Set Size 25–85)', src: 'F. 38' },
   { ch: 'aufmerksamkeit', value: '5 / 4 / 7 ms/Item', text: 'Kontrollanalyse: korrekt abwesend / Singletons / alle Treffer', src: 'F. 39' },
+  { ch: 'aufmerksamkeit', value: '41–45 ms/Item', text: 'isolierte Objekte ohne Szene (vs. 4–5 ms/Item in Szenen) [Ergänzung]', src: 'Wolfe et al., 2011' },
+  { ch: 'aufmerksamkeit', value: '10 s', text: 'Exkurs: Parietal-Patienten verwechseln Buchstabenfarben sogar bei so langer Darbietung (Friedman-Hill et al., 1995)', src: 'LB S. 62' },
 ];
 
 export const pitfalls: Pitfall[] = [
@@ -263,6 +265,13 @@ export const pitfalls: Pitfall[] = [
   },
   {
     ch: 'aufmerksamkeit',
+    topic: 'Verdeckte Aufmerksamkeit',
+    a: { label: 'Cueing-Effekt', text: 'Blick bleibt auf dem **Fixationspunkt**; ausgewertet nur Durchgänge **ohne Augenbewegung**. (LB S. 57)' },
+    b: { label: 'Augenbewegung', text: 'Folgt normalerweise **nach** der Aufmerksamkeitsverschiebung. (LB S. 58)' },
+    tipp: 'Verdeckt = ohne Augenbewegung. Der Cueing-Effekt ist kein Blickeffekt.',
+  },
+  {
+    ch: 'aufmerksamkeit',
     topic: 'Prozentangaben im Cueing',
     a: { label: 'Folie', text: '**50/40/10 %** pro Bedingung (neutral/valide/invalide).' },
     b: { label: 'Lehrbuch', text: '**80/20 %** erwartete vs. unerwartete Seite innerhalb der Hinweis-Durchgänge.' },
@@ -288,6 +297,20 @@ export const pitfalls: Pitfall[] = [
     a: { label: 'F. 38 (Hauptergebnis)', text: '**Abwesend 4**, **anwesend 5 ms/Item**.' },
     b: { label: 'F. 39 (Kontrollanalyse)', text: '**Korrekt abwesend 5**, **Singletons 4**, **alle Treffer 7 ms/Item**.' },
     tipp: 'Unterschiedlich wegen anderer Teilmengen bzw. Binning.',
+  },
+  {
+    ch: 'aufmerksamkeit',
+    topic: 'Exkurs: illusorische Verbindung',
+    a: { label: 'Illusorische Verbindung', text: 'Merkmale **korrekt erfasst**, aber **falsch kombiniert** (rosa T + gelbes S → «rosa S»). (F. 32; LB S. 62)' },
+    b: { label: 'Fehlwahrnehmung eines Merkmals', text: 'Ein Merkmal selbst wird falsch gesehen (z. B. eine Farbe, die gar nicht vorkam).' },
+    tipp: 'Bei der illusorischen Verbindung stimmt jedes Merkmal – nur die Bindung fehlt.',
+  },
+  {
+    ch: 'aufmerksamkeit',
+    topic: 'Exkurs: Dual-Pfad-Modell',
+    a: { label: 'Selektiver Pfad', text: 'Durch den **Aufmerksamkeits-Flaschenhals** = **kapazitätsbegrenzt**; Merkmalslenkung → Bindung → Objekt. (F. 42)' },
+    b: { label: 'Nicht-selektiver Pfad', text: 'Liefert **direkt die Szene**, **ohne Flaschenhals**; Szenenlenkung wirkt zurück. (F. 42)' },
+    tipp: 'Nur der selektive Pfad ist kapazitätsbegrenzt.',
   },
 ];
 
@@ -480,10 +503,11 @@ export const controlQuestions: ControlQuestion[] = [
   },
   {
     ch: ['aufmerksamkeit'],
-    q: 'Wie erklärt die Merkmals-Integrations-Theorie den Unterschied zwischen Merkmals- und Verbindungssuche?',
+    q: 'Wie erklärt die Merkmals-Integrations-Theorie den Unterschied zwischen Merkmals- und Verbindungssuche? Welchen Beleg liefern illusorische Verbindungen (Exkurs)?',
     answer: [
       'Merkmale werden **parallel** in getrennten **Merkmalskarten** erfasst; **gebunden** werden sie erst durch den **Aufmerksamkeitsfokus auf einem Ort** → temporäre Objektrepräsentation → Wiedererkennungs-Netzwerk. (F. 30)',
       '**Einzigartiges Merkmal:** Eine Karte verrät das Ziel → Aufmerksamkeit direkt dorthin. **Verbindung:** Keine Karte allein genügt → die Anordnung muss Ort für Ort («zufällig») durchsucht werden. (LB S. 62)',
+      '**Exkurs – illusorische Verbindungen:** Liegt die Aufmerksamkeit woanders (Treisman & Schmidt, 1982: zwei Ziffern berichten), werden Farben und Buchstaben **fast so oft falsch wie richtig kombiniert** (z. B. «rosa S») → **korrekte Bindung braucht Aufmerksamkeit**, wie von der FIT vorhergesagt. (F. 32; LB S. 62)',
     ],
   },
   {

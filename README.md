@@ -114,12 +114,12 @@ Prüfung: MC 2 h, A-Typ **1 aus 5** und Kprim.
 src/features/kognitiv/
   KognitivApp.tsx            Tabs: Übersicht · Kapitel · Karteikarten · Stolperfallen · Kontrollfragen · Quiz
   model.ts                   Datenmodell (4 Kapitel, Blöcke, A-Typ- und Kprim-Fragen)
-  figures.ts + img/          alle 22 Abbildungen aus den Zusammenfassungen (Abb. 16–22 = Aufmerksamkeit Teil 2)
+  figures.ts + img/          alle 26 Abbildungen aus den Zusammenfassungen (Abb. 16–26 = Aufmerksamkeit Teil 2 inkl. Exkurse)
   content/kap1…kap4-*.ts     Einführung · Wahrnehmung · Mentale Vorstellungen · Aufmerksamkeit (Teil 1 und 2)
   content/extras.ts          Schlüsselzahlen, Stolperfallen, Kontrollfragen
-  content/quiz.ts            128 MC-Fragen (A-Typ mit 5 Optionen + Kprim)
-  components/Widgets*.tsx    32 interaktive Grafiken (Stroop-, Rotations-, Cueing- und Suche-Selbstversuch, Donders, Sternberg,
-                             Sehbahn, rezeptive Felder, Gestalt, SDT/ROC, Scanning, V1, Filtermodelle, Perceptual Load, FIT …)
+  content/quiz.ts            138 MC-Fragen (A-Typ mit 5 Optionen + Kprim)
+  components/Widgets*.tsx    35 interaktive Grafiken (Stroop-, Rotations-, Cueing-, Suche- und Bindungs-Selbstversuch, Donders, Sternberg,
+                             Sehbahn, rezeptive Felder, Gestalt, SDT/ROC, Scanning, V1, Filtermodelle, Perceptual Load, FIT, Dual-Pfad …)
 ```
 
 Im Text: `(F. 32)`, `(LB S. 7)` = Quellenmarke, `[Web]` = blaue Marke (Internetquelle der Notizen), `[Ergänzung]` = gelbe Marke.

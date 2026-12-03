@@ -7,7 +7,7 @@ import { useProgress } from '../../../lib/progress';
 import { qFlag } from './QuizView';
 import { Rich } from './Rich';
 
-export type Tab = 'start' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz';
+export type Tab = 'start' | 'kapitel' | 'karten' | 'memory' | 'fallen' | 'fragen' | 'quiz';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();
@@ -52,6 +52,12 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
             <button onClick={() => onTab('karten')}>
               <strong>Begriffe festigen</strong>
               <span>Karteikarten mit «gewusst / nochmals» – und Glossar zum Nachschlagen.</span>
+            </button>
+          </li>
+          <li>
+            <button onClick={() => onTab('memory')}>
+              <strong>Studien zuordnen</strong>
+              <span>Memory: Studien (Autor:innen + Jahr) mit ihrer Kernaussage verbinden – verdeckt oder offen.</span>
             </button>
           </li>
           <li>
