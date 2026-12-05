@@ -1,12 +1,13 @@
 import type { Chapter } from '../model';
+import { teil3, teil4 } from './kap4-teil3-4';
 
 export const kap4: Chapter = {
   id: 'aufmerksamkeit',
   nr: 4,
   short: 'Aufmerksamkeit',
-  title: 'Aufmerksamkeit (Teil 1 und 2)',
-  pages: 'S. 14–16 + Teil 2 S. 1–8',
-  lit: 'Foliensatz «Aufmerksamkeit» F. 1–21 (Teil 1) und F. 22–42 (Teil 2 inkl. Exkurse F. 31–35, 40 und 42); Teil 2 mit Lehrbuch Anderson (2013) Kap. 3',
+  title: 'Aufmerksamkeit (Teil 1–4)',
+  pages: 'S. 14–16 + Teil 2 S. 1–8, Teil 3 S. 1–5, Teil 4 S. 1–4',
+  lit: 'Foliensatz «Aufmerksamkeit» F. 1–21 (Teil 1), F. 22–42 (Teil 2 inkl. Exkurse F. 31–35, 40 und 42), F. 43–64 (Teil 3, kein Lehrbuch) und F. 65–73 (Teil 4); Teil 2 und 4 mit Lehrbuch Anderson (2013) Kap. 3',
   color: '#ea580c',
   kern: [
     'Aufmerksamkeit ist ein (serieller) **Flaschenhals**: Nicht alles kann gleichzeitig verarbeitet werden (Wimmelbild, change blindness). (F. 2); (LB S. 74)',
@@ -22,6 +23,13 @@ export const kap4: Chapter = {
     '**Merkmals-Integrations-Theorie (Treisman & Gelade, 1980):** Merkmale liegen in getrennten **Merkmalskarten**; erst **Aufmerksamkeit auf einen Ort bindet** sie zu einem Objekt. (F. 30; LB S. 62)',
     '**Reale Suche** wird gelenkt durch (1) **Merkmale/Verbindungen**, (2) **Szene**, (3) **Suchverlauf**; Suche in echten Szenen ist **extrem effizient** (≈ 4–5 ms/Item; Wolfe et al., 2011). (F. 36–41)',
     '**Exkurs:** Ohne Aufmerksamkeit werden Merkmale **falsch kombiniert** (**illusorische Verbindungen**, Treisman & Schmidt, 1982); Szenensuche lässt sich mit einem **Dual-Pfad-Modell** (selektiver + nicht-selektiver Pfad) erklären. (F. 32, 42)',
+
+    '**Teil 3 – Realität:** Seltene Ziele (**niedrige Prävalenz**) werden viel öfter übersehen – **mehr Misses, kaum Fehlalarme** → konservatives Antworten (Wolfe et al., 2007). (F. 45–47)',
+    '**Attentional Blink:** Ein zweites Ziel (T2) wird ca. **200–500 ms** nach T1 oft nicht erkannt – Aufmerksamkeit ist **limitiert in Raum und Zeit**. (F. 49–51)',
+    '**Gummilinse statt Scheinwerfer:** Je weiter der Fokus, desto geringer die «Auflösung» – **LaBerge (1983)** (flache vs. V-Kurve), **Müller et al. (2003)** (grössere, aber schwächere V1-Aktivierung). (F. 52–58)',
+    '**Objektbasiert:** Vergleiche **innerhalb eines Objekts** sind schneller, auch bei grösserem Abstand (**Behrmann et al., 1998**); **O’Craven et al. (1999):** beachtetes Attribut + irrelevante Attribute desselben Objekts verstärkt → Aufmerksamkeit **wählt Objekte aus**. (F. 59–64)',
+    '**Teil 4 – geteilte Aufmerksamkeit:** Wahrnehmung und Motorik laufen parallel, das Denken nicht (**zentraler Flaschenhals**). Übung **automatisiert** (Shiffrin & Schneider, 1977: ≈ 90 %); **Telefonieren beim Fahren** verdoppelt übersehene rote Ampeln – auch mit Freisprechanlage. (F. 65–67; LB S. 69–70)',
+    '**Training & Bewusstsein:** MOT zeigt einen **Trade-off Anzahl vs. Geschwindigkeit**; **Action-Videospiele** (nicht Tetris) verbessern MOT. Ohne Aufmerksamkeit **kein Bewusstsein** – 83 % der Radiologen übersahen den **Gorilla** (Drew et al., 2013). (F. 68–73)',
   ],
   sections: [
     {
@@ -695,5 +703,7 @@ export const kap4: Chapter = {
         },
       ],
     },
+    ...teil3,
+    ...teil4,
   ],
 };

@@ -25,6 +25,26 @@ import illusorisch from './img/illusorische-verbindungen.png';
 import protoObjekt from './img/proto-objekt.png';
 import reachspace from './img/reachspace.jpg';
 import dualPfad from './img/dual-pfad.png';
+import praevalenz from './img/praevalenz.png';
+import attentionalBlink from './img/attentional-blink.png';
+import laberge from './img/laberge.png';
+import muellerVerhalten from './img/mueller-verhalten.png';
+import muellerV1 from './img/mueller-v1.png';
+import behrmannReize from './img/behrmann-reize.png';
+import behrmannRt from './img/behrmann-rt.png';
+import ocraven from './img/ocraven.png';
+import shiffrin from './img/shiffrin-schneider.png';
+import strayer from './img/strayer.png';
+import mot from './img/mot.png';
+import gbAction from './img/green-bavelier-action.png';
+import gbTetris from './img/green-bavelier-tetris.png';
+import bewusstsein from './img/bewusstsein.png';
+import mehrspeicher from './img/mehrspeicher.png';
+import sperling from './img/sperling.png';
+import chaseSimon from './img/chase-simon.png';
+import seriellePosition from './img/serielle-position.png';
+import ebbinghaus from './img/ebbinghaus.png';
+import craikTulving from './img/craik-tulving.png';
 
 export interface Figure {
   nr: number;
@@ -236,5 +256,151 @@ export const figures: Record<FigureKey, Figure> = {
     caption:
       '(a) Early vision verarbeitet das ganze Bild parallel. (b) Der selektive Pfad läuft durch den kapazitätsbegrenzten Aufmerksamkeits-Flaschenhals; Merkmalslenkung (Farbe, Orientierung, Grösse, Tiefe, Bewegung …) → Bindung → Objekt (Wasserhahn). (c) Der nicht-selektive Pfad liefert direkt die Szene (Küche), von der die Szenenlenkung zurückwirkt.',
     source: 'Aufm. F. 42',
+  },
+  /* ── Aufmerksamkeit Teil 3 (F. 43–64) ── */
+  praevalenz: {
+    nr: 27,
+    src: praevalenz,
+    title: 'Prävalenzeffekt (Wolfe et al., 2007)',
+    caption:
+      'Links Miss Errors, rechts False Alarms je Set Size (3, 6, 12, 18); schwarz = 50 %, grau = 2 % Prävalenz. Bei seltenen Zielen etwa doppelt so viele Misses (≈ 0,4–0,5 vs. ≈ 0,2), aber praktisch keine Fehlalarme → «konservativer!»',
+    source: 'Aufm. F. 47',
+  },
+  'attentional-blink': {
+    nr: 28,
+    src: attentionalBlink,
+    title: 'Attentional Blink',
+    caption:
+      'Korrekte T2-Identifikation (bei korrekter T1-Identifikation) nach Zeit seit T1: ≈ 80 % bei 90 ms, Tief ≈ 45 % bei 270 ms, Erholung bis ≈ 700 ms. Blau = kritischer Bereich (≈ 200–500 ms).',
+    source: 'Aufm. F. 51',
+  },
+  laberge: {
+    nr: 29,
+    src: laberge,
+    title: 'LaBerge (1983): RT nach Position der «7»',
+    caption: 'Hellrot = Buchstaben-Bedingung (enger Fokus) → V-Form, Mitte am schnellsten (≈ 500 vs. ≈ 550 ms). Blau = Wort-Bedingung (weiter Fokus) → flach (≈ 475–495 ms).',
+    source: 'Aufm. F. 55',
+  },
+  'mueller-verhalten': {
+    nr: 30,
+    src: muellerVerhalten,
+    title: 'Müller et al. (2003): Verhalten',
+    caption: 'Kleiner → mittlerer → grosser Fokus: RT ≈ 545 → 615 → 680 ms, Fehler ≈ 11 → 16 → 22 %. Small vs. Medium signifikant, Medium vs. Large n. s.',
+    source: 'Aufm. F. 57',
+  },
+  'mueller-v1': {
+    nr: 31,
+    src: muellerV1,
+    title: 'Müller et al. (2003): Aktivierung in V1',
+    caption: 'Grösserer Fokus → grössere aktivierte Fläche (≈ 240 → 460 → 960 mm²), aber schwächere BOLD-Antwort pro Ort (≈ 0,8 → 0,5 → 0,4 % Signal Change).',
+    source: 'Aufm. F. 58',
+  },
+  'behrmann-reize': {
+    nr: 32,
+    src: behrmannReize,
+    title: 'Behrmann, Zemel & Mozer (1998): Reize',
+    caption: 'Zwei gekreuzte Balken mit «Höckern». a/d: Höcker auf einem Objekt (Abstand 2,9 cm); b/e: auf zwei Objekten (2,0 cm). Links gleich viele, rechts verschieden viele Höcker.',
+    source: 'Aufm. F. 59',
+  },
+  'behrmann-rt': {
+    nr: 33,
+    src: behrmannRt,
+    title: 'Behrmann et al. (1998): Reaktionszeiten',
+    caption: 'Hellrot = ein Objekt, blau = zwei Objekte. «gleich» 702 vs. 734 ms, «verschieden» 750 vs. 775 ms → Objektvorteil ≈ 25–30 ms trotz grösserem Abstand.',
+    source: 'Aufm. F. 60',
+  },
+  ocraven: {
+    nr: 34,
+    src: ocraven,
+    title: "O'Craven, Downing & Kanwisher (1999): Ergebnisse",
+    caption:
+      'Aktivierung von FFA, PPA und MT/MST je nach beachtetem Attribut (Face, House, Motion) und bewegtem Objekt. Beachtetes Attribut → sein Areal stärker; bei beachteter Bewegung wird auch das Areal des bewegten Objekts mitverstärkt (FFA 2,0 vs. 1,4).',
+    source: 'Aufm. F. 64',
+  },
+  /* ── Aufmerksamkeit Teil 4 (F. 65–73) ── */
+  'shiffrin-schneider': {
+    nr: 35,
+    src: shiffrin,
+    title: 'Shiffrin & Schneider (1977): Automatisierung',
+    caption: 'Leistung in der Doppelaufgabe (Ziffern behalten + schnelle Bildfolge absuchen) über die Durchgänge: von ≈ 57 % auf ≈ 90 % → «Automatisierung».',
+    source: 'Aufm. F. 66',
+  },
+  strayer: {
+    nr: 36,
+    src: strayer,
+    title: 'Strayer & Johnston (2001): Fahren und Telefonieren',
+    caption: '(a) Anteil übersehener roter Ampeln ≈ 0,03 → 0,07, (b) Reaktionszeit ≈ 530 → 585 ms – ohne vs. mit Handy.',
+    source: 'Aufm. F. 67',
+  },
+  mot: {
+    nr: 37,
+    src: mot,
+    title: 'Multiple Object Tracking (MOT)',
+    caption: '(a) Ziele kurz rot markiert → (b) alle schwarz und in Bewegung → (c) Stopp, Abfrage. Grafik: «Speed limit» sinkt mit der Zahl der Ziele (1 Ziel ≈ 16 °/s, 4 ≈ 6 °/s, 8 < 1 °/s).',
+    source: 'Aufm. F. 68',
+  },
+  'gb-action': {
+    nr: 38,
+    src: gbAction,
+    title: 'Green & Bavelier (2006): Action-Gruppe',
+    caption: 'MOT-Leistung (Anteil korrekt) nach Anzahl Kreise; Vortest (gefüllt) vs. Nachtest (offen) nach 30 h Action-Videospiel (N = 16). Signifikant besser bei 4 und 6 Kreisen (**).',
+    source: 'Aufm. F. 70',
+  },
+  'gb-tetris': {
+    nr: 39,
+    src: gbTetris,
+    title: 'Green & Bavelier (2006): Tetris-Kontrollgruppe',
+    caption: 'Vor- und Nachtest praktisch gleich → Testwiederholung bzw. Videospielen allgemein erklären den Effekt nicht.',
+    source: 'Aufm. F. 71',
+  },
+  bewusstsein: {
+    nr: 40,
+    src: bewusstsein,
+    title: 'Aufmerksamkeit und Bewusstsein',
+    caption: 'Inputs sind beachtet oder nicht beachtet. Beachtetes kann bewusst (berichtbar) oder unbewusst sein; nicht Beachtetes bleibt unbewusst und zeigt sich höchstens im Priming.',
+    source: 'Aufm. F. 72',
+  },
+  /* ── Gedächtnis Teil 1 (F. 1–27) ── */
+  mehrspeicher: {
+    nr: 41,
+    src: mehrspeicher,
+    title: 'Mehrspeichermodell (Atkinson & Shiffrin, 1968)',
+    caption: 'Input → sensorisches Gedächtnis (Verlust: Zerfall) → Aufmerksamkeit → KZG (Verlust: Displacement; Wiederholen hält) ⇄ LZG (Speicherung/Abruf; Verlust: Interferenz?).',
+    source: 'Gedächtnis F. 4',
+  },
+  sperling: {
+    nr: 42,
+    src: sperling,
+    title: 'Sperling (1960): Dauer des sensorischen Gedächtnisses',
+    caption: 'Verfügbare Buchstaben (%) nach Verzögerung des Tons: ≈ 82 % bei 0 s → ≈ 60 % bei 0,1 s → ≈ 51 % bei 0,3 s → ≈ 40 % bei 1 s. Quadrat = Ganzbericht (≈ 36 %).',
+    source: 'Gedächtnis F. 8',
+  },
+  'chase-simon': {
+    nr: 43,
+    src: chaseSimon,
+    title: 'Chase & Simon (1973): Schach',
+    caption: 'Korrekt platzierte Figuren über die Durchgänge; Profis (orange) vs. Anfänger (blau), echte Stellungen (durchgezogen) vs. Zufallsstellungen (gestrichelt). Vorteil nur bei echten Stellungen.',
+    source: 'Gedächtnis F. 12',
+  },
+  'serielle-position': {
+    nr: 44,
+    src: seriellePosition,
+    title: 'Serielle Positionskurve',
+    caption: '10- und 20-Wort-Listen; unmittelbare Wiedergabe (durchgezogen) mit Primacy und Recency (U-Form), verzögerte Wiedergabe (gestrichelt) nur noch mit Primacy.',
+    source: 'Gedächtnis F. 17',
+  },
+  ebbinghaus: {
+    nr: 45,
+    src: ebbinghaus,
+    title: 'Ebbinghaus: Ersparnis beim Wiedererlernen',
+    caption: 'Je öfter die Liste am 1. Tag wiederholt wurde (8 → 64), desto weniger Zeit brauchte das Wiedererlernen am 2. Tag (≈ 20 → 7 min).',
+    source: 'Gedächtnis F. 18',
+  },
+  'craik-tulving': {
+    nr: 46,
+    src: craikTulving,
+    title: 'Craik & Tulving (1975): Verarbeitungstiefe',
+    caption: 'Erinnerte Wörter je Verarbeitungsebene; schwarz = 1, weiss = 2 Darbietungen. Aussehen ≈ 10/17 %, Klang ≈ 14/30 %, Bedeutung ≈ 29/68 %.',
+    source: 'Gedächtnis F. 27',
   },
 };

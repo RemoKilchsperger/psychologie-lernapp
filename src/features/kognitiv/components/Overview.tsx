@@ -78,7 +78,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
       </section>
 
       <section>
-        <h3 className="ew-h">Die vier Kapitel</h3>
+        <h3 className="ew-h">Die {chapters.length} Kapitel</h3>
         <div className="ew-chgrid">
           {chapters.map((c) => {
             const qs = quiz.filter((q) => q.ch === c.id);
