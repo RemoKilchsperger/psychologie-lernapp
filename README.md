@@ -135,7 +135,7 @@ Prüfung: MC 2 h, A-Typ **1 aus 5** und Kprim.
 
 ```
 src/features/kognitiv/
-  KognitivApp.tsx            Tabs: Übersicht · Kapitel · Karteikarten · Studien-Memory · Stolperfallen · Kontrollfragen · Quiz
+  KognitivApp.tsx            Tabs: Übersicht · Kapitel · Karteikarten · Studien-Memory · Stolperfallen · Kontrollfragen · Quiz · Prüfungssimulation
   model.ts                   Datenmodell (5 Kapitel, Blöcke, A-Typ- und Kprim-Fragen)
   figures.ts + img/          46 Abbildungen (16–26 Aufm. Teil 2, 27–34 Teil 3, 35–40 Teil 4, 41–46 Gedächtnis)
   content/kap1…kap5-*.ts     Einführung · Wahrnehmung · Mentale Vorstellungen · Aufmerksamkeit · Gedächtnis
