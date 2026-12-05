@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { semesters } from '../content';
 import { useProgress } from '../lib/progress';
-import type { CSSProperties } from 'react';
+import { Suspense, lazy, type CSSProperties } from 'react';
+
+const TodayCard = lazy(() => import('../learn/TodayCard'));
 
 export default function Home() {
   const { progress, reset } = useProgress();
@@ -12,6 +14,10 @@ export default function Home() {
         <h1>Lernen für die Semesterprüfungen</h1>
         <p className="muted">Wähle ein Fach – jedes hat eine Theorie-Seite und ein Quiz.</p>
       </section>
+
+      <Suspense fallback={<div className="lr-today-card placeholder" />}>
+        <TodayCard />
+      </Suspense>
 
       {semesters.map((sem) => (
         <section key={sem.slug} className="semester">

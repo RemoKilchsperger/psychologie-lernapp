@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { ChapterId } from '../model';
-import { chapterById, chapters, glossary } from '../content';
+import { chapterById, chapters } from '../content';
 import { controlQuestions, pitfalls } from '../content/extras';
 import { useProgress } from '../../../lib/progress';
-import { Rich, plain } from './Rich';
+import { Flashcards as SharedFlashcards } from '../../../learn/Flashcards';
+import { deck } from '../deck';
+import { Rich } from './Rich';
 
 /* ───────────── Kapitelfilter (gemeinsam) ───────────── */
 
@@ -27,134 +29,12 @@ function ChapterFilter({ value, onChange }: { value: ChapterId | 'alle'; onChang
   );
 }
 
-/* ───────────── Karteikarten ───────────── */
+/* ───────────── Karteikarten (gemeinsame Umsetzung in src/learn) ───────────── */
 
-const fcFlag = (term: string) => `kog:fc:${term}`;
+export { fcFlag } from '../deck';
 
 export function Flashcards() {
-  const { progress, setFlag } = useProgress();
-  const [ch, setCh] = useState<ChapterId | 'alle'>('alle');
-  const [onlyAgain, setOnlyAgain] = useState(false);
-  const [view, setView] = useState<'karten' | 'liste'>('karten');
-  const [search, setSearch] = useState('');
-  const [i, setI] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-
-  const cards = useMemo(() => {
-    const s = search.trim().toLowerCase();
-    return glossary.filter(
-      (g) =>
-        (ch === 'alle' || g.ch === ch) &&
-        (!onlyAgain || progress.flags[fcFlag(g.term)] !== 'known') &&
-        (!s || g.term.toLowerCase().includes(s) || plain(g.text).toLowerCase().includes(s)),
-    );
-    // progress.flags bewusst nicht in den Abhängigkeiten: Bewerten soll den Stapel nicht sofort umsortieren
-  }, [ch, onlyAgain, search, view]);
-
-  const known = glossary.filter((g) => progress.flags[fcFlag(g.term)] === 'known').length;
-  const card = cards[Math.min(i, cards.length - 1)];
-
-  const go = (d: number) => {
-    setFlipped(false);
-    setI((x) => (cards.length ? (x + d + cards.length) % cards.length : 0));
-  };
-  const rate = (v: 'known' | 'again') => {
-    if (!card) return;
-    setFlag(fcFlag(card.term), v);
-    go(1);
-  };
-  const reset = (fn: () => void) => {
-    fn();
-    setI(0);
-    setFlipped(false);
-  };
-
-  return (
-    <div className="ew-panel">
-      <h2>Karteikarten</h2>
-      <p className="muted">
-        {glossary.length} Fachbegriffe aus allen Kapiteln · <strong>{known}</strong> als «gewusst» markiert
-      </p>
-      <div className="ew-mini-bar wide">
-        <span className="ok" style={{ width: `${(known / glossary.length) * 100}%` }} />
-      </div>
-      <ChapterFilter value={ch} onChange={(v) => reset(() => setCh(v))} />
-      <div className="ew-toolbar">
-        <div className="ew-seg">
-          <button className={view === 'karten' ? 'on' : ''} onClick={() => setView('karten')}>
-            Abfragen
-          </button>
-          <button className={view === 'liste' ? 'on' : ''} onClick={() => setView('liste')}>
-            Glossar
-          </button>
-        </div>
-        {view === 'karten' ? (
-          <label className="ew-check">
-            <input type="checkbox" checked={onlyAgain} onChange={(e) => reset(() => setOnlyAgain(e.target.checked))} /> nur noch nicht gewusste
-          </label>
-        ) : (
-          <input type="search" className="ew-search" placeholder="Begriff suchen …" value={search} onChange={(e) => setSearch(e.target.value)} />
-        )}
-      </div>
-
-      {view === 'karten' ? (
-        card ? (
-          <div className="ew-fc-wrap">
-            <div className="muted small">
-              Karte {Math.min(i, cards.length - 1) + 1} / {cards.length} · {chapterById[card.ch].short}
-            </div>
-            <button className={'ew-fc' + (flipped ? ' flipped' : '')} style={{ ['--ch' as string]: chapterById[card.ch].color }} onClick={() => setFlipped(!flipped)}>
-              {!flipped ? (
-                <>
-                  <span className="ew-fc-term">{card.term}</span>
-                  <span className="ew-fc-hint">Erst selbst erklären – dann klicken</span>
-                </>
-              ) : (
-                <>
-                  <span className="ew-fc-small">{card.term}</span>
-                  <span className="ew-fc-def">
-                    <Rich text={card.text} />
-                  </span>
-                </>
-              )}
-            </button>
-            <div className="ew-fc-actions">
-              <button className="btn ghost" onClick={() => go(-1)} aria-label="Vorherige Karte">
-                ←
-              </button>
-              <button className="btn ew-again" onClick={() => rate('again')}>
-                Nochmals
-              </button>
-              <button className="btn ew-known" onClick={() => rate('known')}>
-                Gewusst
-              </button>
-              <button className="btn ghost" onClick={() => go(1)} aria-label="Nächste Karte">
-                →
-              </button>
-            </div>
-          </div>
-        ) : (
-          <p className="muted">Keine Karten in dieser Auswahl – alles gewusst? 🎉</p>
-        )
-      ) : (
-        <dl className="ew-glossary">
-          {[...cards]
-            .sort((a, b) => a.term.localeCompare(b.term, 'de'))
-            .map((g) => (
-              <div key={g.term} className="ew-def" style={{ ['--ch' as string]: chapterById[g.ch].color }}>
-                <dt>
-                  {g.term} {progress.flags[fcFlag(g.term)] === 'known' && <span title="gewusst">✓</span>}
-                  <span className="ew-chip small">{chapterById[g.ch].short}</span>
-                </dt>
-                <dd>
-                  <Rich text={g.text} />
-                </dd>
-              </div>
-            ))}
-        </dl>
-      )}
-    </div>
-  );
+  return <SharedFlashcards deck={deck} />;
 }
 
 /* ───────────── Stolperfallen ───────────── */

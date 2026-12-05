@@ -1,0 +1,107 @@
+/* Gemeinsame Lernbausteine (Karteikarten, Quiz, Prüfungssimulation, Heute lernen) – Präfix lr- */
+
+.lr-mt { margin-top: 12px; }
+.lr-h3 { font-size: 1rem; margin: 18px 0 8px; }
+
+/* Lernkartei-Fortschritt */
+.lr-srs { margin: 8px 0 14px; }
+.lr-srs-bar { display: flex; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.lr-srs-bar .sicher { background: var(--ok); }
+.lr-srs-bar .lernen { background: #f59e0b; }
+.lr-srs-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; color: var(--muted); align-items: center; }
+.lr-srs-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 3px; vertical-align: 0; }
+.lr-srs-legend i.sicher { background: var(--ok); }
+.lr-srs-legend i.lernen { background: #f59e0b; }
+.lr-srs-legend i.neu { background: var(--border); }
+.lr-due { margin-left: auto; color: var(--text); }
+
+.lr-dots { display: inline-flex; gap: 2px; vertical-align: 1px; margin: 0 4px; }
+.lr-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+.lr-dots i.on { background: var(--ok); }
+
+.lr-fc-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; }
+
+.lr-done { text-align: center; padding: 20px 0; display: grid; gap: 10px; justify-items: center; }
+.lr-done-icon {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem;
+  background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok);
+}
+
+/* Kprim */
+.lr-kprim { display: grid; gap: 6px; }
+.lr-kprim-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--bg);
+}
+.lr-kprim-row.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--surface)); }
+.lr-kprim-row.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.lr-kprim-text { display: grid; gap: 4px; font-size: 0.95rem; }
+.lr-kprim-why { font-size: 0.84rem; color: var(--muted); }
+.lr-kprim-btns { display: flex; gap: 4px; }
+.lr-kprim-btn {
+  font: inherit; font-weight: 700; width: 38px; height: 34px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: inherit;
+}
+.lr-kprim-btn:hover:not(:disabled) { border-color: var(--accent); }
+.lr-kprim-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lr-kprim-btn:disabled { cursor: default; }
+
+/* Auswahl ohne Rückmeldung (Prüfung) */
+.option.picked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Lösungen */
+.lr-pts { font-size: 0.75rem; font-weight: 700; border-radius: 99px; padding: 1px 8px; border: 1px solid var(--border); }
+.lr-pts.ok { color: var(--ok); border-color: var(--ok); }
+.lr-pts.half { color: #b45309; border-color: #f59e0b; }
+.lr-pts.bad { color: var(--bad); border-color: var(--bad); }
+.lr-sol p { margin: 4px 0 0; }
+.lr-sol .ok, .lr-sol li.ok::marker { color: var(--ok); }
+.lr-sol .bad, .lr-sol li.bad::marker { color: var(--bad); }
+.lr-sol li.bad > strong { color: var(--bad); }
+.lr-mine { font-size: 0.8rem; color: var(--muted); }
+
+/* Prüfungssimulation */
+.lr-examinfo { border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); padding: 8px 12px; border-radius: 6px; }
+.lr-exam-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lr-exam-top .btn { margin-left: auto; }
+.lr-timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; }
+.lr-timer.low { color: var(--bad); }
+.lr-exam-nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; }
+.lr-exam-nav button {
+  font: inherit; font-size: 0.8rem; min-width: 30px; height: 28px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted); position: relative;
+}
+.lr-exam-nav button.done { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--text); }
+.lr-exam-nav button.cur { border-color: var(--accent); border-width: 2px; color: var(--text); font-weight: 700; }
+.lr-exam-nav button.mark::after { content: '★'; position: absolute; top: -7px; right: -4px; font-size: 0.7rem; color: #f59e0b; }
+.lr-marked { color: #b45309; text-decoration: none; }
+.lr-confirm { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; }
+.lr-history, .lr-chapter-results { display: grid; gap: 6px; }
+.lr-history-row { display: grid; grid-template-columns: minmax(120px, 1.2fr) 2fr auto minmax(90px, auto); gap: 10px; align-items: center; }
+.lr-history-row .ew-dot { background: var(--ch, var(--accent)); }
+
+/* Heute lernen */
+.lr-today h1 { font-size: 1.5rem; margin-top: 0; }
+.lr-today-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0; }
+.lr-today-deck {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; gap: 3px;
+  border: 1px solid var(--border); border-left: 4px solid var(--accent-d); border-radius: 10px; padding: 10px 12px; background: var(--bg);
+  opacity: 0.55; min-width: 0; overflow-wrap: anywhere; hyphens: auto;
+}
+.lr-today-deck.on { opacity: 1; background: var(--surface); }
+.lr-today-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 16px 20px; margin: 0 0 24px;
+  color: inherit; text-decoration: none; border-left: 5px solid var(--accent);
+}
+.lr-today-card:hover { border-color: var(--accent); }
+.lr-today-card h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.lr-today-card p { margin: 0; }
+.lr-today-card.placeholder { min-height: 96px; }
+.lr-today-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lr-today-chip { font-size: 0.78rem; border: 1px solid; border-radius: 99px; padding: 1px 9px; }
+
+@media (max-width: 560px) {
+  .lr-history-row { grid-template-columns: 1fr auto; }
+  .lr-history-row .ew-mini-bar { grid-column: 1 / -1; order: 3; }
+}

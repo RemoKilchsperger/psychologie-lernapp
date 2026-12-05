@@ -1,4 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
+import { nextEntry, type SrsEntry } from '../learn/srs';
+
+/** Ergebnis einer Prüfungssimulation */
+export interface ExamResult {
+  /** ISO-Zeitpunkt der Abgabe */
+  at: string;
+  /** Anteil Punkte 0..1 */
+  score: number;
+  questions: number;
+  /** benötigte Zeit in Sekunden */
+  seconds: number;
+}
 
 /** Lernfortschritt, gespeichert im localStorage des Browsers. */
 export interface Progress {
@@ -8,7 +20,13 @@ export interface Progress {
   quizBest: Record<string, number>;
   /** Selbsteinschätzung Leitfragen: key -> 'known' | 'again' */
   flags: Record<string, string>;
+  /** Wiederholungsplan (Lernkartei) pro Karte / Frage: "kog:fc:Begriff" -> Fach und Fälligkeit */
+  srs: Record<string, SrsEntry>;
+  /** Prüfungssimulationen pro Lernmodul: "kog" -> Ergebnisse, neueste zuletzt */
+  exams: Record<string, ExamResult[]>;
 }
+
+const empty = (): Progress => ({ read: {}, quizBest: {}, flags: {}, srs: {}, exams: {} });
 
 const KEY = 'psy-lernapp-progress-v1';
 const EVENT = 'psy-progress-change';
@@ -16,11 +34,11 @@ const EVENT = 'psy-progress-change';
 function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { read: {}, quizBest: {}, flags: {}, ...JSON.parse(raw) };
+    if (raw) return { ...empty(), ...JSON.parse(raw) };
   } catch {
     /* localStorage nicht verfügbar */
   }
-  return { read: {}, quizBest: {}, flags: {} };
+  return empty();
 }
 
 function save(p: Progress) {
@@ -64,7 +82,49 @@ export function useProgress() {
     save(p);
   }, []);
 
-  const reset = useCallback(() => save({ read: {}, quizBest: {}, flags: {} }), []);
+  /**
+   * Antwort auf eine Karte oder Frage: setzt den Wiederholungsplan (Lernkartei) und
+   * zusätzlich das bisherige Flag (z. B. 'known' / 'again' oder 'ok' / 'wrong') für die Übersichten.
+   */
+  const review = useCallback((key: string, ok: boolean, flag: string) => {
+    const p = load();
+    p.srs[key] = nextEntry(p.srs[key] ?? legacyEntry(p.flags[key]), ok);
+    p.flags[key] = flag;
+    save(p);
+  }, []);
 
-  return { progress, toggleRead, recordQuiz, setFlag, reset };
+  /** Mehrere Antworten auf einmal (Prüfungssimulation) */
+  const reviewMany = useCallback((items: { key: string; ok: boolean; flag: string }[]) => {
+    const p = load();
+    for (const { key, ok, flag } of items) {
+      p.srs[key] = nextEntry(p.srs[key] ?? legacyEntry(p.flags[key]), ok);
+      p.flags[key] = flag;
+    }
+    save(p);
+  }, []);
+
+  const recordExam = useCallback((deckId: string, result: ExamResult) => {
+    const p = load();
+    p.exams[deckId] = [...(p.exams[deckId] ?? []), result].slice(-20);
+    save(p);
+  }, []);
+
+  const reset = useCallback(() => save(empty()), []);
+
+  return { progress, toggleRead, recordQuiz, setFlag, review, reviewMany, recordExam, reset };
+}
+
+/**
+ * Karten, die vor der Lernkartei nur als «gewusst» / «nochmals» markiert wurden,
+ * starten in Fach 2 bzw. 1 und sind sofort fällig.
+ */
+export function legacyEntry(flag: string | undefined): SrsEntry | undefined {
+  if (flag === 'known' || flag === 'ok') return { box: 2, due: '0000-00-00' };
+  if (flag === 'again' || flag === 'wrong') return { box: 1, due: '0000-00-00' };
+  return undefined;
+}
+
+/** Aktueller Plan einer Karte / Frage (inkl. Übernahme alter Markierungen) */
+export function srsEntry(p: Progress, key: string): SrsEntry | undefined {
+  return p.srs[key] ?? legacyEntry(p.flags[key]);
 }
