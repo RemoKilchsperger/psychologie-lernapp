@@ -5,10 +5,24 @@
  *
  * Textkonventionen (siehe components/Rich.tsx):
  *   **fett**          → hervorgehobener Fachbegriff
- *   (Fol. 3), (LB S. 55), (Notiz) → werden als kleine Quellen-Marke dargestellt
+ *   (Fol. 3), (F. 3), (LB S. 55), (VL), (Notiz) → werden als kleine Quellen-Marke dargestellt
+ *   (Fol. n = Handout-Folie Kap. 1–6; F. n = Folie des jeweiligen Foliensatzes)
  */
 
-export type ChapterId = 'einfuehrung' | 'physisch' | 'lernen' | 'motorik' | 'piaget' | 'kognition2' | 'bindung';
+export type ChapterId =
+  | 'einfuehrung'
+  | 'physisch'
+  | 'lernen'
+  | 'motorik'
+  | 'piaget'
+  | 'kognition2'
+  | 'bindung'
+  | 'emotionen'
+  | 'sprache'
+  | 'selbst'
+  | 'sozial'
+  | 'jugend'
+  | 'abweichungen';
 
 export type FigureKey =
   | 'konvergenzmodell'

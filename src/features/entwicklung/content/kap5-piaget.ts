@@ -7,7 +7,7 @@ export const kap5: Chapter = {
   title: 'Kognition I: Piagets Theorie',
   date: '29.10.',
   folien: 'Fol. 36–43',
-  lohaus: '2.5 (ohne Tab. 2.5) · Kap. 9 S. 146 (Definition Kognition)',
+  lohaus: '2.5 (ohne Tab. 2.5 und ohne 2.5.3) · Kap. 9 S. 146 (Definition Kognition)',
   color: '#d55181',
   kern: [
     'Das Kind ist ein **aktiver, intrinsisch motivierter Lerner**.',
@@ -117,6 +117,24 @@ export const kap5: Chapter = {
             { term: 'Zentrierung', text: 'Ausrichtung auf nur eine Dimension bzw. einen Zustand (z. B. nur Höhe des Glases). (Fol. 41)' },
           ],
         },
+        {
+          t: 'list',
+          title: 'Objektpermanenz entwickelt sich schrittweise (F. 7–10; LB S. 30–31)',
+          items: [
+            '**Bis ca. 4 Monate:** verdecktes Objekt existiert nicht mehr («aus den Augen, aus dem Sinn»).',
+            '**4–8 Monate:** erste Suchansätze, Abbruch, wenn nicht sofort gefunden.',
+            '**8–12 Monate:** Suche nach (teil)verdeckten Objekten, aber **A-nicht-B-Suchfehler** – das Objektschema ist noch an die eigene erfolgreiche Suchhandlung gebunden. Der Fehler zeigt also **teilweise vorhandene** Objektpermanenz.',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'beispiel',
+          title: 'Klasseninklusion & Pendelversuch',
+          text: [
+            '**Klasseninklusion** (präoperational): «Hat es mehr Tulpen oder mehr Blumen?» → «Mehr Tulpen» – Zentrierung auf eine Dimension. (F. 12)',
+            '**Pendelversuch** (Inhelder & Piaget, 1958): Formal-operationale Jugendliche variieren **eine** Variable (Länge oder Gewicht) und halten die andere konstant; konkret-operationale Kinder gehen unsystematisch vor. (F. 14; LB S. 35–36)',
+          ],
+        },
         { t: 'figure', fig: 'erhaltung' },
         {
           t: 'callout',
@@ -151,6 +169,46 @@ export const kap5: Chapter = {
           ],
         },
         { t: 'p', text: '(Fol. 43) – Die neueren Befunde in Kapitel 6 (intuitives Wissen, ToM) zeigen, wie viel früher Kinder vieles können.' },
+      ],
+    },
+    {
+      id: 'glossar',
+      title: 'Prüfungsbegriffe aus dem Glossar',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'Alle Begriffe aus dem «Glossar zu Kognition 1 (Piaget)», die oben noch nicht als Karteikarte vorkommen.',
+        },
+        {
+          t: 'defs',
+          items: [
+            { term: 'Intrinsische Motivation', text: 'Motivation **von innen heraus**: Kinder wollen von sich aus die Welt verstehen («kleine Forscher»), ohne äussere Belohnung. Grundannahme Piagets. (F. 3; LB S. 29)' },
+            { term: 'Äquilibrium', text: 'Gleichgewicht zwischen den vorhandenen Schemata und der Erfahrung; wird nach erfolgreicher Akkommodation wiederhergestellt. (F. 4; LB S. 29)' },
+            { term: 'Disäquilibrium', text: 'Ungleichgewicht, das entsteht, wenn eine **Assimilation misslingt** (neue Information passt nicht ins Schema) – Antrieb für Akkommodation und damit für Entwicklung. (F. 4)' },
+            { term: 'Adaptation', text: 'Zunehmende **Anpassung an die Umwelt** durch das Zusammenspiel von Assimilation und Akkommodation; Ergebnis sind komplexere Denkstrukturen. (F. 4; LB S. 29)' },
+            {
+              term: 'Sensumotorische Phase',
+              text: '**0–2 Jahre**: Denken über Wahrnehmen und Handeln; Entwicklung der **Objektpermanenz** (mit A-nicht-B-Fehler) und Verinnerlichung von Handlungen → qualitativer Sprung zur Symbolfunktion. (F. 7–10; LB S. 30–31)',
+            },
+            {
+              term: 'Präoperationale Phase',
+              text: '**2–6 Jahre**: symbolisches Denken, aber **egozentrisch**, statisch, **zentriert** auf eine Dimension; fehlende **Invarianz** (Erhaltung) und fehlende Reversibilität. (F. 11–12; LB S. 32–35)',
+            },
+            {
+              term: 'Konkret-operationale Phase',
+              text: '**7–11 Jahre**: mehrdimensionales, reversibles, logisches Denken; Erhaltungsaufgaben gelöst, Perspektivübernahme, Klassifikation und Seriation – aber **an Konkretes gebunden**. (F. 13; LB S. 35)',
+            },
+            {
+              term: 'Formal-operationale Phase',
+              text: '**Ab 12 Jahren**: **abstraktes**, hypothetisches («Was wäre, wenn …»), systematisches Denken nach formal-logischen Regeln (Pendelversuch: eine Variable variieren, andere konstant halten). (F. 14; LB S. 35–36)',
+            },
+            {
+              term: 'Perspektivübernahme',
+              text: 'Fähigkeit, die Sicht (räumlich, gedanklich, emotional) einer anderen Person einzunehmen. Fehlt nach Piaget präoperational (Drei-Berge-Versuch); mit einfachen Aufgaben (Bilderbuch: Löwe vorne, Elefant hinten) gelingt sie schon 3- bis 4-Jährigen. (F. 11; LB S. 33)',
+            },
+          ],
+        },
       ],
     },
   ],

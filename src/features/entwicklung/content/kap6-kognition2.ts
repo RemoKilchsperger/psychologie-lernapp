@@ -75,6 +75,17 @@ export const kap6: Chapter = {
             ['**Schwerkraft**', 'Nicht unterstützte Gegenstände fallen herunter; mit 12 Monaten werden Proportion und Form des aufliegenden Objekts beachtet'],
           ],
         },
+        {
+          t: 'list',
+          title: 'Wichtige Befunde (F. 10–13; LB S. 148–151)',
+          items: [
+            '**Spelke (0;4), Solidität:** Nach Habituation fast doppelt so lange Blickzeit beim unmöglichen Ereignis (Ball scheinbar durch den Tisch). **Kontrollbedingung:** Ein Ball unter dem Tisch wird nicht generell länger angeschaut → der Effekt kommt von der **Erwartungsverletzung**.',
+            '**Schwerkraft (Baillargeon):** 3 Monate: ohne Kontakt fällt ein Objekt; 5 Monate: Art des Kontakts (oben vs. seitlich); ca. 6 Monate: Ausmass des Kontakts; ca. 12 Monate: Proportion/Form.',
+            '**Verdeckung:** Schon mit ca. 2 Monaten Erwartung, dass Verdecktes unsichtbar und Verdeckendes sichtbar ist (Aguiar & Baillargeon, 1999) – Rüebli-Experiment: Die grosse Karotte müsste in der Lücke sichtbar sein.',
+            '**Wynn-Experiment:** 1 + 1 = 1 überrascht Säuglinge → **rudimentäres Mengenverständnis**, kein Rechnen.',
+            '**Bereichsspezifität:** Schacherfahrene Kinder merken sich Schachpositionen besser als Erwachsene (Chi et al., 1982).',
+          ],
+        },
         { t: 'figure', fig: 'karotte' },
         {
           t: 'list',
@@ -82,7 +93,8 @@ export const kap6: Chapter = {
           items: [
             'Früh Unterscheidung **belebt/unbelebt**: 2 Monate alte Säuglinge lächeln Menschen- mehr als Puppengesichter an; kommunizieren eher mit Menschen, greifen eher nach Objekten. Hinweise: geschwungene Konturen, Fell, Laute.',
             '**Nur Lebewesen bewegen sich selbst** (mit 7 Monaten; Grundannahme vermutlich schon bei Neugeborenen).',
-            '**Kindergartenalter:** Nur Lebewesen wachsen, erkranken, heilen; Lebewesen haben Organe, Maschinen technische Innereien; Pflanzen sind Lebewesen.',
+            '**Ab ca. 4 J. (Kindergartenalter):** Nur Lebewesen wachsen, pflanzen sich fort, erkranken, heilen (Wunde vs. Autokratzer); 4- bis 5-Jährige ordnen Lebewesen Organe, Maschinen technische Innereien zu.',
+            '**Pflanzen** werden erst im **Grundschulalter** als Lebewesen erkannt. (F. 14; LB S. 149–150)',
           ],
         },
       ],
@@ -267,7 +279,115 @@ export const kap6: Chapter = {
           text: [
             'IQ – Schulleistung **r = .44**; Motivation – Schulleistung **r = .28** (Kriegbaum et al., 2018).',
             'Schule verbessert den IQ; Selbstkonzept und Fachinteresse wirken **wechselseitig** mit Leistungen.',
-            'Persönlichkeit (intellektuelle Neugier, Gewissenhaftigkeit) trägt neben g zur akademischen Leistung bei.',
+            'Persönlichkeit trägt neben g zur Leistung bei – **Pfadmodell** (von Stumm et al., 2011): g → Leistung **.35**, intellektuelle Neugier **.20**, Gewissenhaftigkeit **.20** («hungry mind»). IQ ist der stärkste Einzelprädiktor, aber nicht der einzige.',
+          ],
+        },
+        {
+          t: 'list',
+          title: 'Umwelteinflüsse – weitere Belege (F. 40–42; LB S. 179–182)',
+          items: [
+            '«Ca. 50 % genetisch» gilt für **Unterschiede in einer Stichprobe**, nicht für «50 % meiner Intelligenz sind vererbt».',
+            'Heimkinder profitieren von fördernden (Adoptiv-)Familien; **Flynn-Effekt** (IQ-Anstieg über Generationen); Capron & Duyme (1989): Status der leiblichen **und** der Adoptiveltern wirkt unabhängig.',
+            'Risikofaktoren wirken **kumulativ** (Sameroff et al., 1993): Je mehr Risiken zusammenkommen, desto tiefer der IQ.',
+            'Schule steigert den IQ (sinkt in langen Ferien).',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'glossar',
+      title: 'Prüfungsbegriffe aus dem Glossar',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'Alle Begriffe aus dem «Glossar zu Kognition 2» (Teil a und b), die oben noch nicht als Karteikarte vorkommen.',
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Domänenspezifisches Kernwissen (intuitives Wissen)',
+              text: 'Möglicherweise **angeborenes**, nicht bewusstes Grundwissen in bestimmten Bereichen (Physik, Biologie, Psychologie), das schnelle Wissenszuwächse ohne viel Lernerfahrung erlaubt; evolutionär plausibel. (F. 7; LB S. 44–45)',
+            },
+            {
+              term: 'Privilegierte Wissensgebiete',
+              text: 'Bereiche mit intuitivem Kernwissen: **Physik, Biologie, Psychologie**. Nicht privilegierte Bereiche (Lesen, Schach) brauchen explizites Lernen und viel Erfahrung. (F. 7)',
+            },
+            {
+              term: 'Geteilte Aufmerksamkeit (joint attention)',
+              text: 'Kind und Bezugsperson richten ihre Aufmerksamkeit **gemeinsam auf dasselbe Objekt**. Bei Wygotski ein Mittel der Unterstützung; beim Wortlernen schafft sie einen gemeinsamen Bezugspunkt. (F. 4; LB S. 220)',
+            },
+            { term: 'Kontinuitätsprinzip', text: 'Objekte bewegen sich **kontinuierlich**, auf zusammenhängenden Bahnen, ohne Sprünge. Säuglinge sind überrascht, wenn das verletzt wird. (F. 8)' },
+            { term: 'Soliditätsprinzip', text: 'Feste Objekte können sich **nicht durchdringen**. Spelke: 0;4 schauen länger, wenn ein Ball scheinbar durch einen Tisch fällt. (F. 8–10)' },
+            { term: 'Schwerkraftprinzip', text: '**Nicht unterstützte** Objekte fallen herunter; das Verständnis verfeinert sich von 3 Monaten (Kontakt ja/nein) bis 12 Monate (Proportion/Form). (F. 8, 11)' },
+            {
+              term: 'Experiment zur falschen Überzeugung (False-Belief-Aufgabe)',
+              text: 'Prüft, ob ein Kind versteht, dass eine andere Person etwas **Falsches glauben** kann (Smarties-Versuch, Sally-Anne). Klassisch gelöst zwischen 3 und 5 J., vereinfacht schon mit 2½ J. Erfordert: falsche Überzeugung erkennen, Frage verstehen/beantworten, eigenes Wissen hemmen. (F. 16–20; LB S. 152–153)',
+            },
+            {
+              term: 'Impulskontrolle (inhibitorische Kontrolle)',
+              text: 'Fähigkeit, einen spontanen Handlungsimpuls oder das eigene Wissen **zu unterdrücken** (z. B. bei Sally-Anne nicht auf den echten Ort zeigen). Hohe Inhibitionsanforderung erschwert False-Belief-Aufgaben. Gesteuert vom präfrontalen Kortex. (F. 19–20)',
+            },
+            { term: 'Explorieren', text: 'Aktives Erkunden der Umwelt (anfassen, ausprobieren). Angebote zum Explorieren fördern die Intelligenz; im Bindungskontext Gegenspieler des Bindungssystems. (F. 41)' },
+            {
+              term: 'Ontologische Ebene',
+              text: 'Oberste, globalste Ebene der Kategorienhierarchie (z. B. **Lebewesen** vs. unbelebte Dinge). Kinder kategorisieren zuerst global, später auf der Basisebene (Mandler). (F. 22–23; LB S. 153–154)',
+            },
+            {
+              term: 'Basisebene',
+              text: 'Mittlere Ebene der Kategorienhierarchie (z. B. **Hunde**), zwischen übergeordneter (Tiere) und untergeordneter Ebene (Luchse). Früher galt sie als zuerst gelernt; heute: global → Basisebene. (F. 22–23)',
+            },
+            {
+              term: 'Kausales Denken',
+              text: 'Erkennen von **Ursache-Wirkungs-Zusammenhängen** zwischen Objekten, Handlungen oder beiden. 7 Monate einfach, 15 Monate mehrstufige Ketten, ca. 4 J. Alltag, systematische Hypothesenprüfung erst 12–13 J. (F. 25–28; LB S. 155–157)',
+            },
+            {
+              term: 'Induktives Schlussfolgern',
+              text: 'Vom **Besonderen auf das Allgemeine**; erzeugt neues Wissen, kann aber falsch sein (nur weisse Schwäne gesehen). Schon 2-Jährige übertragen Eigenschaften auf Kategoriemitglieder. (F. 29–31; LB S. 157)',
+            },
+            {
+              term: 'Deduktives Schlussfolgern',
+              text: 'Vom **Allgemeinen auf das Besondere**; der Schluss folgt **zwingend** aus den Prämissen. Mit Fantasierahmen lösen schon 4-Jährige «Alle Katzen bellen …»; abstrakte Aufgaben erst später. (F. 29–32; LB S. 158–159)',
+            },
+            { term: 'g-Faktor', text: '**Allgemeine Intelligenz** (Spearman, 1927), die allen Intelligenzleistungen zugrunde liegt; beeinflusst die s-Faktoren stark und sagt Schul- und Berufserfolg vorher. (F. 37; LB S. 167)' },
+            { term: 's-Faktoren', text: '**Spezifische** Begabungsfaktoren für einzelne Aufgabenbereiche (z. B. verbal, mathematisch) im Modell von Spearman. (F. 37)' },
+            {
+              term: 'Fluide Intelligenz',
+              text: 'Weitgehend angeborene, kulturunabhängige Denkfähigkeit (Cattell): Verarbeitungsgeschwindigkeit, schlussfolgerndes Denken. Höhepunkt im frühen Erwachsenenalter, **dann Abnahme**. (F. 38; LB S. 168)',
+            },
+            {
+              term: 'Kristalline Intelligenz',
+              text: '**Bildungs- und kulturabhängiges** Wissen (Cattell): Faktenwissen, Wortschatz, Rechnen; von der fluiden beeinflusst. Bleibt **stabil oder steigt**. (F. 38)',
+            },
+            {
+              term: 'Primärfaktoren (Thurstone)',
+              text: '**7** Faktoren statt eines g: räumliches Vorstellen, Schlussfolgern, Merkfähigkeit, Wahrnehmungsgeschwindigkeit, Rechnen, Sprachverständnis, Wortflüssigkeit. Sie korrelieren → spricht doch für einen gemeinsamen Faktor. (F. 39; LB S. 167)',
+            },
+            {
+              term: 'Sozioökonomischer Status (SES)',
+              text: 'Soziale Stellung einer Familie aus **Bildung, Einkommen und Beruf**. Niedriger SES ist Risikofaktor für Intelligenz (geringe Bildung der Mutter, geringes Einkommen …) und hängt mit Belohnungsaufschub, Gesundheit u. a. zusammen. (F. 41; LB S. 180)',
+            },
+            {
+              term: 'Kumulation (von Risikofaktoren)',
+              text: '**Anhäufung** mehrerer Risikofaktoren: Nicht ein einzelnes Risiko, sondern die **Anzahl** der Risiken sagt Entwicklungsprobleme (z. B. tieferen IQ) vorher (Sameroff et al., 1993). (F. 41)',
+            },
+            {
+              term: 'Emotionale Responsivität',
+              text: 'Einfühlsames, **warmes und zeitnahes Eingehen** der Eltern auf die Gefühle und Signale des Kindes; förderlich für Intelligenz. Verwandt mit Feinfühligkeit (Bindung) und der Dimension Responsivität der Erziehungsstile. (F. 41)',
+            },
+            {
+              term: 'Akademisches Selbstkonzept',
+              text: 'Schulisches Selbstkonzept: Bild der eigenen **schulischen Fähigkeiten** allgemein; hängt **wechselseitig** mit Leistung zusammen (r ≈ .42). Teil des hierarchischen Selbstkonzeptmodells (Shavelson). (F. 43; LB S. 233)',
+            },
+            {
+              term: 'Fachselbstkonzept',
+              text: 'Selbstkonzept für ein **einzelnes Fach** (z. B. Mathe-Selbstkonzept); hängt am engsten mit der Leistung zusammen (bis r ≈ .70). Mathe- und Sprachselbstkonzept sind kaum korreliert (I/E-Modell). (F. 43; LB S. 233–234)',
+            },
+            {
+              term: 'Gewissenhaftigkeit',
+              text: 'Big-Five-Persönlichkeitsmerkmal: sorgfältig, organisiert, ausdauernd, pflichtbewusst. Sagt Schulleistung neben dem IQ voraus (Pfadmodell: .20, gleich stark wie intellektuelle Neugier). (F. 43)',
+            },
           ],
         },
       ],

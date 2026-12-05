@@ -117,10 +117,18 @@ export const kap1: Chapter = {
           t: 'table',
           head: ['Theorie-Typ', 'Umwelt aktiv?', 'Individuum aktiv?'],
           rows: [
-            ['**Reifeprozesse**', 'nein', 'nein'],
-            ['**Lerntheorie**', 'ja', 'nein'],
-            ['**Interaktionistische / systemische Theorien** (z. B. Piaget)', 'ja', 'ja'],
+            ['**Reifeprozesse** (innerer Bauplan)', 'nein', 'nein'],
+            ['**Lerntheorie** (Verhalten durch Reize und Konsequenzen geformt)', 'ja', 'nein'],
+            ['**Konstruktivistische Theorie: Piaget** (Kind konstruiert Wissen selbst)', 'nein', 'ja'],
+            ['**Interaktionistische / systemische Theorien** (z. B. Bronfenbrenner)', 'ja', 'ja'],
           ],
+          caption: 'Vier Theoriefamilien nach der Aktivität von Subjekt und Umwelt (Fol. 4; VL-Zusammenfassung F. 13)',
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Korrigiert: Piaget ≠ beide aktiv',
+          text: 'Bei **Piaget** ist das **Subjekt aktiv, die Umwelt passiv** (soziale Stimulation hat wenig Bedeutung). «Beide aktiv» sind die **interaktionistischen/systemischen** Theorien wie Bronfenbrenner. Lerntheorie ist das Gegenstück zu Piaget (Umwelt aktiv, Subjekt passiv).',
         },
         {
           t: 'callout',
@@ -197,6 +205,88 @@ export const kap1: Chapter = {
           tone: 'achtung',
           title: 'Was ist womit konfundiert?',
           text: ['Querschnitt: **Alter × Kohorte**', 'Längsschnitt: **Alter × Testzeitpunkt** (+ Testungseffekte)'],
+        },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          title: 'Moodle: «Erläuterungen zu Stabilität»',
+          text: 'Die Moodle-Einheit zur Stabilität ist prüfungsrelevant. Kernidee: Stabilität meint meist die **Stabilität der Rangpositionen** (Korrelation derselben Personen über zwei Zeitpunkte) – sie lässt sich nur im **Längsschnitt** berechnen. (F. 17; LB S. 58)',
+        },
+      ],
+    },
+    {
+      id: 'glossar',
+      title: 'Prüfungsbegriffe aus dem Glossar',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'Alle Begriffe aus dem «Glossar zu Einführung in Entwicklung», die oben noch nicht als Karteikarte vorkommen. Jeder Begriff erscheint auch unter «Karteikarten».',
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Genexpression',
+              text: 'Ob und wie stark ein Gen «angeschaltet» wird (abgelesen und wirksam ist). Die **Umwelt beeinflusst die Genexpression**: Jungen mit genetischer Disposition für Aggression waren nur nach erlebter Misshandlung aggressiver. (F. 11; VL)',
+            },
+            {
+              term: 'Disposition',
+              text: 'Anlage bzw. Bereitschaft, ein bestimmtes Merkmal oder Verhalten zu entwickeln (z. B. genetische Disposition für Aggression); ob sie sich zeigt, hängt von der Umwelt ab. (F. 11)',
+            },
+            {
+              term: 'Reaktionsspielraum (range of reaction)',
+              text: 'Genetisch festgelegtes Spektrum möglicher Reaktionen auf verschiedene Umwelten → Menschen reagieren unterschiedlich auf dieselbe Umwelt, die optimale Umwelt ist nicht für alle gleich. Lohaus: Modifikationsbreite. (F. 11; LB S. 11)',
+            },
+            {
+              term: 'Passive Anlage-Umwelt-Korrelation',
+              text: 'Eltern geben Gene weiter **und** gestalten eine dazu passende Umwelt; das Kind trägt nichts bei (Musiker-Eltern: Anlage + Instrumente im Haus). Bedeutsam v. a. in der **Kindheit**, nimmt ab. (F. 12; LB S. 73)',
+            },
+            {
+              term: 'Evokative (evozierende) Anlage-Umwelt-Korrelation',
+              text: 'Das Kind ruft durch genetisch mitbedingtes Verhalten Reaktionen der Umwelt hervor, die das Verhalten verstärken (lächelndes Baby wird öfter auf den Arm genommen). Bedeutung **über die Lebensspanne gleich**. (F. 12; LB S. 73)',
+            },
+            {
+              term: 'Aktive Anlage-Umwelt-Korrelation (niche picking)',
+              text: 'Das Individuum sucht sich eine zu seiner Anlage passende Umwelt (bewegungsfreudiges Kind sucht aktive Freunde). Wird **ab dem Jugendalter zunehmend** wichtiger; erklärt, warum sich der IQ Adoptierter mit dem Alter den leiblichen Eltern angleicht. (F. 12; LB S. 11, 73)',
+            },
+            {
+              term: 'Interaktionistische und systemische Theorien',
+              text: 'Theoriefamilie, in der **Subjekt und Umwelt aktiv** sind und sich wechselseitig beeinflussen; Entwicklung im Kontext verschachtelter Systeme (z. B. Bronfenbrenner). (F. 13; LB Kap. 2.8)',
+            },
+            {
+              term: 'Mikrosystem',
+              text: 'Lebensbereiche mit **direkter Interaktion** des Kindes (Familie, Schule, Freunde). (F. 14; LB S. 46)',
+            },
+            {
+              term: 'Mesosystem',
+              text: '**Beziehungen zwischen Mikrosystemen**, in denen das Kind selbst ist (Eltern ↔ Schule, z. B. Elternsprechtag). (F. 14)',
+            },
+            {
+              term: 'Exosystem',
+              text: 'Bereiche, an denen das Kind **nicht direkt beteiligt** ist, die aber auf es wirken (Arbeitsplatz der Eltern prägt die Regeln zuhause). (F. 14)',
+            },
+            {
+              term: 'Makrosystem',
+              text: '**Kultur, Werte, Gesetze** einer Gesellschaft; setzen und beschränken Möglichkeiten (z. B. Einschulungsalter). (F. 14; LB S. 47)',
+            },
+            {
+              term: 'Chronosystem',
+              text: '**Zeitdimension**: Veränderung aller Ebenen über die Zeit; die Bedeutung der Systeme ändert sich mit dem Alter. (F. 14; LB S. 47)',
+            },
+            {
+              term: 'Querschnittmethode',
+              text: 'Verschiedene Altersgruppen werden **einmal, zum selben Zeitpunkt** untersucht. Schnell und ökonomisch, aber keine intraindividuelle Veränderung; **Alter und Kohorte konfundiert**. (F. 16; LB S. 55–57)',
+            },
+            {
+              term: 'Längsschnittmethode',
+              text: '**Dieselbe Stichprobe** wird zu mehreren Zeitpunkten untersucht. Erfasst intraindividuelle Veränderung und Stabilität, aber Testungseffekte, selektiver Drop-out, hoher Aufwand; **Alter und Messzeitpunkt konfundiert**. (F. 17; LB S. 57–60)',
+            },
+            {
+              term: 'Konvergenzmodell (Kohorten-Sequenz-Modell)',
+              text: 'Mehrere **kurze, überlappende Längsschnitte** verschiedener Kohorten (Bell, 1953): langer Altersbereich in kurzer Zeit; weichen die Kohorten im Überlappungsbereich ab → Hinweis auf **Kohorteneffekt**. (F. 18; LB S. 60–61)',
+            },
+          ],
         },
       ],
     },

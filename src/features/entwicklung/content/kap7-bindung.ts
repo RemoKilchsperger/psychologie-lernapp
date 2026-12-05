@@ -401,5 +401,54 @@ export const kap7: Chapter = {
         },
       ],
     },
+    {
+      id: 'glossar',
+      title: 'Prüfungsbegriffe aus dem Glossar',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'Alle Begriffe aus dem «Glossar zu Bindung», die oben noch nicht als Karteikarte vorkommen.',
+        },
+        {
+          t: 'defs',
+          items: [
+            { term: 'Bonding', text: 'Bindung der **Eltern an das Kind** (Gegenrichtung zur Bindung des Kindes an die Bezugsperson); wird z. B. durch das soziale Lächeln gefördert. (F. 4; LB S. 132)' },
+            {
+              term: 'Fremde-Situations-Test (Strange Situation Test)',
+              text: 'Laborverfahren (Ainsworth et al., 1978) zur Erfassung der **Bindungsqualität** mit **12–18 Monaten**: 8 Episoden mit steigender Belastung (fremder Raum, fremde Person, Trennung, Alleinsein); besonders aussagekräftig sind die **Wiedervereinigungen**. (F. 12–13; LB S. 136)',
+            },
+            {
+              term: 'Bindungsqualität (= Bindungstyp = Bindungsstil)',
+              text: 'Art der Bindung eines Kindes an eine bestimmte Bezugsperson; im Fremde-Situations-Test als **sicher (B), unsicher-vermeidend (A), unsicher-ambivalent (C)** oder **desorganisiert (D)** klassifiziert. Kann sich je nach Bezugsperson unterscheiden. (F. 14–18; LB S. 137, 270)',
+            },
+            {
+              term: 'Sichere Bindung (B)',
+              text: '**60–70 %**. Bezugsperson ist **sichere Basis** für Exploration und **sicherer Hafen** bei Belastung; evtl. Weinen bei Trennung, **Freude und Nähesuchen bei Rückkehr**, schnell zu beruhigen. Entsteht durch feinfühlige, verlässliche Zuwendung. (F. 14)',
+            },
+            {
+              term: 'Unsicher-vermeidende Bindung (A)',
+              text: '**15–20 %**. Kaum Kummer bei Trennung, Fremde wie Mutter behandelt, **keine Reaktion bzw. Meiden bei Rückkehr** – trotzdem **erhöhtes Kortisol**. Entsteht durch wenig Zuverlässigkeit/Zurückweisung. Waage: Übergewicht Exploration. (F. 15)',
+            },
+            {
+              term: 'Unsicher-ambivalente Bindung (C)',
+              text: '**10–15 %**. Viel Nähesuchen, wenig Exploration; bei Rückkehr **wütend und kaum zu trösten**. Entsteht durch wechselnd zuverlässige/unzuverlässige Zuwendung. Waage: Übergewicht Bindungsverhalten. (F. 16)',
+            },
+            {
+              term: 'Desorganisierte (desorientierte) Bindung (D)',
+              text: '**5–10 %**. Widersprüchliches, konfuses Verhalten: Einfrieren, Stereotypien, unvollständige Bewegungen. «Unlösbares Problem»: Bezugsperson ist zugleich Sicherheit und **Quelle der Angst**. Deutlichste Risiken für die spätere Entwicklung. (F. 17–18, 22)',
+            },
+            {
+              term: 'Experimentalgruppe',
+              text: 'Gruppe, die in einem Experiment die **Intervention/Bedingung erhält** (van den Boom: Feinfühligkeitstraining für Mütter). Bei **zufälliger Zuteilung** (Randomisierung) erlaubt der Vergleich mit der Kontrollgruppe kausale Schlüsse. (F. 19–20)',
+            },
+            {
+              term: 'Kontrollgruppe',
+              text: 'Vergleichsgruppe **ohne Intervention** (van den Boom: keine Schulung). Unterschiede zur Experimentalgruppe (62 % vs. 28 % sicher gebunden) lassen sich dann auf die Intervention zurückführen. (F. 19–20)',
+            },
+          ],
+        },
+      ],
+    },
   ],
 };
