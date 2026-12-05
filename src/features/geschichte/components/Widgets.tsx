@@ -45,6 +45,14 @@ export function Widget({ id }: { id: WidgetId }) {
       return <Instanzen />;
     case 'adler':
       return <Adler />;
+    case 'jung-psyche':
+      return <JungPsyche />;
+    case 'klassisch':
+      return <Klassisch />;
+    case 'operant':
+      return <Operant />;
+    case 'ns-chronik':
+      return <NsChronik />;
   }
 }
 
@@ -153,6 +161,9 @@ const EPOCH_TASKS = [
   { what: 'Külpe in Würzburg (1894)', nr: 5 },
   { what: 'Mittwoch-Gesellschaft (1902)', nr: 6 },
   { what: 'Gestaltpsychologie (ab 1910)', nr: 6 },
+  { what: 'Watsons «kleiner Albert» (1920)', nr: 6 },
+  { what: 'Göring-Institut (1936)', nr: 6 },
+  { what: 'Gründung der Humanistischen Psychologie (1962)', nr: 7 },
   { what: 'Auflösung des Schulendenkens', nr: 7 },
 ];
 
@@ -1251,6 +1262,365 @@ function Adler() {
           <p>{ADLER[sel].d}</p>
           <p className="muted small">Leserichtung: Der Lebensplan (unten) bestimmt über Leitlinien und Lebensstil das sichtbare Verhalten (oben).</p>
         </div>
+      </div>
+    </Shell>
+  );
+}
+
+/* ───────────── Jung: Modell der Psyche ───────────── */
+
+const JUNG = {
+  bewusst: { t: 'Bewusstsein', d: 'Reich der **Sprache**. Nur ein kleiner Teil der Psyche; sein Zentrum ist das **Ich**. (B10/F. 4–5)' },
+  ich: { t: 'Ich', d: 'Zentrum des **Bewusstseins** – aber nicht der ganzen Psyche. Über die Ich-Selbst-Achse steht es mit dem Selbst in Verbindung. (B10/F. 5)' },
+  persoenlich: {
+    t: 'Persönliches Unbewusstes',
+    d: 'Enthält **Verdrängtes** und Vergessenes aus dem eigenen Leben, organisiert in **Komplexen** (K) – nicht alles ist sexuell (Abgrenzung zu Freud). (B10/F. 4)',
+  },
+  komplex: {
+    t: 'Komplex (K)',
+    d: 'Gefühlsbetonte Vorstellungsgruppe, z. B. **Autoritäts- oder Mutterkomplex**. Jeder Komplex hat einen **archetypischen Kern**. Zieht er zu viel Libido an sich, wird er **überwertig** → Neurose. (B10/F. 4, 8 + Notiz)',
+  },
+  kollektiv: {
+    t: 'Kollektives Unbewusstes',
+    d: '**Erbe der Menschheit**, allen Menschen gemeinsam; enthält die **Archetypen**. Mythen gelten als seine Projektion. Siehe Schichtenmodell unten. (B10/F. 4, 6)',
+  },
+  archetyp: {
+    t: 'Archetyp (A)',
+    d: '**Urbild** wie Vater, Mutter («Grosse Mutter»), Held, Selbst; zeigt sich in Träumen, Mythen und Symbolen – z. B. das **Meer** als Urbild des Mütterlichen. (B10/F. 4, 6–7)',
+  },
+  selbst: {
+    t: 'Selbst',
+    d: '**Zentrum und Ganzheit** der Psyche (nicht das Ich!); Symbol: **Mandala**. (B10/F. 5, 7)',
+  },
+  achse: {
+    t: 'Ich-Selbst-Achse',
+    d: 'Verbindung zwischen Ich und Selbst. Entlang dieser Achse verläuft die **Individuation** – die lebenslange Selbstwerdung, in der Bewusstes und Unbewusstes integriert werden. (Notiz)',
+  },
+} as const;
+type JungId = keyof typeof JUNG;
+
+function JungPsyche() {
+  const [sel, setSel] = useState<JungId>('selbst');
+  const hit = (id: JungId, child: ReactNode, extra = '', key?: string) => (
+    <g
+      key={key}
+      className={'gs-hit gs-jung ' + extra + (sel === id ? ' on' : '')}
+      role="button"
+      tabIndex={0}
+      aria-label={JUNG[id].t}
+      onClick={(ev) => {
+        ev.stopPropagation();
+        setSel(id);
+      }}
+      onKeyDown={keyAct(() => setSel(id))}
+    >
+      {child}
+    </g>
+  );
+  return (
+    <Shell title="Interaktiv: Jungs Modell der Psyche – klicke auf eine Schicht oder ein Element" note="Nachgezeichnet nach B10/F. 5: K = Komplexe, A = Archetypen. Vereinfachte Darstellung.">
+      <div className="gs-split">
+        <svg viewBox="0 0 300 250" className="gs-svg" role="group" aria-label="Schichten der Psyche nach Jung">
+          {hit('bewusst', <rect x="4" y="4" width="292" height="58" rx="10" />, 'l1')}
+          <text x="12" y="20" className="gs-t s b" style={{ textAnchor: 'start' }}>Bewusstsein</text>
+          <text x="12" y="33" className="gs-t s" style={{ textAnchor: 'start' }}>Reich der Sprache</text>
+          {hit('persoenlich', <rect x="4" y="66" width="292" height="62" rx="10" />, 'l2')}
+          <text x="12" y="82" className="gs-t s b" style={{ textAnchor: 'start' }}>Persönliches Unbewusstes</text>
+          {hit('kollektiv', <rect x="4" y="132" width="292" height="114" rx="10" />, 'l3')}
+          <text x="12" y="148" className="gs-t s b" style={{ textAnchor: 'start' }}>Kollektives Unbewusstes</text>
+          <text x="12" y="161" className="gs-t s" style={{ textAnchor: 'start' }}>Reich der Bilder</text>
+          {hit(
+            'achse',
+            <>
+              <line x1="150" y1="50" x2="150" y2="196" className="gs-jung-axis" />
+              <line x1="150" y1="50" x2="150" y2="196" stroke="transparent" strokeWidth="14" />
+            </>,
+            'axis',
+          )}
+          <text x="158" y="166" className="gs-t s" style={{ textAnchor: 'start' }}>
+            Ich-Selbst-Achse
+          </text>
+          {hit(
+            'ich',
+            <>
+              <circle cx="150" cy="40" r="15" />
+              <text x="150" y="44" className="gs-t b">Ich</text>
+            </>,
+            'node',
+          )}
+          {[60, 240].map((x) =>
+            hit(
+              'komplex',
+              <>
+                <circle cx={x} cy="106" r="12" />
+                <text x={x} y="110" className="gs-t b">K</text>
+              </>,
+              'node',
+              'k' + x,
+            ),
+          )}
+          {[70, 230].map((x) =>
+            hit(
+              'archetyp',
+              <>
+                <circle cx={x} cy="190" r="12" />
+                <text x={x} y="194" className="gs-t b">A</text>
+              </>,
+              'node',
+              'a' + x,
+            ),
+          )}
+          <line x1="240" y1="118" x2="230" y2="178" className="gs-line dashed" />
+          {hit(
+            'selbst',
+            <>
+              <circle cx="150" cy="212" r="24" />
+              <text x="150" y="216" className="gs-t b">Selbst</text>
+            </>,
+            'node self',
+          )}
+        </svg>
+        <div className="gs-detail">
+          <h4>{JUNG[sel].t}</h4>
+          <p>
+            <Rich text={JUNG[sel].d} />
+          </p>
+          <p className="muted small">Gestrichelt (rechts): Jeder Komplex hat einen archetypischen Kern.</p>
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
+/* ───────────── Klassisches Konditionieren ───────────── */
+
+const KLASSISCH = {
+  pawlow: {
+    name: 'Pawlows Hund',
+    ns: 'Glockenton',
+    us: 'Futter (Fleischpulver)',
+    ur: 'Speichelfluss',
+    cr: 'Speichelfluss',
+    note: 'Pawlow bemerkte, dass der Speichel schon bei Geräuschen vor der Fütterung floss. (B12/F. 4)',
+  },
+  albert: {
+    name: 'Kleiner Albert',
+    ns: 'weisse Ratte',
+    us: 'Hammerschlag auf Stahlblech',
+    ur: 'Schreck, Weinen',
+    cr: 'Schreck, Weinen (Angst)',
+    note: 'Watson & Rayner (1920): Mit 9 Monaten keine Angst vor der Ratte, nach der Kopplung mit 11 Monaten löst die Ratte allein Angst aus. (B12/F. 7)',
+  },
+} as const;
+const PHASEN = ['Vor der Konditionierung', 'Während der Konditionierung', 'Nach der Konditionierung'];
+
+function Klassisch() {
+  const [ex, setEx] = useState<keyof typeof KLASSISCH>('pawlow');
+  const [ph, setPh] = useState(0);
+  const k = KLASSISCH[ex];
+  const row = (reiz: ReactNode, reaktion: ReactNode, key: string) => (
+    <div className="gs-cc-row" key={key}>
+      <div className="gs-cc-box">{reiz}</div>
+      <span className="gs-cc-arrow" aria-hidden>
+        →
+      </span>
+      <div className="gs-cc-box">{reaktion}</div>
+    </div>
+  );
+  const tag = (t: string, txt: string, cls = '') => (
+    <>
+      <span className={'gs-cc-tag ' + cls}>{t}</span> {txt}
+    </>
+  );
+  return (
+    <Shell title="Interaktiv: Klassisches Konditionieren in drei Phasen" note={k.note}>
+      <div className="ew-chiprow gs-mb">
+        {(Object.keys(KLASSISCH) as (keyof typeof KLASSISCH)[]).map((id) => (
+          <button key={id} className={'ew-chipbtn' + (ex === id ? ' on' : '')} onClick={() => setEx(id)}>
+            {KLASSISCH[id].name}
+          </button>
+        ))}
+      </div>
+      <div className="ew-stages">
+        {PHASEN.map((p, i) => (
+          <button key={p} className={'ew-stage' + (ph === i ? ' on' : '')} style={{ flexGrow: 1 }} onClick={() => setPh(i)}>
+            <span className="ew-stage-nr">{i + 1}</span>
+            <span className="ew-stage-name">{p}</span>
+          </button>
+        ))}
+      </div>
+      <div className="gs-cc gs-mt" aria-live="polite">
+        {ph === 0 && (
+          <>
+            {row(tag('UCS', k.us, 'u'), tag('UCR', k.ur, 'u'), 'a')}
+            {row(tag('NS', k.ns, 'n'), <span className="muted">keine (bzw. keine spezifische) Reaktion</span>, 'b')}
+          </>
+        )}
+        {ph === 1 && row(<>{tag('NS', k.ns, 'n')} + {tag('UCS', k.us, 'u')}</>, tag('UCR', k.ur, 'u'), 'c')}
+        {ph === 2 && row(tag('CS', k.ns, 'c'), tag('CR', k.cr, 'c'), 'd')}
+      </div>
+      <p className="muted small gs-mt">
+        UCS/UCR = unbedingter Reiz / unbedingte Reaktion (angeboren, «unbedingter Reflex») · NS = neutraler Reiz · CS/CR = bedingter Reiz / bedingte
+        Reaktion (erworben, «bedingter Reflex»). Die Kürzel sind eine gängige Lehrbuch-Notation <span className="gs-erg">Ergänzung</span>
+      </p>
+    </Shell>
+  );
+}
+
+/* ───────────── Operantes Konditionieren ───────────── */
+
+type OpCell = 'pv' | 'b2' | 'b1' | 'nv';
+const OP: Record<OpCell, { t: string; d: string; eff: string }> = {
+  pv: { t: 'Positive Verstärkung', d: 'Angenehmer Reiz wird **dargeboten**.', eff: 'Verhalten ↑' },
+  b2: { t: 'Bestrafung 2. Art', d: 'Angenehmer Reiz wird **weggenommen**.', eff: 'Verhalten ↓' },
+  b1: { t: 'Bestrafung 1. Art', d: 'Unangenehmer Reiz wird **dargeboten**.', eff: 'Verhalten ↓' },
+  nv: { t: 'Negative Verstärkung', d: 'Unangenehmer Reiz wird **weggenommen**.', eff: 'Verhalten ↑' },
+};
+const OP_TASKS: { s: string; a: OpCell }[] = [
+  { s: 'Ein Kind räumt sein Zimmer auf und bekommt dafür ein Lob.', a: 'pv' },
+  { s: 'Nach dem Anlegen des Sicherheitsgurts hört das nervige Piepen auf.', a: 'nv' },
+  { s: 'Ein Jugendlicher kommt zu spät nach Hause und muss eine Woche das Handy abgeben.', a: 'b2' },
+  { s: 'Eine Ratte drückt den Hebel und erhält einen leichten Stromschlag.', a: 'b1' },
+  { s: 'Eine Taube pickt auf die Scheibe und erhält ein Futterkorn.', a: 'pv' },
+  { s: 'Nach Einnahme einer Tablette verschwinden die Kopfschmerzen – die Person greift künftig schneller zur Tablette.', a: 'nv' },
+  { s: 'Wer im Strassenverkehr zu schnell fährt, muss eine Busse bezahlen.', a: 'b2' },
+  { s: 'Ein Hund springt auf das Sofa und wird laut angeschrien.', a: 'b1' },
+];
+
+function Operant() {
+  const [sel, setSel] = useState<OpCell | null>(null);
+  const [order, setOrder] = useState(() => shuffle(OP_TASKS.map((_, i) => i)));
+  const [idx, setIdx] = useState(0);
+  const [answer, setAnswer] = useState<OpCell | null>(null);
+  const task = OP_TASKS[order[idx]];
+  const choose = (c: OpCell) => {
+    setSel(c);
+    if (!answer) setAnswer(c);
+  };
+  const next = () => {
+    setAnswer(null);
+    setSel(null);
+    if (idx + 1 >= order.length) {
+      setOrder(shuffle(order));
+      setIdx(0);
+    } else setIdx(idx + 1);
+  };
+  const cell = (c: OpCell) => (
+    <button
+      key={c}
+      className={'gs-op-cell ' + c + (sel === c ? ' on' : '') + (answer ? (c === task.a ? ' correct' : answer === c ? ' wrong' : '') : '')}
+      onClick={() => choose(c)}
+    >
+      <strong>{OP[c].t}</strong>
+      <span>{OP[c].eff}</span>
+    </button>
+  );
+  return (
+    <Shell title="Interaktiv: Vier Arten von Konsequenzen – ordne das Beispiel zu" note="«Positiv/negativ» = hinzufügen/wegnehmen; Verstärkung lässt Verhalten zunehmen, Bestrafung abnehmen. (Nach B12/F. 10)">
+      <div className="ew-trainer-count">
+        Beispiel {idx + 1}/{order.length}
+      </div>
+      <p className="ew-trainer-q">{task.s}</p>
+      <div className="gs-op">
+        <span />
+        <span className="gs-op-head">Reiz darbieten</span>
+        <span className="gs-op-head">Reiz wegnehmen</span>
+        <span className="gs-op-side">angenehm</span>
+        {cell('pv')}
+        {cell('b2')}
+        <span className="gs-op-side">unangenehm</span>
+        {cell('b1')}
+        {cell('nv')}
+      </div>
+      {answer && (
+        <div className={'ew-trainer-fb ' + (answer === task.a ? 'ok' : 'bad')} aria-live="polite">
+          <div>
+            {answer === task.a ? '✓ Richtig: ' : '✗ Nicht ganz – richtig ist: '}
+            <strong>{OP[task.a].t}</strong> – <Rich text={OP[task.a].d} /> {OP[task.a].eff}
+          </div>
+          <button className="btn" onClick={next}>
+            Nächstes Beispiel →
+          </button>
+        </div>
+      )}
+      {!answer && sel === null && <p className="muted small gs-mt">Tipp: Frag dich zuerst «Kommt etwas dazu oder fällt etwas weg?» und dann «Ist es angenehm oder unangenehm?».</p>}
+    </Shell>
+  );
+}
+
+/* ───────────── NS-Chronik ───────────── */
+
+const NS = [
+  {
+    y: '1933',
+    t: 'Machtergreifung',
+    k: 'rezession',
+    items: [
+      '**Gesetz zur Wiederherstellung des Berufsbeamtentums:** jüdische Wissenschaftler müssen gehen; die DGfP protestiert nicht.',
+      '**Bücherverbrennung**, **Verbot der Psychoanalyse**; Emigration u. a. Lewin, Stern, Karl & Charlotte Bühler → Schwerpunkt verlagert sich in die USA.',
+      '**13. Kongress der DGfP in Leipzig:** Beifall für die neuen Machthaber; Ganzheitspsychologie (Krueger) stützt rassistisches Denken.',
+    ],
+  },
+  {
+    y: '1936',
+    t: 'Göring-Institut',
+    k: 'umbau',
+    items: ['**Deutsches Institut für psychologische Forschung und Psychotherapie** in den Räumen des Berliner Psychoanalytischen Instituts.'],
+  },
+  {
+    y: '1938',
+    t: 'Emigration Freud',
+    k: 'rezession',
+    items: ['Nach dem «Anschluss» Österreichs emigriert **Freud nach London** (dort 1939 gestorben) [Ergänzung]; auch die Bühlers verlassen Wien.'],
+  },
+  {
+    y: '1939–45',
+    t: 'Krieg & «Euthanasie»',
+    k: 'verbrechen',
+    items: [
+      '**«Euthanasie»:** mind. **296 000** ermordete psychisch kranke und behinderte Menschen – die Psychiatrie ist aktiv beteiligt.',
+      'Insgesamt rund **350 000 Zwangssterilisationen**; «Am Spiegelgrund» (Wien): Diagnosen «erblicher Abartigkeit» bei Kindern.',
+    ],
+  },
+  {
+    y: '1941',
+    t: 'Diplom',
+    k: 'aufschwung',
+    items: ['**Diplom-Prüfungsordnung** tritt in Kraft → Psychologie wird eigener Studiengang.'],
+  },
+  {
+    y: '1942',
+    t: 'Wehrmachtspsychologie',
+    k: 'aufschwung',
+    items: ['Die **Luftwaffe beschäftigt 150 Psychologen**; die Wehrmacht ist der grösste Arbeitgeber (Eignungsdiagnostik). Im selben Jahr wird die Heerespsychologie aufgelöst.'],
+  },
+] as const;
+const NS_KIND: Record<string, string> = { rezession: 'Rezession', umbau: 'Umbau', verbrechen: 'Verbrechen', aufschwung: 'Aufschwung' };
+
+function NsChronik() {
+  const [sel, setSel] = useState(0);
+  const n = NS[sel];
+  return (
+    <Shell title="Chronik: Psychologie im Nationalsozialismus – wähle ein Jahr" note="(B11/F. 3–7; LB S. 357 f., 388 f., 422)">
+      <div className="ew-stages gs-ns">
+        {NS.map((x, i) => (
+          <button key={x.y} className={'ew-stage ' + x.k + (sel === i ? ' on' : '')} style={{ flexGrow: 1 }} onClick={() => setSel(i)}>
+            <span className="ew-stage-nr">{x.y}</span>
+            <span className="ew-stage-name">{x.t}</span>
+          </button>
+        ))}
+      </div>
+      <div className="gs-detail" aria-live="polite">
+        <h4>
+          {n.y} · {n.t} <span className={'gs-ns-kind ' + n.k}>{NS_KIND[n.k]}</span>
+        </h4>
+        <ul>
+          {n.items.map((it, i) => (
+            <li key={i}>
+              <Rich text={it} />
+            </li>
+          ))}
+        </ul>
       </div>
     </Shell>
   );

@@ -200,8 +200,8 @@ export function Questions() {
     <div className="ew-panel">
       <h2>Leit- & Kontrollfragen</h2>
       <p className="muted">
-        Offene Fragen: Formuliere die Antwort zuerst selbst (laut oder schriftlich), decke dann auf und schätze dich ein. Blöcke 1–7: offizielle Leitfragen; Blöcke
-        8–9: eigene Repetitionsfragen.
+        Offene Fragen: Formuliere die Antwort zuerst selbst (laut oder schriftlich), decke dann auf und schätze dich ein. Blöcke 1–11: offizielle Leitfragen; Block 12
+        (keine offiziellen Leitfragen) und einzelne Zusatzfragen: eigene Repetitionsfragen.
       </p>
 
       <h3 className="gs-h3">Kontrollfragen der Zusammenfassung</h3>

@@ -2,8 +2,9 @@ import type { Chapter, ChapterId, Def } from '../model';
 import { kap1, kap2, kap3 } from './kap1-3';
 import { kap4, kap5, kap6 } from './kap4-6';
 import { kap7, kap8, kap9 } from './kap7-9';
+import { kap10, kap11, kap12 } from './kap10-12';
 
-export const chapters: Chapter[] = [kap1, kap2, kap3, kap4, kap5, kap6, kap7, kap8, kap9];
+export const chapters: Chapter[] = [kap1, kap2, kap3, kap4, kap5, kap6, kap7, kap8, kap9, kap10, kap11, kap12];
 
 export const chapterById = Object.fromEntries(chapters.map((c) => [c.id, c])) as Record<ChapterId, Chapter>;
 
@@ -18,7 +19,7 @@ export const EXAM_INFO = {
   date: '21.01.27',
   format: 'MC (A-Typ & Kprim, ca. 28 Fragen), 60 Min., closed book',
   sources:
-    'Foliensatz + Leitfragen Blöcke 1–7, ergänzt mit Schönpflug (2024), Geschichte und Systematik der Psychologie, 4. Aufl. Zitierweise: (B3/F. 54) = Block 3, Folie 54 · (LB S. 83) = Lehrbuchseite · «Ergänzung» = weder Folie noch Lehrbuch, nur zum Verständnis. Bei Widersprüchen gilt die Folie.',
+    'Foliensätze + Leitfragen Blöcke 1–11, ergänzt mit Schönpflug (2024), Geschichte und Systematik der Psychologie, 4. Aufl. Zitierweise: (B3/F. 54) = Block 3, Folie 54 · (LB S. 83) = Lehrbuchseite · ab Block 10 zählen die Folien pro Foliensatz, z. B. (B10/F. 4) · «Ergänzung» = weder Folie noch Lehrbuch, nur zum Verständnis. Bei Widersprüchen gilt die Folie.',
   kern: [
     '**Kontext:** Psychologie und ihre Geschichte immer im Kontext ihrer Zeit sowie der jeweiligen Menschenbilder und Paradigmen betrachten. (B1/F. 21)',
     '**«Lange Vergangenheit, kurze Geschichte»** (Ebbinghaus 1908): als eigenständige Wissenschaft erst ab 1879 (Wundt, Leipzig). (B1/F. 10, 20)',
@@ -30,5 +31,8 @@ export const EXAM_INFO = {
     '**Schulen um 1900:** Würzburger Schule öffnet für phänomenologische Richtungen; Gestaltpsychologie und Lewin betonen Ganzheit und Person-Umwelt-Interaktion. (B7/F. 46)',
     '**Psychiatrie:** Humoralpathologie bis in die Neuzeit; Psychiatrie entsteht aus der Not überforderter Familien; Zwangsmassnahmen zur «Erziehung» waren verheerend. (B8/F. 64)',
     '**Tiefenpsychologie:** Freud – Unbewusstes, Es/Ich/Über-Ich, Abwehr, Sexualität als Triebenergie; Adler – Minderwertigkeit, Kompensation, Gemeinschaftsgefühl. (B9/F. 77–84)',
+    '**Analytische Psychologie (Jung):** persönliches und kollektives Unbewusstes, Archetypen, Komplexe, Selbst und Individuation; auch die Abspaltungen hörten dem individuellen Leiden zu. (B10/F. 10)',
+    '**Nationalsozialismus:** Psychologinnen und Psychologen waren teils aktiv beteiligt; NS-Ideologie, Rassentheorie und Psychologie waren verbunden; die Psychiatrie wirkte aktiv an den Tötungsverbrechen mit. (B11/F. 8)',
+    '**Behaviorismus & Lebenslauf:** Der Behaviorismus (Pawlow, Watson, Skinner) legte die Grundlagen der Verhaltenstherapie; Charlotte Bühler dehnte die Entwicklungspsychologie auf die ganze Lebensspanne aus. (B12/F. 18)',
   ],
 };

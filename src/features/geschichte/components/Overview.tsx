@@ -67,7 +67,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
       </section>
 
       <section className="ew-kern" style={{ ['--ch' as string]: 'var(--accent)' }}>
-        <h3>Die 10 Kernaussagen</h3>
+        <h3>Die {EXAM_INFO.kern.length} Kernaussagen</h3>
         <ol className="gs-kern">
           {EXAM_INFO.kern.map((k, i) => (
             <li key={i}>
@@ -79,7 +79,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
 
       <section>
         <h3 className="ew-h">Die neun Blöcke – chronologisch entlang des Zeitstrahls</h3>
-        <p className="muted small">Block 1 ist systematisch, die Psychiatriegeschichte (Block 8) läuft als Längsschnitt parallel zu den Epochen.</p>
+        <p className="muted small">Block 1 ist systematisch, die Psychiatriegeschichte (Block 8) läuft als Längsschnitt parallel zu den Epochen. Die Blöcke 9–12 gehören zur Konsolidierungsphase (Epoche 6), Block 12 reicht bis in Epoche 7.</p>
         <div className="ew-chgrid">
           {chapters.map((c) => {
             const qs = quiz.filter((q) => q.ch === c.id);

@@ -16,7 +16,7 @@ import './geschichte.css';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'start', label: 'Übersicht' },
   { id: 'zeitstrahl', label: 'Zeitstrahl' },
-  { id: 'kapitel', label: 'Blöcke 1–9' },
+  { id: 'kapitel', label: 'Blöcke 1–12' },
   { id: 'karten', label: 'Karteikarten' },
   { id: 'fallen', label: 'Stolperfallen' },
   { id: 'fragen', label: 'Leitfragen' },

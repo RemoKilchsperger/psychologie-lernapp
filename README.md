@@ -88,22 +88,22 @@ Karteikarten entstehen automatisch aus allen `defs`-Blöcken.
 
 ## Eigene Lernumgebung: Einführung in die Psychologie und ihre Geschichte
 
-`custom: 'geschichte'` im Fach. Quelle: `G1-1_Einfuehrung-Psychologiegeschichte_Bloecke-1-9_Zusammenfassung.pdf`
-(Blöcke 1–9, inkl. Zeitstrahl S. 2 und Abbildungen). Nutzt die Grundstile von `entwicklung.css` (ew-*) plus `geschichte.css` (gs-*).
+`custom: 'geschichte'` im Fach. Quelle: `Psychologie_Geschichte-der-Psychologie_Zusammenfassung.pdf`
+(Blöcke 1–12, inkl. Zeitstrahl und Abbildungen) und die offiziellen Leitfragen der Blöcke 1–11. Nutzt die Grundstile von `entwicklung.css` (ew-*) plus `geschichte.css` (gs-*).
 
 ```
 src/features/geschichte/
-  GeschichteApp.tsx          Tabs: Übersicht · Zeitstrahl · Blöcke 1–9 · Karteikarten · Stolperfallen · Leitfragen · Quiz
+  GeschichteApp.tsx          Tabs: Übersicht · Zeitstrahl · Blöcke 1–12 · Karteikarten · Stolperfallen · Leitfragen · Quiz
   model.ts                   Datenmodell (Kapitel, Zeitstrahl, A-Typ- und Kprim-Fragen)
-  content/timeline.ts        Einträge des PDF-Zeitstrahls (5 Spuren, Achse mit Massstabswechseln)
-  content/kap1-3/4-6/7-9.ts  ein Kapitel pro Block
+  content/timeline.ts        Einträge des PDF-Zeitstrahls (6 Spuren, Achse mit Massstabswechseln, bis 1975)
+  content/kap1-3/…/10-12.ts ein Kapitel pro Block
   content/extras.ts          Stolperfallen, Widersprüche Folie ↔ LB, Kontroll- und Leitfragen
   content/quiz.ts            MC-Fragen im A-Typ und Kprim
   components/Timeline.tsx    interaktiver Zeitstrahl, Listenansicht, Chronologie-Übung
-  components/Widgets.tsx     interaktive Grafiken (Teilseelen, Temperamente, Weber/Fechner, Lewin, Freud …)
+  components/Widgets.tsx     interaktive Grafiken (Teilseelen, Temperamente, Weber/Fechner, Lewin, Freud, Jung, Konditionieren …)
 ```
 
-Im Text: `(B3/F. 54)`, `(LB S. 83)`, `(Notiz)`, `(Leitfrage)` = Quellenmarke, `[Ergänzung]` = gelbe Marke.
+Im Text: `(B3/F. 54)` (Blöcke 1–9 durchgehend nummeriert), `(B10/F. 4)` (ab Block 10 pro Foliensatz), `(LB S. 83)`, `(Notiz)`, `(Leitfrage)` = Quellenmarke, `[Ergänzung]` = gelbe Marke.
 
 ## Eigene Lernumgebung: Persönlichkeitspsychologie
 

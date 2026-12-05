@@ -374,3 +374,46 @@
   .gs-person { padding: 10px 12px; }
   .gs-person ul { padding-left: 16px; }
 }
+
+/* ───── Block 10–12: Jung, klassisch/operant, NS ───── */
+.gs-jung rect { stroke-width: 1.5; transition: fill-opacity 0.15s; }
+.gs-jung.l1 rect { fill: #f59e0b; fill-opacity: 0.14; stroke: #d97706; }
+.gs-jung.l2 rect { fill: #a21caf; fill-opacity: 0.1; stroke: #a21caf; }
+.gs-jung.l3 rect { fill: #4338ca; fill-opacity: 0.1; stroke: #4338ca; }
+.gs-jung.l1:hover rect, .gs-jung.l2:hover rect, .gs-jung.l3:hover rect { fill-opacity: 0.22; }
+.gs-jung.on rect { fill-opacity: 0.3; stroke: var(--text); stroke-width: 2.5; }
+.gs-jung.node circle { fill: var(--surface); stroke: var(--ch); stroke-width: 1.8; }
+.gs-jung.node.self circle { fill: color-mix(in srgb, var(--ch) 18%, var(--surface)); }
+.gs-jung.node:hover circle, .gs-jung.node:focus-visible circle { stroke-width: 2.6; }
+.gs-jung.node.on circle { stroke: var(--text); stroke-width: 3; }
+.gs-jung-axis { stroke: var(--ch); stroke-width: 2.4; stroke-dasharray: 6 4; }
+.gs-jung.axis.on .gs-jung-axis { stroke: var(--text); stroke-width: 3.2; }
+
+.gs-cc { display: grid; gap: 8px; }
+.gs-cc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.gs-cc-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+.gs-cc-arrow { font-size: 1.3rem; color: var(--muted); }
+.gs-cc-tag { display: inline-block; font-weight: 700; font-size: 0.75rem; padding: 1px 6px; border-radius: 6px; color: #fff; background: var(--muted); }
+.gs-cc-tag.u { background: #0d9488; }
+.gs-cc-tag.n { background: #64748b; }
+.gs-cc-tag.c { background: var(--ch); }
+
+.gs-op { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: stretch; margin-top: 8px; }
+.gs-op-head { font-size: 0.8rem; font-weight: 700; text-align: center; color: var(--muted); }
+.gs-op-side { font-size: 0.8rem; font-weight: 700; color: var(--muted); writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+.gs-op-cell { display: grid; gap: 2px; text-align: center; padding: 12px 8px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
+.gs-op-cell span { font-size: 0.8rem; color: var(--muted); }
+.gs-op-cell:hover { border-color: var(--ch); }
+.gs-op-cell.on { border-color: var(--text); }
+.gs-op-cell.correct { background: color-mix(in srgb, var(--ok) 18%, var(--surface)); border-color: var(--ok); }
+.gs-op-cell.wrong { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); border-color: var(--bad); }
+
+.gs-ns { flex-wrap: wrap; }
+.gs-ns .ew-stage { min-width: 96px; }
+.gs-ns .ew-stage-nr { font-size: 0.95rem; }
+.gs-ns-kind { font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; color: #fff; }
+.gs-ns-kind.rezession { background: #64748b; }
+.gs-ns-kind.umbau { background: #0369a1; }
+.gs-ns-kind.verbrechen { background: #b91c1c; }
+.gs-ns-kind.aufschwung { background: #a16207; }
+.gs-ns .ew-stage-name { white-space: normal; overflow: visible; }

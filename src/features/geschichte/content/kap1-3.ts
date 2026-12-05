@@ -27,11 +27,11 @@ export const kap1: Chapter = {
           items: [
             {
               term: 'Psychologie',
-              text: 'Griech. **psyche** = Seele, **logos** = Kunde, Wort, Gesetzmässigkeit. «Die wissenschaftliche Untersuchung des Verhaltens von Individuen und ihren mentalen Prozessen» (Zimbardo & Gerrig, 2008). (B1/F. 8)',
+              text: 'Griech. **psyche** = Seele, **logos** = Kunde, Wort, Gesetzmässigkeit. «Die wissenschaftliche Untersuchung des Verhaltens von Individuen und ihren mentalen Prozessen» (Zimbardo & Gerrig, 2008). Als **Buchtitel** erst im **16. Jh.** belegt (Marulus um 1520, Goclenius 1590, Casmann 1594); im Deutschen bis ins 18. Jh. «Seelenlehre». (B1/F. 8; LB S. 88)',
             },
             {
               term: 'Funktionen der Psychologiegeschichte',
-              text: 'Nach **Lück (2013)**: **Ordnungs-** und **Korrekturfunktion**, erweitert die Perspektive und lehrt **Bescheidenheit**. Erst wer weiss, wie etwas geworden ist, kann Vorhandenes neu sehen (Reuter, 2014). (B1/F. 9)',
+              text: 'Nach **Lück (2013)**: **Ordnungs-** und **Korrekturfunktion**, erweitert die Perspektive und lehrt **Bescheidenheit**. Erst wer weiss, wie etwas geworden ist, kann Vorhandenes neu sehen (Reuter, 2014). Schönpflug (2024): Psychologie versteht man nur aus ihrer Entwicklung (**historistischer Ansatz**). (B1/F. 9; LB S. 28)',
             },
           ],
         },
@@ -145,6 +145,21 @@ export const kap1: Chapter = {
             'In der Psychologie entsprechen Paradigmen oft den **Schulen** (z. B. kognitive Psychologie). (B1/F. 19 + Notiz)',
           ],
         },
+        {
+          t: 'p',
+          text: '**Thomas Kuhn (1962):** Wissenschaftsgeschichte als Folge **wissenschaftlicher Revolutionen** (Paradigmenwechsel); dazwischen arbeitet die «Normalwissenschaft» innerhalb eines Paradigmas. Drei Paradigmen der modernen Psychologie: **Behaviorismus**, **Psychodynamik**, **Kognitivismus**. (LB S. 304 f.)',
+        },
+        {
+          t: 'compare',
+          items: [
+            { title: 'Paradigmenwechsel', sub: 'Beispiele', text: '**Kopernikus** (Sonne statt Erde im Zentrum), **Darwin 1859** (Evolutionstheorie). (B1/F. 18)' },
+            {
+              title: 'Kein Paradigmenwechsel',
+              sub: 'Beispiele',
+              text: '**Freuds Todestrieb** = Erweiterung innerhalb der Psychoanalyse; **Autismus-Spektrum** in DSM-5/ICD-11 = Änderung der Klassifikation. (B1/F. 18 + Notiz)',
+            },
+          ],
+        },
         { t: 'widget', w: 'paradigma-check' },
       ],
     },
@@ -156,7 +171,44 @@ export const kap1: Chapter = {
         {
           t: 'callout',
           tone: 'achtung',
-          text: 'Epoche 4 (1600–1900) und 5 (Ende 19. Jh.) **überlappen** zeitlich; **1879** gehört zur **Gründungsphase** (Epoche 5).',
+          text: 'Epoche 4 (1600–1900) und 5 (Ende 19. Jh.) **überlappen** zeitlich; **1879** gehört zur **Gründungsphase** (Epoche 5). Epoche 3 («Rückkehr zur Religion») reicht von 200 v.d.Z. bis 1600 – das Mittelalter (Block 3) nur von ca. 500 bis 1500. Laut LB sind Epochengrenzen didaktische Hilfsmittel; Übergänge verlaufen langsam. (B1/F. 20; LB S. 86)',
+        },
+      ],
+    },
+    {
+      id: 'begriffe',
+      title: 'Wichtige Begriffe (Karteikarten)',
+      blocks: [
+        {
+          t: 'defs',
+          items: [
+            { term: 'Kreismodell', text: 'Modell des Geschichtsverlaufs: Alles kehrt **identisch** wieder, kein Fortschritt – «Ewige Wiederkehr des Gleichen» (**Nietzsche**). (B1/F. 12)' },
+            { term: 'Halbkreismodell', text: 'Modell des Geschichtsverlaufs: **Entstehen – Höhepunkt – Vergehen** (**Vorsokratiker**). (B1/F. 12)' },
+            {
+              term: 'Spiralmodell',
+              text: 'Modell des Geschichtsverlaufs: Grundfragen kehren wieder, aber **auf neuer Ebene** – «In der Geschichte ist alles zugleich neu und alt» (**Schmidt-Biggemann**). Die Vorlesung arbeitet mit diesem Modell. (B1/F. 12–13)',
+            },
+            {
+              term: 'Wiederkehrende Begriffspaare',
+              text: 'Körper–Seele · Induktion–Deduktion (Empirismus–Rationalismus) · Glauben–Wissen · Objekt–Subjekt · Person–Situation / Anlage–Umwelt · Wahrheit–Nutzen – sie bilden die «Windungen» der Spirale. (B1/F. 13)',
+            },
+            {
+              term: 'Scheinwerfertheorie',
+              text: '**Karl Popper:** Beobachtung ist **nie voraussetzungslos** – Fragen und Theorien beleuchten wie ein Scheinwerfer nur einen Ausschnitt; jede Geschichtsdarstellung ist **selektiv**. (B1/F. 11)',
+            },
+            {
+              term: '«Great man»-Geschichtsschreibung',
+              text: 'Geschichte wird als Werk **grosser Einzelpersonen** erzählt; Schüler, Mitarbeitende und besonders Frauen geraten aus dem Blick. Verwandt: «Geschichte schreibt, wer überlebt». (B1/F. 11; LB S. 116)',
+            },
+            {
+              term: 'Paradigmenwechsel',
+              text: 'Nach **Kuhn (1962)** eine wissenschaftliche Revolution, die ein Paradigma ablöst – z. B. Kopernikus, **Darwin (1859)**. Kein Paradigmenwechsel: Freuds Todestrieb, Autismus-Spektrum in DSM-5. (B1/F. 18; LB S. 304)',
+            },
+            {
+              term: 'Epochen (Schmitthüsen & Krampen, 2015)',
+              text: '1 Religion & Mythologie (2000–500 v.d.Z.) · 2 Beginn des wissenschaftlichen Denkens (500–200 v.d.Z.) · 3 Rückkehr zur Religion (200 v.d.Z.–1600) · 4 Ausdifferenzierung der Wissenschaften (1600–1900) · 5 Gründungsphase (Ende 19. Jh.) · 6 Konsolidierung (1900–1960) · 7 Vermischung der Grenzen (seit 1960). (B1/F. 20)',
+            },
+          ],
         },
       ],
     },
@@ -207,8 +259,9 @@ export const kap2: Chapter = {
           dates: '470–399 v.d.Z.',
           tag: '«Der sprechende Philosoph»',
           items: [
-            'Hinterliess keine Schriften [Ergänzung]. **«Ich weiss, dass ich nichts weiss.»** → Einsicht ins eigene Nichtwissen als Ausgangspunkt der Erkenntnis.',
-            '**Sokratischer Dialog – Mäeutik** («Hebammenkunst» [Ergänzung]): Durch Fragen wird **Nichtwissen in Wissen** verwandelt; kann **kognitive Dissonanz** auslösen. (B2/F. 39)',
+            'Hinterliess **keine eigenen Schriften** – überliefert durch **Platon** (und Xenophon); die Philosophen vor ihm heissen **Vorsokratiker**. (B2/F. 39; LB S. 31, 39)',
+            '**«Ich weiss, dass ich nichts weiss.»** → Einsicht in die Grenzen des eigenen Wissens als Ausgangspunkt des **Fragens statt Belehrens**.',
+            '**Sokratischer Dialog – Mäeutik** («Hebammenkunst» [Ergänzung]): Durch Fragen wird **Nichtwissen in Wissen** verwandelt; Fragen decken **Widersprüche** auf und können **kognitive Dissonanz** auslösen (moderner Begriff: Festinger, 1957) → Umdenken. (B2/F. 39)',
           ],
         },
       ],
@@ -223,7 +276,7 @@ export const kap2: Chapter = {
           dates: '427–347 v.d.Z.',
           tag: 'dualistisch · Idealismus',
           items: [
-            'Schüler des Sokrates [Ergänzung]; gründete **385 v. Chr.** die erste Philosophieschule (**Akademie**). (LB S. 39)',
+            'Athener Philosoph, **Schüler des Sokrates** (zeichnete dessen Dialoge auf); gründete **385 v. Chr.** die erste Philosophieschule (**Akademie**). (LB S. 39)',
             '**Idealismus:** Gültigkeiten liegen *hinter* den Gegebenheiten. **Ideenwelt** (Urbild: unvergänglich, unveränderlich) vs. **Körperwelt** (Abbild: vergänglich, veränderlich). Sinnliche Erfahrung gibt keinen Aufschluss über das Wesentliche; Erkenntnis durch **Denken / Wiedererinnerung** an die Ideen. (B2/F. 32)',
             '**Höhlengleichnis:** Menschen sehen in der Höhle nur Schatten der Gegenstände draussen → die erfahrbare Welt ist nur Schatten der idealen Welt; Wahrheit erfordert, über die Wirklichkeit hinaus in die Welt der Ideen vorzudringen. (LB S. 42)',
           ],
@@ -247,13 +300,19 @@ export const kap2: Chapter = {
           dates: '384–322 v.d.Z.',
           tag: 'monistisch · Erfahrung',
           items: [
-            'Lehrer an Platons Akademie, eigene Schule **335 v. Chr.** (LB S. 39). **Erster Systematiker:** Gedanken systematisch entwickelt; **Logik & Analytik** (Widerspruchsfreiheit: ein Satz ist entweder wahr oder falsch).',
+            '**Schüler Platons** und Lehrer an dessen Akademie (Notiz), eigene Schule (**Peripatetiker**) **335 v. Chr.** (LB S. 39). **Erster Systematiker:** Gedanken systematisch entwickelt; **Logik & Analytik** (Widerspruchsfreiheit: ein Satz ist entweder wahr oder falsch).',
             'Betonte den **Einfluss der Umwelt**: «Nichts sei im Bewusstsein, was nicht zuvor in den Sinnen gewesen ist.» (B2/F. 35)',
             '**Seele als Zweckursache / Zielgerichtetheit** (**Entelechie**, griech. telos = Ziel): Seele ist die Form/Gestalt des Körpers, die ihn auf seine Ziele ausrichtet → Parallele zur **Aktualisierungs-/Selbstverwirklichungstendenz** der Humanistischen Psychologie. (B2/F. 34; LB S. 43 f.)',
             '**Leib-Seele:** Seele kann ohne Körper nicht bestehen (monistisch). **Sehkraft-Analogie:** «Wäre das Auge ein Lebewesen, so wäre die Sehkraft seine Seele.» (B2/F. 34; LB S. 44)',
           ],
         },
         { t: 'widget', w: 'teilseelen' },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Folie ≠ Lehrbuch',
+          text: 'Laut LB macht Aristoteles für den **Geist** eine Ausnahme (vom Körper getrennt, unsterblich) und nähert sich damit Platons Dualismus. **Prüfungsvariante bleibt: Aristoteles = Monist.** Auch das Zitat «Nichts sei im Bewusstsein …» schreibt die Folie Aristoteles zu; in der lateinischen Fassung stammt es aus der aristotelischen Schule (Thomas von Aquin) [Ergänzung]. (LB S. 45)',
+        },
       ],
     },
     {
@@ -268,7 +327,8 @@ export const kap2: Chapter = {
               sub: 'ca. 200 v.d.Z.–300 n.d.Z.',
               bullets: [
                 'Gefühle und Begierden = **Krankheiten der Seele**.',
-                'Ziel: **Ataraxie** (Seelenruhe, Unerschütterlichkeit) bzw. **Apathie** (Freiheit von Leidenschaften) – am besten in einem geordneten Leben. (B2/F. 36; LB S. 52)',
+                'Ziel: **Ataraxie** (Seelenruhe, Unerschütterlichkeit) bzw. **Apathie** (Freiheit von Leidenschaften) – am besten in einem geordneten Leben; Selbstkontrolle, Abhärtung. (B2/F. 36; LB S. 52)',
+                '**Weshalb?** Gefühle («unvernünftiges Flattern») sind Folge seelischer Zerrüttung und belasten die Seele zusätzlich; Glück liegt im **Einklang mit der Natur** und dem Kosmos. (LB S. 52)',
               ],
             },
             {
@@ -305,6 +365,71 @@ export const kap2: Chapter = {
           ],
         },
         { t: 'widget', w: 'temperamente' },
+        {
+          t: 'callout',
+          tone: 'merke',
+          title: 'Spirale: Aktivierung × Valenz',
+          text: 'Die vier Temperamente lassen sich auf zwei Dimensionen anordnen – **Aktivierung** und **Valenz**. Genau diese Dimensionen kehren in **Wundts Gefühlsdimensionen** (Erregung/Beruhigung, Lust/Unlust) und im heutigen Self-Assessment-Manikin wieder (Kapitel 6). (B2/F. 38 + Notiz)',
+        },
+      ],
+    },
+    {
+      id: 'begriffe',
+      title: 'Wichtige Begriffe (Karteikarten)',
+      blocks: [
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Höhlengleichnis',
+              text: '**Platon:** Gefesselte Menschen sehen in einer Höhle nur die **Schatten** der Dinge und halten sie für die Wirklichkeit → die Sinne zeigen nur Abbilder; wahre Erkenntnis erfordert **Denken** (Ideenwelt). (B2/F. 31; LB S. 42)',
+            },
+            {
+              term: 'Ideenwelt (Reich der Ideen)',
+              text: '**Platon:** unvergängliche, unveränderliche **Urbilder** (griech. idea); die Körperwelt ist ihr vergängliches **Abbild**. Erkenntnis durch **Wiedererinnerung** an die Ideen. (B2/F. 32; LB S. 41 f.)',
+            },
+            {
+              term: 'Dualismus',
+              text: 'Körper und Seele sind **zwei getrennte** Wesenheiten. **Platon:** Der Körper ist von Natur aus tot, die Seele belebt ihn; nur die Denkseele ist unsterblich. Später: Augustinus, Descartes. (B2/F. 33; B4/F. 81)',
+            },
+            {
+              term: 'Monismus',
+              text: 'Körper und Seele bilden eine **untrennbare Einheit** – keine Seele ohne Körper. **Aristoteles** (Seele = Form des Körpers), später **La Mettrie** (materialistisch). (B2/F. 34; B4/F. 81)',
+            },
+            {
+              term: 'Teilseelen nach Platon',
+              text: '**begehrende** Seele (Unterleib, Handwerker) · **zielstrebige/mutige** Seele (Brust, Krieger) · **denkende** Seele (Kopf, Herrscher; unsterblich). Bild: **Wagenlenker** mit zwei ungleichen Pferden. (B2/F. 33)',
+            },
+            {
+              term: 'Seelenteile nach Aristoteles',
+              text: '**vegetative** Seele (Ernährung, Wachstum, Fortpflanzung – Pflanze) · **animalische** Seele (Begierden, Empfindung, Bewegung – Tier) · **denkende** Seele (nur Mensch); zusammen eine Gesamtseele. (B2/F. 34)',
+            },
+            {
+              term: 'Entelechie',
+              text: '**Aristoteles:** Die Seele ist die **Form/Zweckursache** des Körpers und richtet ihn auf seine **Ziele** aus (griech. telos = Ziel); Organe sind durch Stoff und Form für Zwecke geeignet (Herz → Bluttransport, Auge → Sehen). (B2/F. 34; LB S. 44)',
+            },
+            {
+              term: 'Syllogismus',
+              text: 'Von **Aristoteles** formalisierte Schlussform: aus **zwei Prämissen** folgt ein **Schluss** («Alle Menschen sind sterblich – Sokrates ist ein Mensch – also ist Sokrates sterblich»); dazu der **Satz vom Widerspruch**. (B2/F. 35)',
+            },
+            {
+              term: 'Mäeutik',
+              text: '**Sokrates:** «Hebammenkunst» – durch gezieltes **Fragen** Wissen selbst «zur Welt bringen» lassen; deckt Widersprüche auf (kognitive Dissonanz). (B2/F. 39)',
+            },
+            {
+              term: 'Ataraxie / Apathie',
+              text: '**Stoa:** Ataraxie = Seelenruhe, Unerschütterlichkeit; Apathie = Freiheit von Leidenschaften. Ideal, weil Gefühle als **Krankheiten der Seele** gelten. (B2/F. 36; LB S. 52)',
+            },
+            {
+              term: 'Hedonismus (Epikur)',
+              text: 'Lust und Gefühle sind **Kraftquelle** und Grundlage des Glücks – aber mit **Mässigung**, denn Übermass führt zu Unlust. Drei Begierden: natürlich & notwendig · natürlich & nicht notwendig · eingebildet. (B2/F. 36; LB S. 53 f.)',
+            },
+            {
+              term: 'Theoretische vs. praktische Philosophie',
+              text: '**Theoretisch** = Wissen in Ist-Form (Was-, Wie-, Warum-Fragen); **praktisch** = Kunstlehre, Regeln in **Wenn-dann-Form**. (B2/F. 29)',
+            },
+          ],
+        },
       ],
     },
   ],
@@ -335,7 +460,8 @@ export const kap3: Chapter = {
           t: 'list',
           items: [
             '**500 n.d.Z.** Fall Westroms bis **1500** (Entdeckung Amerikas, Reformation). Zusammenleben in Zentraleuropa durch religiöse Maximen und Bibelauslegung geregelt; viele philosophische Richtungen als **unchristlich abgelehnt**. (B3/F. 46)',
-            'Wissen wurde in **Klöstern** gepflegt (Klosterschulen, später Dom- und Pfarrschulen) (LB S. 80); Universitätsgründungen: **1088 Bologna**, 1365 Wien, 1460 Basel. (B3/F. 46)',
+            '**380** Christentum Staatsreligion · **529** Schliessung von Platons Akademie · **1215** Verbot, Aristoteles’ Metaphysik und Physik in Paris zu lehren. **Haltung der Autoritäten:** weltliches Wissen ist dem Glauben **untergeordnet**; Widerspruch zum **Dogma** gilt als **Häresie**. (B3/F. 45–46; LB S. 70, 82)',
+            'Wissen wurde in **Klöstern** gepflegt (Abschriften, naturkundliche und medizinische Forschung; Klosterschulen, später Dom- und Pfarrschulen) (LB S. 80); ab dem 11. Jh. an **Universitäten unter kirchlicher Aufsicht**: **1088 Bologna**, 1365 Wien, 1460 Basel – je vier Fakultäten (Theologie, Medizin, Recht, Philosophie/freie Künste). (B3/F. 46)',
           ],
         },
         {
@@ -357,9 +483,10 @@ export const kap3: Chapter = {
           dates: '354–430',
           tag: 'Kirchenvater · ↔ Platon',
           items: [
-            'Werk: *Über den Gottesstaat*; Hauptarchitekt der frühen christlichen Philosophie. **Anlehnung an Platon:** Ablehnung von Körperlichem. (B3/F. 48)',
+            'Bischof und **Kirchenvater**; Hauptarchitekt der frühen christlichen Philosophie. Werk: *Über den Gottesstaat* – christliche Version von **Platons «Staat»**. **Anlehnung an Platon:** Dualismus, Abwertung des Körperlichen. (B3/F. 48)',
             '**Erkenntnis:** **Glauben als Erkenntnisprinzip** – Teilhabe am Gottesgeist durch Selbsterfahrung (göttliche Erleuchtung, Lichtmetapher; «Glaube führt zu Wissen und Wissen zu Glauben»). (B3/F. 48; LB S. 74)',
-            '**Introspektion:** *Bekenntnisse* (397) – Selbstbeobachtung als Erkenntnisquelle, z. B. Beschreibung des Gedächtnisses als **«weite Paläste»**. (B3/F. 49; LB S. 74)',
+            '**Introspektion** (lat. introspectus = Hineinsehen): *Bekenntnisse* (397) – Selbstbeobachtung als Erkenntnisquelle, z. B. Beschreibung des Gedächtnisses als **«weite Paläste»** voller Bilder. Seelische Funktionen nach der Zeit: **memoria** → Vergangenheit, **intellectus** → Gegenwart, **voluntas** → Zukunft. (B3/F. 49; LB S. 74 f.)',
+            '→ Die Introspektion wird später **Methode der frühen experimentellen Psychologie** (Wundt, Würzburger Schule).',
           ],
         },
       ],
@@ -375,7 +502,7 @@ export const kap3: Chapter = {
           tag: 'Benediktinernonne',
           items: [
             '«Schrieb» über Musik, Heilkunde, Theologie/Philosophie. **Erkenntnisquelle: Visionen.**',
-            'Besonders bekannt für **Heilkunde** (z. B. Zitronenblätter in Wein gegen Fieber). (B3/F. 50; LB S. 80)',
+            'Besonders bekannt für **Heilkunde** im Rahmen der Säftelehre (warm/kalt), z. B. Zitronenblätter in Wein gegen Fieber, Kräuter, Kopfwärmer (vgl. Kapitel 8). (B3/F. 50; LB S. 80)',
           ],
         },
       ],
@@ -388,8 +515,8 @@ export const kap3: Chapter = {
           t: 'list',
           items: [
             'Weiterentwicklung griechischer und römischer Philosophie, **weg von den Einschränkungen christlicher Lehren**.',
-            'Unter **Kalif al-Ma’mun**: **Bagdad** als Zentrum, Rationalismus der Mu’tazila, **Toleranz** gegenüber Religionen/Kulturen; Verschmelzung mit griechischem Rationalismus → humanistische Bewegung, wie sie erst im 15. Jh. in Italien wiederkehrt (Al-Khalili, 2011).',
-            'Bedeutung für Europa: **Bewahrung und Weitergabe antiken Wissens**. (B3/F. 51–52)',
+            'Unter **Kalif al-Ma’mun** (Regierungszeit 813–833 [Ergänzung]): **Bagdad** als Zentrum, Rationalismus der Mu’tazila, **Toleranz** gegenüber Religionen/Kulturen; Verschmelzung mit griechischem Rationalismus → humanistische Bewegung, wie sie erst im 15. Jh. in Italien wiederkehrt (Al-Khalili, 2011).',
+            'Bedeutung für Europa: Während die Kirche antike Philosophie einschränkte, wurden griechische Werke in der islamischen Welt **übersetzt, bewahrt und weiterentwickelt** – und gelangten später wieder nach Europa. (B3/F. 51–52)',
           ],
         },
       ],
@@ -404,10 +531,10 @@ export const kap3: Chapter = {
           dates: '1225–1274',
           tag: 'Scholastik · ↔ Aristoteles',
           items: [
-            '**Scholastik** = mittelalterliche Schulphilosophie: Glaubenssätze mit antiker (v. a. aristotelischer) Logik begründen [Ergänzung]. Thomas: christliche Weisheit vollendet sich erst in der **Verbindung von Glauben und Wissen** (Philosophie der Theologie untergeordnet, aber aufgewertet). (B3/F. 54; LB S. 83)',
+            'Dominikaner, lehrte in **Paris**, Kirchenlehrer [Ergänzung]. **Scholastik** = Philosophie/Theologie an Schulen und Universitäten **unter kirchlicher Kontrolle**; Glaubenssätze mit antiker (v. a. aristotelischer) Logik begründen [Ergänzung]. Thomas: christliche Weisheit vollendet sich erst in der **Verbindung von Glauben und Wissen** (Philosophie der Theologie untergeordnet, aber aufgewertet). (B3/F. 54; LB S. 83)',
             'Antike Philosophie als **«Immunisierung»** der Auslegung: antike Autoritäten stützen/stärken die christliche Lehre gegen Kritik.',
             '**Übernahme der aristotelischen Seelenlehre:** Pflanzen-, Tier- und Geistseele; Erkenntnis beginnt mit der sinnlichen Wahrnehmung. (B3/F. 55)',
-            '**Neu:** gleichwertige Einbeziehung der **Motivation** neben der **Kognition**. (LB S. 84)',
+            '**Neu:** gleichwertige Einbeziehung der **Motivation** neben der **Kognition**; die **höheren Funktionen lenken die niederen**. Die Seele lebt nach dem Tod weiter. (LB S. 83–85)',
           ],
         },
         {
@@ -435,7 +562,55 @@ export const kap3: Chapter = {
           items: [
             '**«Ich enthalte mich»** (Skepsis): genau beobachten, präzise beschreiben, Urteil zurückhalten – «Besser unentschieden bleiben, als einem Prinzip verfallen, auch nicht dem meinen.» (B3/F. 57)',
             '**Kognitiver Konstruktivismus:** «Wären aber die Dinge wirklich das, für was wir sie halten, so müssten alle Menschen sie gleich empfinden.» → Wirklichkeit wird subjektiv konstruiert; Grundgedanke kognitiver Ansätze der heutigen **Psychotherapie** (Bewertungen statt Dinge selbst) [Ergänzung]. LB: soziale Umstände und Meinungen prägen Charakter und Verhalten. (B3/F. 57; LB S. 147)',
-            'Essays über Alltagsthemen, u. a. **Impotenz**: Montaigne half einem Freund mit einem **Placebo-artigen «Talisman»** – Wirkung der Einbildung/Suggestion (Leitfrage). (B3/F. 57)',
+            'Essays über Alltagsthemen, u. a. **Impotenz** (Essay «Über die Kraft der Einbildung»): Montaigne half einem Freund mit einem angeblich wirksamen **Amulett samt Ritual** – es wirkte über **Suggestion/Einbildungskraft** (heute: **Placeboeffekt**) [Ergänzung]. (B3/F. 57)',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'begriffe',
+      title: 'Wichtige Begriffe (Karteikarten)',
+      blocks: [
+        {
+          t: 'defs',
+          items: [
+            { term: 'Dogma', text: 'Von der Kirche verbindlich zur **göttlichen Wahrheit** erklärte Lehre; Widerspruch dazu gilt als **Häresie** (Ketzerei). (B3/F. 45)' },
+            {
+              term: 'Christliche Umdeutung antiker Lehren',
+              text: 'Das Christentum entwickelte **keine neue Seelenlehre**, sondern formte Platon (→ **Augustinus**) und Aristoteles (→ **Thomas von Aquin**) christlich um (**Pongratz, 1984**). (B3/F. 47)',
+            },
+            {
+              term: 'Introspektion',
+              text: 'Lat. introspectus = Hineinsehen: **Selbstbeobachtung** als Erkenntnisquelle – bei **Augustinus** (*Bekenntnisse*, 397); später Methode der frühen experimentellen Psychologie (Wundt, Würzburg). (B3/F. 49)',
+            },
+            {
+              term: 'Illumination (göttliche Erleuchtung)',
+              text: '**Augustinus:** Erkenntnis durch Teilhabe am Gottesgeist – **Lichtmetapher**; Glaube ist neben der Vernunft Erkenntnisprinzip («Glaube führt zu Wissen und Wissen zu Glauben»). (B3/F. 48; LB S. 74)',
+            },
+            {
+              term: 'Scholastik',
+              text: 'Mittelalterliche **Schulphilosophie/Theologie** an Schulen und Universitäten unter **kirchlicher Kontrolle**: Glaubenssätze werden mit antiker (aristotelischer) Logik begründet; Hauptvertreter **Thomas von Aquin**. (B3/F. 54)',
+            },
+            {
+              term: 'Immunisierung (der christlichen Lehre)',
+              text: 'Die kirchliche Lehre wird mit der **Autorität des Aristoteles** gestützt und dadurch gegen Kritik **schwer angreifbar**; die Philosophie bleibt der Theologie untergeordnet. (B3/F. 54)',
+            },
+            {
+              term: 'Islamic golden age',
+              text: 'Blütezeit des Islams (u. a. 9. Jh., Bagdad, **Kalif al-Ma’mun**, rationalistische **Mu’tazila** – freier Wille): griechische Philosophie wird übersetzt, bewahrt, weiterentwickelt und später an Europa weitergegeben. (B3/F. 51–52; Al-Khalili, 2011)',
+            },
+            {
+              term: 'Humanismus',
+              text: 'Ab dem **14. Jh.**: Freiheit und Lebensfreude als Gebote der Menschlichkeit, **Vorbild Antike**, Lösung von kirchlicher Bevormundung; mit Renaissance und Reformation wird die Psychologie zur **«freien Kunst»** der Philosophischen Fakultät. (B3/F. 56; LB S. 88 f.)',
+            },
+            {
+              term: 'Skepsis (Montaigne)',
+              text: '**«Ich enthalte mich»:** genau beobachten, präzise beschreiben, Urteil zurückhalten – «Besser unentschieden bleiben, als einem Prinzip verfallen.» (B3/F. 57)',
+            },
+            {
+              term: 'Kognitiver Konstruktivismus',
+              text: '**Montaigne:** «Wären die Dinge wirklich das, für was wir sie halten, so müssten alle Menschen sie gleich empfinden.» → Wahrnehmung ist **Konstruktion**; heute in **kognitiven Therapien** (Bewertungen bestimmen das Erleben). (B3/F. 57)',
+            },
           ],
         },
       ],
