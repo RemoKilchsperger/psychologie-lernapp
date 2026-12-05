@@ -4,6 +4,7 @@ import { chapters } from '../content';
 import { BlockView } from './Blocks';
 import { Rich } from './Rich';
 import { QuizView } from './QuizView';
+import { ChapterNarratorBar, ListenHere, useChapterNarration } from '../../../learn/narration/ChapterNarrator';
 
 export function ChapterView({
   chapter,
@@ -20,6 +21,7 @@ export function ChapterView({
   const prev = chapters[idx - 1];
   const next = chapters[idx + 1];
   const [active, setActive] = useState(chapter.sections[0]?.id);
+  const nar = useChapterNarration(chapter);
 
   // aktiven Abschnitt in der Seitenleiste markieren
   useEffect(() => {
@@ -69,8 +71,11 @@ export function ChapterView({
         </nav>
 
         <div className="ew-ch-body">
+          <ChapterNarratorBar nar={nar} title={`Kapitel ${chapter.nr} · ${chapter.short}`} />
           <section id="sec-kern" className="ew-kern">
-            <h3>Auf einen Blick</h3>
+            <h3>
+              Auf einen Blick <ListenHere nar={nar} id="kern" />
+            </h3>
             <ul>
               {chapter.kern.map((k, i) => (
                 <li key={i}>
@@ -86,7 +91,7 @@ export function ChapterView({
                 <span className="ew-sec-nr">
                   {chapter.nr}.{i + 1}
                 </span>{' '}
-                {s.title}
+                {s.title} <ListenHere nar={nar} id={s.id} />
               </h3>
               {s.blocks.map((b, j) => (
                 <BlockView key={j} block={b} />

@@ -63,6 +63,25 @@ src/learn/
 Jedes Modul hat eine `features/<fach>/deck.ts`, die Inhalte und Prüfungsformat an die Bausteine übergibt.
 Neues Modul: `deck.ts` anlegen und in `src/learn/decks.ts` eintragen.
 
+## Vorlesen
+
+Jedes Kapitel der Lernumgebungen kann vorgelesen werden (Knopf «Kapitel vorlesen» oben im Kapitel,
+🔊 bei jedem Abschnitt für «ab hier»). Genutzt werden die Stimmen des Geräts über die Web Speech API,
+also kein Server und keine Kosten. Am natürlichsten klingen die «Natural»-Stimmen in Microsoft Edge
+(Schweizer Hochdeutsch: Leni, Jan); sie werden automatisch bevorzugt. Stimme, Tempo und Mitscrollen
+lassen sich unter ⚙ einstellen und bleiben gespeichert. In Geschichte werden am Schluss die Leitfragen
+mit Denkpause vor der Antwort gelesen.
+
+```
+src/learn/narration/
+  chapterText.ts       Kapitel → Vorlesetext (Markup und Quellenmarken entfernen, Tabellen, Studien …)
+  ChapterNarrator.tsx  Vorlese-Leiste, 🔊-Knopf pro Abschnitt, Hervorheben und Mitscrollen
+src/lib/useNarrator.ts Vorlese-Engine (auch vom Zeitstrahl genutzt)
+```
+
+Abbildungen und interaktive Übungen werden übersprungen. Neue Lernumgebungen binden das Vorlesen in ihrer
+`ChapterView` mit `useChapterNarration(chapter)`, `<ChapterNarratorBar>` und `<ListenHere>` ein.
+
 ## Eigene Lernumgebung: Entwicklungspsychologie
 
 Entwicklungspsychologie hat statt der Standard-Fachseite eine eigene Lernumgebung (`custom: 'entwicklung'` im Fach).

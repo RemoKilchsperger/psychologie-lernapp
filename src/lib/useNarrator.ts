@@ -16,6 +16,8 @@ export interface SpeakTarget {
   /** Leitfragen-Key, dessen Antwort aufgedeckt wird */
   reveal?: string;
   person?: string;
+  /** CSS-Selektor innerhalb von `el` für das gerade gelesene Element (Lernumgebungen) */
+  sel?: string;
 }
 
 export interface Segment {

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Chapter, ChapterId } from '../model';
 import { chapters } from '../content';
 import { leitfragen } from '../content/extras';
 import { BlockView } from './Blocks';
 import { Rich } from './Rich';
 import { QuizView } from './QuizView';
+import { ChapterNarratorBar, ListenHere, useChapterNarration } from '../../../learn/narration/ChapterNarrator';
 import { LeitfragenList } from './Study';
 
 export function ChapterView({
@@ -24,7 +25,11 @@ export function ChapterView({
   const prev = chapters[idx - 1];
   const next = chapters[idx + 1];
   const [active, setActive] = useState('kern');
-  const lf = leitfragen.filter((l) => l.ch === chapter.id);
+  const lf = useMemo(() => leitfragen.filter((l) => l.ch === chapter.id), [chapter.id]);
+  const nar = useChapterNarration(
+    chapter,
+    useMemo(() => ({ sectionId: 'leitfragen', label: lf[0]?.official ? 'Leitfrage' : 'Repetitionsfrage', items: lf }), [lf]),
+  );
 
   useEffect(() => {
     const ids = ['kern', ...chapter.sections.map((s) => s.id), 'leitfragen', 'check'];
@@ -77,8 +82,11 @@ export function ChapterView({
         </nav>
 
         <div className="ew-ch-body">
+          <ChapterNarratorBar nar={nar} title={`Kapitel ${chapter.nr} · ${chapter.short}`} />
           <section id="sec-kern" className="ew-kern">
-            <h3>Auf einen Blick</h3>
+            <h3>
+              Auf einen Blick <ListenHere nar={nar} id="kern" />
+            </h3>
             <ul>
               {chapter.kern.map((k, i) => (
                 <li key={i}>
@@ -94,7 +102,7 @@ export function ChapterView({
                 <span className="ew-sec-nr">
                   {chapter.nr}.{i + 1}
                 </span>{' '}
-                {s.title}
+                {s.title} <ListenHere nar={nar} id={s.id} />
               </h3>
               {s.blocks.map((b, j) => (
                 <BlockView key={j} block={b} />
@@ -105,6 +113,7 @@ export function ChapterView({
           <section id="sec-leitfragen" className="ew-section">
             <h3>
               Leitfragen{' '}
+              <ListenHere nar={nar} id="leitfragen" />{' '}
               <span className="muted small">
                 {lf[0]?.official ? '· offizielle Leitfragen der Vorlesung' : '· eigene Repetitionsfragen (keine offiziellen Leitfragen zu diesem Block)'}
               </span>
