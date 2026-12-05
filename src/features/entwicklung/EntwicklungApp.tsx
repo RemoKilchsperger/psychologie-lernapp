@@ -6,6 +6,8 @@ import { useProgress } from '../../lib/progress';
 import { Overview, type Tab } from './components/Overview';
 import { ChapterView } from './components/ChapterView';
 import { QuizView } from './components/QuizView';
+import { ExamSim } from '../../learn/ExamSim';
+import { deck } from './deck';
 import { ControlQuestions, Flashcards, Pitfalls } from './components/Study';
 import './entwicklung.css';
 
@@ -16,6 +18,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'fallen', label: 'Stolperfallen' },
   { id: 'fragen', label: 'Kontrollfragen' },
   { id: 'quiz', label: 'Quiz' },
+  { id: 'pruefung', label: 'Prüfungssimulation' },
 ];
 
 /** Eigene Lernumgebung für Entwicklungspsychologie. `progressKey` = "semester/fach". */
@@ -77,7 +80,8 @@ export default function EntwicklungApp({ progressKey }: { progressKey: string })
       {tab === 'karten' && <Flashcards />}
       {tab === 'fallen' && <Pitfalls />}
       {tab === 'fragen' && <ControlQuestions />}
-      {tab === 'quiz' && <QuizView onFullRun={(s) => recordQuiz(progressKey, s)} />}
+      {tab === 'quiz' && <QuizView onFullRun={(s) => recordQuiz(progressKey, s)} onExam={() => go('pruefung')} />}
+      {tab === 'pruefung' && <ExamSim deck={deck} onFinish={(s) => recordQuiz(progressKey, s)} />}
     </div>
   );
 }

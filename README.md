@@ -45,6 +45,24 @@ einen `block` oder mehrere `parts` (Unterteile mit je eigenem Block) sowie optio
 (prüfungsrelevante Kapitel). Enthält ein Fach `studies`-Blöcke, erscheint automatisch der Tab
 „Studien“ mit Filter, Suche und Selbsttest-Modus. Im Quiz werden Fragen und Antwortoptionen gemischt.
 
+## Karteikarten, Quiz, Prüfungssimulation und «Heute lernen»
+
+Die Lernumgebungen (Geschichte, Entwicklung, Kognitiv, Persönlichkeit) nutzen gemeinsame Bausteine in `src/learn/`:
+
+```
+src/learn/
+  types.ts           Deck-Modell (Kapitel, Karten, Fragen, Prüfungsformat)
+  srs.ts             Lernkartei (Leitner, 5 Fächer: 1, 3, 7, 16, 35 Tage)
+  Flashcards.tsx     Karteikarten mit «Fällig & neu», Tastatur (Leertaste, 1, 2, ←/→)
+  QuizView.tsx       Quiz (A-Typ, Kprim) inkl. Modus «Fällig zur Wiederholung»
+  ExamSim.tsx        Prüfungssimulation mit Zeitlimit und Auswertung pro Kapitel
+  TodayPage.tsx      «Heute lernen» (#/heute): fällige Karten und Fragen aller Fächer
+  decks.ts           Liste aller Decks
+```
+
+Jedes Modul hat eine `features/<fach>/deck.ts`, die Inhalte und Prüfungsformat an die Bausteine übergibt.
+Neues Modul: `deck.ts` anlegen und in `src/learn/decks.ts` eintragen.
+
 ## Eigene Lernumgebung: Entwicklungspsychologie
 
 Entwicklungspsychologie hat statt der Standard-Fachseite eine eigene Lernumgebung (`custom: 'entwicklung'` im Fach).

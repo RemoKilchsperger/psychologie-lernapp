@@ -7,7 +7,7 @@ import { qFlag } from './QuizView';
 import { fcFlag, lfFlag } from './Study';
 import { Rich } from './Rich';
 
-export type Tab = 'start' | 'zeitstrahl' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz';
+export type Tab = 'start' | 'zeitstrahl' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();
