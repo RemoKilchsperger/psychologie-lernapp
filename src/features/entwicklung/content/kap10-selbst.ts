@@ -112,6 +112,7 @@ export const kap10: Chapter = {
             '**Bezüge zu Drittvariablen**, v. a. bei spezifischen Facetten (körperliches Selbstkonzept ↔ Interesse an Sport).',
           ],
         },
+        { t: 'widget', w: 'shavelson' },
         {
           t: 'table',
           caption: 'Zusammenhang Selbstkonzept – Schulleistung (Sparfeldt et al., 2003; LB S. 233)',
@@ -138,6 +139,7 @@ export const kap10: Chapter = {
             },
           ],
         },
+        { t: 'widget', w: 'ie-modell' },
         {
           t: 'list',
           title: 'Geschlechtsunterschiede im Selbstkonzept (LB S. 234–235)',
@@ -246,6 +248,7 @@ export const kap10: Chapter = {
           result: '**Stabil hoch (48 %)**: weniger anfällig für negative Gruppeneinflüsse, weniger Alkohol, weniger Devianz. **Steigend:** mehr Jungen. **Fallend (20 %):** mehr Mädchen, ungünstigste Werte bei Alkohol, Devianz, Gruppeneinflüssen. Dazu **stabil niedrig**.',
           takeaway: 'Am gravierendsten ist ein **ursprünglich hoher, dann sinkender** Selbstwert. Die Stabilität (Retest-Korrelation) steigt über die Jugend → **späte Kindheit/frühe Jugend = günstiger Interventionszeitpunkt**. (LB S. 244)',
         },
+        { t: 'widget', w: 'zimmerman' },
       ],
     },
     {

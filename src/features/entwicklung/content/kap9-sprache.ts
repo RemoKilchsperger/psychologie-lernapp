@@ -91,6 +91,7 @@ export const kap9: Chapter = {
           result: 'Mit Gewöhnung sinkt die Saugrate. Beim Wechsel in die **andere Lautkategorie** steigt sie wieder; bei einer Variation **innerhalb** derselben Kategorie bleibt die Reaktion aus.',
           takeaway: 'Säuglinge trennen Lautkategorien ähnlich wie Erwachsene. Beobachtet wird die Saugrate, die Aussage über die Lautkategorie ist eine **Deutung** – geprüft wird die Wahrnehmung, nicht die Aussprache. (LB S. 215)',
         },
+        { t: 'widget', w: 'vot' },
         {
           t: 'list',
           title: 'Vom Laut zur erkennbaren Spracheinheit (LB S. 215–217)',

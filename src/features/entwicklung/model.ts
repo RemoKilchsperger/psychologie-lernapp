@@ -51,7 +51,20 @@ export type WidgetId =
   | 'bowlby-phasen'
   | 'fremde-situation'
   | 'bindungstypen'
-  | 'vandenboom';
+  | 'vandenboom'
+  | 'emo-funktional'
+  | 'gross-modell'
+  | 'vot'
+  | 'shavelson'
+  | 'ie-modell'
+  | 'zimmerman'
+  | 'soziometrie'
+  | 'wachstum'
+  | 'timing-depression'
+  | 'casey'
+  | 'cdi-geschlecht'
+  | 'bella'
+  | 'moffitt';
 
 export type Tone = 'merke' | 'ergaenzung' | 'notiz' | 'achtung' | 'beispiel' | 'pruefung' | 'web';
 

@@ -29,16 +29,7 @@ export const kap13: Chapter = {
           t: 'p',
           text: 'Datenbasis: **BELLA-Studie** (Klasen et al., 2017), Modul zur psychischen Gesundheit im deutschen Kinder- und Jugendsurvey (KiGGS). Jugend ist eine **sensible, labile Phase**: Viele Veränderungen bieten Chancen, können aber überfordern → Störungen können sich **manifestieren**. (LB S. 365–367)',
         },
-        {
-          t: 'table',
-          caption: 'Anteil mit möglicher oder wahrscheinlicher psychischer Auffälligkeit (BELLA; LB S. 367)',
-          head: ['Alter', 'Mädchen', 'Jungen'],
-          rows: [
-            ['7–10 J.', '18.2 %', '21.4 %'],
-            ['11–13 J.', '21.0 %', '22.9 %'],
-            ['14–17 J.', '19.6 %', '15.1 %'],
-          ],
-        },
+        { t: 'widget', w: 'bella' },
         {
           t: 'list',
           items: [
@@ -184,6 +175,7 @@ export const kap13: Chapter = {
             ['**Prognose**', 'günstig (wenn kein Strafregister entsteht)', '**schlecht**'],
           ],
         },
+        { t: 'widget', w: 'moffitt' },
         {
           t: 'list',
           title: 'Sanktionen und Interventionen (LB S. 375)',

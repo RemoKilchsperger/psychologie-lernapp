@@ -3,6 +3,7 @@ import type { WidgetId } from '../model';
 import { FigureView } from './Blocks';
 import { Rich } from './Rich';
 import { Bindungstypen, BowlbyPhasen, FremdeSituation } from './WidgetsBindung';
+import { Bella, Casey, CdiGeschlecht, EmoFunktional, GrossModell, IEModell, MoffittPfade, Shavelson, Soziometrie, TimingDepression, VotWahrnehmung, Wachstum, Zimmerman } from './WidgetsNeu';
 
 export function Widget({ id }: { id: WidgetId }) {
   switch (id) {
@@ -47,6 +48,32 @@ export function Widget({ id }: { id: WidgetId }) {
           note="Schreidauer steigt bis Woche 5–6 und sinkt dann (Metaanalyse Wolke et al., 2017). Lohaus-Begriffe: «aufmerksam, aber quengelig», «Schläfrigkeit»."
         />
       );
+    case 'emo-funktional':
+      return <EmoFunktional />;
+    case 'gross-modell':
+      return <GrossModell />;
+    case 'vot':
+      return <VotWahrnehmung />;
+    case 'shavelson':
+      return <Shavelson />;
+    case 'ie-modell':
+      return <IEModell />;
+    case 'zimmerman':
+      return <Zimmerman />;
+    case 'soziometrie':
+      return <Soziometrie />;
+    case 'wachstum':
+      return <Wachstum />;
+    case 'timing-depression':
+      return <TimingDepression />;
+    case 'casey':
+      return <Casey />;
+    case 'cdi-geschlecht':
+      return <CdiGeschlecht />;
+    case 'bella':
+      return <Bella />;
+    case 'moffitt':
+      return <MoffittPfade />;
     case 'verstaerkung':
       return <Verstaerkung />;
     case 'piaget-stufen':

@@ -59,6 +59,7 @@ export const kap8: Chapter = {
             ],
           ],
         },
+        { t: 'widget', w: 'emo-funktional' },
         {
           t: 'callout',
           tone: 'merke',
@@ -245,6 +246,7 @@ export const kap8: Chapter = {
             ['**Reaktionsmodulation**', 'setzt **nach** Entstehen der Emotion an', 'sich Mut zusprechen, tief atmen'],
           ],
         },
+        { t: 'widget', w: 'gross-modell' },
         {
           t: 'compare',
           items: [

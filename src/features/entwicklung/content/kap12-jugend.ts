@@ -71,6 +71,7 @@ export const kap12: Chapter = {
             'Körperproportionen ändern sich: Schulter-/Hüftbreite steigt bei Jungen, sinkt bei Mädchen.',
           ],
         },
+        { t: 'widget', w: 'wachstum' },
         {
           t: 'list',
           title: 'Pubertäres Timing (F. 9–12; LB S. 313–314)',
@@ -102,6 +103,7 @@ export const kap12: Chapter = {
           tone: 'achtung',
           text: 'Fazit: Für **Mädchen** ist **frühes**, für **Jungen spätes** Timing ungünstig.',
         },
+        { t: 'widget', w: 'timing-depression' },
       ],
     },
     {
@@ -131,6 +133,7 @@ export const kap12: Chapter = {
           result: 'Limbische Belohnungsareale reifen **früh und schnell**, der präfrontale Kortex (Impulskontrolle, Planen) **langsamer**. Die Lücke ist in der Adoleszenz am grössten.',
           takeaway: 'In emotionalen Situationen «gewinnt» das limbische System → **Risikoverhalten**, emotionaler Reaktionsstil. (F. 15; LB S. 315)',
         },
+        { t: 'widget', w: 'casey' },
       ],
     },
     {
@@ -145,6 +148,7 @@ export const kap12: Chapter = {
             'Ausführlich mit den Lohaus-Inhalten aus Kap. 19 im **Kapitel 13 «Entwicklungsabweichungen im Jugendalter»**.',
           ],
         },
+        { t: 'widget', w: 'cdi-geschlecht' },
       ],
     },
     {

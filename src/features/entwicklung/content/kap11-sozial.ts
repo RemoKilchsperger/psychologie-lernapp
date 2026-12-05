@@ -121,6 +121,7 @@ export const kap11: Chapter = {
             ['**Abgelehnt**', 'niedrig / hoch', '**Aggressiv-abgelehnt:** störend, aggressiv · **Verschlossen-abgelehnt:** zurückgezogen, schüchtern, ängstlich'],
           ],
         },
+        { t: 'widget', w: 'soziometrie' },
         {
           t: 'callout',
           tone: 'merke',
