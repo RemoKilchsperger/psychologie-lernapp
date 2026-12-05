@@ -6,8 +6,8 @@ export const kap4: Chapter = {
   short: 'Anlage & Umwelt',
   title: 'Anlage und Umwelt',
   date: '28.10.2026',
-  pages: 'S. 73–99',
-  lit: 'Asendorpf (2024)',
+  pages: 'Foliensatz 04 · 54 Folien · OneNote S. 73–99',
+  lit: 'Weber & Rammsayer (2011), Kap. 4; optional Asendorpf (2024) · Ergänzung: Lohaus, Kap. 4',
   color: '#059669',
   kern: [
     '**Nature vs. Nurture:** extreme Positionen (Collie-Beispiel vs. Watsons «Dutzend gesunder Kinder»); das Pendel schwang im 20. Jh. hin und her. (S. 75–76)',
@@ -27,14 +27,23 @@ export const kap4: Chapter = {
           text: '**Praxisrelevanz:** Glaubenssätze von Klient*innen («Ich bin so, weil ich so erzogen wurde», «Das liegt mir in den Genen»). (S. 73)',
         },
         {
+          t: 'compare',
+          items: [
+            { title: 'Nature', sub: 'Mann 1994', text: 'Ein Collie, der bei Neufundländern aufwächst, behält den typischen **Collie-Augenkontakt**.' },
+            { title: 'Nurture', sub: 'Watson 1930', text: '«Gebt mir ein Dutzend gesunde Kinder … ich garantiere, jedes zu einem **beliebigen Spezialisten** zu erziehen.»' },
+          ],
+        },
+        { t: 'figure', fig: 'pendel' },
+        {
           t: 'list',
-          title: 'Kriterien universeller Persönlichkeitsmerkmale (Zuckerman 2005; S. 74)',
+          title: 'Kriterien universeller Persönlichkeitsmerkmale (S. 74; F. 3)',
           items: [
             'unabhängig von Alter, Kultur, Geschlecht **reliabel identifizierbar**',
             '**intraindividuell stabil**',
             'auch bei **anderen sozialen Lebewesen** beobachtbar',
             '**biologisches Korrelat**',
-            '**Erblichkeit**',
+            '**Erblichkeit** (Achtung: Populationsstatistik!)',
+            '**Zuckerman (2005):** Sind Merkmale evolutionär entstanden, erwartet man ein **ZNS-Substrat** und eine **hohe Erblichkeit**.',
           ],
         },
         {
@@ -55,7 +64,8 @@ export const kap4: Chapter = {
         {
           t: 'list',
           items: [
-            '**DNS** (engl. DNA) bestimmt die Physiologie; **> 98 %** ist allen Menschen gemeinsam, ca. **97 %** der Gene teilen wir mit Schimpansen; der Rest variiert. (S. 78)',
+            '**DNS** (engl. DNA) bestimmt die Physiologie; **> 98 %** ist allen Menschen gemeinsam, ca. **97 %** der Gene teilen wir mit Schimpansen; der Rest variiert. Das populäre «50 % Banane» ist eher «**17 %**». (S. 78; F. 11–12)',
+            'Die quantitative Genetik braucht **Variation**: Ein Merkmal wie Polydaktylie (0,2 %) eignet sich kaum. (F. 13–14)',
           ],
         },
         {
@@ -119,7 +129,7 @@ export const kap4: Chapter = {
         {
           t: 'callout',
           tone: 'pruefung',
-          text: 'Die zentrale Frage bei Zwillingen: Sind EZ ähnlicher wegen **gleicher Behandlung** oder wegen **gleicher Gene**? (S. 82)',
+          text: 'Die zentrale Frage bei Zwillingen: Sind EZ ähnlicher wegen **gleicher Behandlung** oder wegen **gleicher Gene**? Werden EZ ähnlicher behandelt, **überschätzt** die Zwillingsmethode die Erblichkeit tendenziell (Lohaus). (S. 82; F. 20)',
         },
       ],
     },
@@ -188,15 +198,17 @@ export const kap4: Chapter = {
         },
         {
           t: 'table',
-          head: ['Big-Five-Faktor', 'Heritabilität (Asendorpf 2024, Tab. 6.4)'],
+          head: ['Merkmal', 'Heritabilität [95 %-KI]', 'geteilte Umwelt', 'nicht geteilte Umwelt', 'Messfehler'],
           rows: [
-            ['Extraversion', '**.42**'],
-            ['Offenheit', '.41'],
-            ['Neurotizismus', '.39'],
-            ['Verträglichkeit', '.35'],
-            ['Gewissenhaftigkeit', '.31'],
+            ['Extraversion', '**.42** [.37, .48]', '.05', '.30', '.20'],
+            ['Neurotizismus', '.39 [.34, .43]', '.05', '.35', '.20'],
+            ['Gewissenhaftigkeit', '.31 [.22, .40]', '.10', '.35', '.20'],
+            ['Verträglichkeit', '.35 [.28, .42]', '.15', '.30', '.20'],
+            ['Offenheit', '.41 [.31, .51]', '.10', '.30', '.20'],
+            ['IQ Kindesalter', 'ca. .40', '.25', '.25', '.10'],
+            ['IQ Erwachsenenalter', 'ca. .60', '**.00**', '.35', '.05'],
           ],
-          caption: 'Big Five: Heritabilitäten .30–.40 (Vukasović & Bratko 2015); genetischer Einfluss nimmt ab dem jungen Erwachsenenalter leicht ab (Bleidorn et al. 2014); ähnliche Werte bei Verhaltensbeobachtung. (S. 86)',
+          caption: 'Varianzanteile nach Asendorpf (2024), Tab. 6.4/6.5 (S. 86; F. 27, 31). Big Five: Kombinationsmethoden *h²* ≈ .30–.40 (Vukasović & Bratko 2015); genetischer Einfluss nimmt ab dem jungen Erwachsenenalter leicht ab (Bleidorn et al. 2014); ähnliche Werte bei Verhaltensbeobachtung wie bei Fragebogen.',
         },
       ],
     },
@@ -231,6 +243,12 @@ export const kap4: Chapter = {
         },
         {
           t: 'callout',
+          tone: 'beispiel',
+          title: 'Umwelt beginnt vor der Geburt (F. 29–30)',
+          text: 'Selbst eineiige Zwillinge können pränatal verschieden versorgt sein (ungleiche Plazentaversorgung, Beispiel **Declan & Finian**); dazu kommen Toxine, Mangelversorgung, Gewalt und Lärm.',
+        },
+        {
+          t: 'callout',
           tone: 'merke',
           text: 'Nicht geteilte Umwelt ist für fast alle Eigenschaften bedeutsamer als geteilte – **Ausnahme: IQ bis zum Verlassen des Elternhauses**. Einzelne Effekte sind klein (viele Bedingungen, Modifikation durch Persönlichkeit, Zufall). (S. 88)',
         },
@@ -247,7 +265,9 @@ export const kap4: Chapter = {
             '**Peer-Effekte** beeinflussen kognitive und nichtkognitive Fähigkeiten; am stärksten in der **Adoleszenz**. (S. 90)',
             '**Geschwisterstudien:** 20–45 % der Ähnlichkeit in Bildungsergebnissen genetisch; Eltern-Gene wirken **direkt** (Vererbung) und **indirekt** (Erziehung). (S. 93)',
             '**75 %** der Personen im obersten PGI-Dezil besuchen eine Universität, im untersten **25 %** (Plomin & von Stumm 2022). (S. 94)',
-            '**Mehr Bildungschancen** und weniger Ungleichheit → Assoziation Genetik–Schulerfolg **verstärkt**. (S. 91)',
+            '**Mehr Bildungschancen** und weniger Ungleichheit → Assoziation Genetik–Schulerfolg **verstärkt** (Herd et al. 2019): Wird die Umwelt ähnlicher, erklären Gene mehr. (S. 91; F. 37)',
+            '**Schwierigkeiten:** Gene wirken auf mehrere Merkmale; genetische Einflüsse sind mit dem SES **verwoben** (Turkheimer 2003); Unterschiede zwischen Populationen können nicht-genetisch sein. (F. 38, 42)',
+            '**Schwedische Zwillinge** (Buser, Ahlskog et al. 2024): PGI für Bildung, Mathe und kognitive Leistung haben die grössten Effekte; der Raucher-PGI wirkt negativ, Persönlichkeits-PGI kleiner. (F. 40–41)',
           ],
         },
         {
@@ -288,17 +308,18 @@ export const kap4: Chapter = {
           t: 'callout',
           tone: 'beispiel',
           title: 'NASA-Zwillingsstudie',
-          text: 'Veränderte Genexpression bei Scott Kelly im All; **7 %** der Änderungen blieben nach der Rückkehr bestehen. (S. 96)',
+          text: 'Veränderte Genexpression bei Scott Kelly im All; **7 %** der Änderungen blieben nach der Rückkehr bestehen. Jirtle (2006): Mit der Epigenetik wird «Nature vs. Nurture» **irrelevant**. (S. 96; F. 46–47)',
         },
         {
           t: 'callout',
           tone: 'merke',
-          title: 'Erblichkeit (Riemann 2005) = Anteil der beobachteten Varianz, der auf genetische Variation zurückgeht. Sie ist … (S. 95)',
+          title: 'Erblichkeit (Riemann 2005) = Anteil der beobachteten Varianz, der auf genetische Variation zurückgeht. Fünf Punkte, was sie (nicht) bedeutet (S. 95; F. 45):',
           text: [
-            'eine **Populationsstatistik** ohne Bedeutung für den Einzelfall,',
-            '**keine Naturkonstante** (variiert mit Umwelt- und Genvarianz),',
-            '**kein Beleg**, dass Gruppenunterschiede genetisch sind,',
-            '**ohne Aussage** über Stabilität oder Veränderbarkeit eines Merkmals.',
+            '1. eine **Populationsstatistik** – keine Aussage über den Einzelfall,',
+            '2. **keine Naturkonstante** – variiert mit Kultur und Umwelt,',
+            '3. hohe Erblichkeit **innerhalb** von Gruppen ≠ genetische Unterschiede **zwischen** Gruppen,',
+            '4. sagt **nichts über Stabilität**,',
+            '5. sagt **nichts über Veränderbarkeit** (z. B. durch Interventionen; vgl. Flynn-Effekt).',
           ],
         },
         {

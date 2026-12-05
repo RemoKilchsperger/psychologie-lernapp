@@ -6,13 +6,48 @@
  * Textkonventionen (siehe components/Rich.tsx):
  *   **fett**              → hervorgehobener Fachbegriff
  *   *kursiv*              → Formelzeichen / Fremdwort
- *   (S. 13), (Notiz)      → kleine Quellenmarke (S. = Seite im OneNote-Export)
+ *   (F. 13)               → kleine Quellenmarke: Folie im Foliensatz des Kapitels (Gesamtzusammenfassung HS26)
+ *   (S. 13), (Notiz)      → Seite im früheren OneNote-Export bzw. eigene Mitschrift
  *   [Ergänzung]           → gelbe Marke: steht nicht auf den Folien
  */
 
-export type ChapterId = 'einfuehrung' | 'intelligenz' | 'eigenschaften' | 'anlage' | 'stabilitaet' | 'lerntheorie' | 'ei' | 'wohlbefinden';
+export type ChapterId =
+  | 'einfuehrung'
+  | 'intelligenz'
+  | 'eigenschaften'
+  | 'anlage'
+  | 'stabilitaet'
+  | 'psychoanalyse'
+  | 'behaviorismus'
+  | 'lerntheorie'
+  | 'methoden'
+  | 'ei'
+  | 'wohlbefinden'
+  | 'humor'
+  | 'psychopathie';
 
-export type FigureKey = 'rotter' | 'bigfive-wb' | 'perma' | 'lucas';
+export type FigureKey =
+  | 'youyou'
+  | 'deary'
+  | 'p-dimension'
+  | 'pendel'
+  | 'eisberg'
+  | 'watson'
+  | 'rotter'
+  | 'bar-on'
+  | 'msceit'
+  | 'bigfive-wb'
+  | 'perma'
+  | 'lucas'
+  | 'erheiterbarkeit'
+  | 'lachgas'
+  | 'gelassenheit'
+  | 'humorstile'
+  | 'dunkle-triade'
+  | 'korrelationen'
+  | 'kat-dim'
+  | 'pcl-r'
+  | 'psychopathie-b5';
 
 export type WidgetId =
   | 'landkarte'
@@ -43,7 +78,15 @@ export type WidgetId =
   | 'konsensus'
   | 'wb-faktoren'
   | 'perma'
-  | 'via';
+  | 'via'
+  | 'instanzen'
+  | 'phasen'
+  | 'verstaerkung'
+  | 'cattell-daten'
+  | 'facs'
+  | 'erheiterbarkeit'
+  | 'pcl-r'
+  | 'korrelation-r';
 
 export type Tone = 'merke' | 'ergaenzung' | 'notiz' | 'achtung' | 'beispiel' | 'pruefung';
 
@@ -79,7 +122,7 @@ export interface Chapter {
   title: string;
   /** Vorlesungsdatum, falls bekannt */
   date?: string;
-  /** Seitenbereich im OneNote-Export */
+  /** Foliensatz (Gesamtzusammenfassung) und ggf. Seitenbereich im OneNote-Export */
   pages: string;
   /** Literaturverweis der Folien */
   lit?: string;

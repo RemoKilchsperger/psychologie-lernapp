@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 
 // Gender-Sternchen (Expert*innen) steht direkt nach einem Buchstaben und gilt nicht als Kursiv-Marke.
-const TOKEN = /(\*\*.+?\*\*|(?<!\p{L})\*[^*\s][^*]*?\*(?!\p{L})|\((?:S\.\s|Notiz)[^)]*\)|\[Ergänzung\])/gu;
+const TOKEN = /(\*\*.+?\*\*|(?<!\p{L})\*[^*\s][^*]*?\*(?!\p{L})|\((?:S\.\s|F\.\s\d|Notiz|LB\b)[^)]*\)|\[Ergänzung\])/gu;
 const SUB = /([A-Za-z])_([A-Za-z]{1,3})\b/g;
 
 /** Formelzeichen wie r_MZ oder V_G → r<sub>MZ</sub> */
@@ -47,9 +47,13 @@ export function Rich({ text }: { text: string }) {
               Ergänzung
             </span>
           );
-        if (/^\((S\.\s|Notiz)/.test(p))
+        if (/^\((S\.\s|F\.\s\d|Notiz|LB)/.test(p))
           return (
-            <span key={i} className="ew-src" title="Quelle (Seite im OneNote-Export)">
+            <span
+              key={i}
+              className="ew-src"
+              title={p.startsWith('(F.') ? 'Quelle: Folie im Foliensatz dieses Kapitels' : p.startsWith('(LB') ? 'Lehrbuch-Ergänzung' : 'Quelle: Seite im OneNote-Export bzw. Mitschrift'}
+            >
               {p.slice(1, -1)}
             </span>
           );

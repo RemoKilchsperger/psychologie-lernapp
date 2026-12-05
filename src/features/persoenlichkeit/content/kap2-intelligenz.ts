@@ -6,7 +6,8 @@ export const kap2: Chapter = {
   short: 'Intelligenz',
   title: 'Intelligenz',
   date: '23.09.2026',
-  pages: 'S. 29–51',
+  pages: 'Foliensatz 02 · 62 Folien + NZZ-Artikel · OneNote S. 29–51',
+  lit: 'Rammsayer & Weber (2016), Kap. 1 und 9 · NZZ «Wir sind die Dummen» (Hein 2019)',
   color: '#2563eb',
   kern: [
     '**Fähigkeiten** ermöglichen Leistungen (nach Gütemassstab bewertbar): Leistung = f(Fähigkeit, Anstrengung, andere Faktoren). (S. 37)',
@@ -34,7 +35,7 @@ export const kap2: Chapter = {
           t: 'list',
           title: 'Historische Stationen',
           items: [
-            '**Han-Dynastie** (22 v. Chr.–220 n. Chr.): Beamtenprüfungen (Sprache, Gedächtnis). (S. 35)',
+            '**Han-Dynastie** (ca. 200 v. Chr.–220 n. Chr.): Beamtenprüfungen (Sprache, Gedächtnis). (S. 35; F. 13)',
             '**Galton:** Cousin Darwins; erste Tests (Hörschwelle, Geruchsunterscheidung, Diskriminationsfähigkeit); Erblichkeit von Intelligenz; auch die **psycholexikalische Hypothese** geht auf ihn zurück. Tradition: **eine allgemeine Fähigkeit**. (S. 35, 39)',
             '**James McKeen Cattell** (Assistent Wundts): «eigentlicher Begründer» der Intelligenzforschung («mental tests», 1890). (S. 35)',
             '**Binet & Simon (1905):** Intelligenz = gut urteilen, gut verstehen, gut denken. Tradition: **Bündel separater Fähigkeiten**. (S. 39)',
@@ -93,6 +94,13 @@ export const kap2: Chapter = {
           tone: 'achtung',
           text: 'Der Abweichungs-IQ bezieht sich auf die **Altersgruppe**, nicht auf das Lebensalter – er ist also kein «Quotient» im Wortsinn.',
         },
+        {
+          t: 'list',
+          items: [
+            '**Skalenpunkte:** IQ 70 / 85 / 100 / 115 / 130 = −2 / −1 / 0 / +1 / +2 SD. (F. 24)',
+            'IQ 100 heisst «durchschnittlich **im Vergleich zur Normstichprobe**». Wird an einer Teilgruppe normiert (z. B. nur Gymnasium), bedeutet «100» etwas anderes → die **Normierungsstichprobe** ist entscheidend (Bühner 2011). (F. 24)',
+          ],
+        },
       ],
     },
     {
@@ -128,7 +136,7 @@ export const kap2: Chapter = {
             '**Homogenere Stichprobe** (Collegestudierende) → eingeschränkte Varianz → geringere Interkorrelationen → mehr Faktoren.',
             '**Mehr Tests.**',
             '**Neuere FA** (multiple Faktorenanalyse statt g-FA).',
-            '**Einfachere Tests** – Spearmans Tests entsprechen Thurstones Faktoren.',
+            '**Engere Tests:** Spearmans Mathetest umfasste z. B. Addition **und** Geometrie; Thurstone trennte solche Bereiche → Spearmans Tests ≈ Thurstones Faktoren. (F. 33)',
           ],
         },
         {
@@ -242,15 +250,29 @@ export const kap2: Chapter = {
           source: 'Deary et al. 2000 (S. 49)',
           method: 'Gleicher Test 1932 (mit 11 Jahren) und 1998 (mit 77 Jahren) bei 101 Personen.',
           result: 'r = .63 (korrigiert .73); gegen 90 Jahre noch ca. .50 (Gow et al. 2011). IQ-Abfall bei Rauchern.',
-          takeaway: 'Intelligenz gehört zu den **stabilsten** Persönlichkeitsmerkmalen.',
+          takeaway: 'Intelligenz gehört zu den **stabilsten** Persönlichkeitsmerkmalen – obwohl die Stichprobe **nicht repräsentativ** war (höhere Werte, geringere Varianz) und einzelne Personen sich stark veränderten. (F. 48–49)',
         },
+        { t: 'figure', fig: 'deary' },
         {
           t: 'list',
           items: [
-            '**Bildung** (Metaanalyse Ritchie & Tucker-Drob 2018): pro zusätzlichem Bildungsjahr ca. **1–5 IQ-Punkte**. (S. 51)',
+            '**Bildung** (Metaanalyse Ritchie & Tucker-Drob 2018; 42 Datensätze, über 600 000 Personen; quasi-experimentell über Schulpflichtreformen und Stichtage): Bildung **steigert kognitive Fähigkeiten** über die Lebensspanne und in allen Bereichen – pro zusätzlichem Bildungsjahr ca. **1–5 IQ-Punkte**; die beständigste Methode zur IQ-Steigerung. (S. 51; F. 54)',
             '**Sozioökonomischer Erfolg** (Strenze 2007): Intelligenz ist starker Prädiktor, aber **nicht überwältigend besser** als Eltern-SES oder Schulnoten. (S. 51)',
-            '**Persönlichkeit** (Anglim et al. 2022): **Offenheit** (ρ ≈ .20) und **Neurotizismus** sind die stärksten Big-Five-Korrelate; Offenheit korreliert stärker mit **gc** als mit gf. (S. 51)',
+            '**Persönlichkeit** (Anglim et al. 2022, *k* = 272): **Offenheit** (ρ ≈ .20) und **Neurotizismus** (negativ) sind die stärksten Big-Five-Korrelate; Offenheit korreliert stärker mit **gc** als mit gf; Facetten zu intellektueller Beschäftigung («Ideen») stärker, Geselligkeit und Ordnungsliebe negativ. (S. 51; F. 50–52)',
           ],
+        },
+        {
+          t: 'compare',
+          items: [
+            { title: 'g-Modell', bullets: ['einfach, **ein Wert**', 'gute Vorhersage', 'verliert die Information über **Stärken und Schwächen**'] },
+            { title: 'Primärfaktoren', bullets: ['differenziertes **Profil**', 'aufwendiger', 'die Faktoren korrelieren trotzdem'] },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'notiz',
+          title: 'KI-Übung (F. 56–62)',
+          text: 'KI als «Galen» oder als fehlermachende*n «Schüler*in» nutzen – die Antworten **prüfen**. Beispiel: Die KI ordnete die Temperamente anders den Big Five zu als Eysenck.',
         },
       ],
     },
@@ -277,17 +299,30 @@ export const kap2: Chapter = {
           title: 'Norwegen-Studie',
           source: 'Bratsberg & Rogeberg (S. 29)',
           method: 'Über 700 000 Männer aus 30 Jahrgängen; Vergleich von Brüdern innerhalb derselben Familie.',
-          result: 'Jüngere Brüder schneiden schlechter ab als ältere. Pietschnig (21 Länder, 50 Jahre): kein Migrationseffekt.',
+          result: 'Über 700 000 Männer ohne Migrationshintergrund, Militär-IQ-Test: Jüngere Brüder schneiden schlechter ab als ältere – gleiche Eltern, also kein Genpool-Effekt. Pietschnig (21 Länder, 50 Jahre): kein Migrationseffekt.',
           takeaway: 'Der Rückgang zeigt sich **innerhalb von Familien** → **Umwelteinflüsse**, nicht Genpool oder Migration.',
         },
         {
-          t: 'list',
-          title: 'Erklärungsansätze für den Anti-Flynn-Effekt (S. 30)',
-          items: [
-            'Umweltgifte (PCB, Blei – umstritten)',
-            'Digitalisierung (Wirkung offen)',
-            'Spezialisierung/Bildungsreformen («**Zehnkampf**»: Paradedisziplin verbessert, Rest vernachlässigt)',
-            'sinkende Aufmerksamkeitsspanne (Jäncke)',
+          t: 'table',
+          head: ['Erklärung', 'Befund', 'Einschätzung'],
+          rows: [
+            ['Genpool (Gebildete haben weniger Kinder)', 'Rückgang **innerhalb von Familien**', '**nicht gestützt**'],
+            ['Zuwanderung', 'kein Effekt (Norwegen; Pietschnig: 21 Länder, 50 Jahre); Angleichung innert einer Generation', '**nicht gestützt**'],
+            ['Umweltgifte (PCB, Blei)', 'nach dem Bleiverbot (DE 1988) trotzdem Rückgang', 'fraglich'],
+            ['Digitalisierung', 'Verluste (Orientierung) und Gewinne (Raumvorstellung durch Games)', 'offen'],
+            ['Spezialisierung (Pietschnig)', '«**Zehnkampf**»: Gewinne in Einzelbereichen erhöhen g zuerst, dann überwiegen die Verluste', 'Hypothese'],
+            ['Aufmerksamkeitsspanne (Jäncke)', 'paralleles Nutzen mehrerer Medien', 'Hypothese'],
+          ],
+          caption: 'Erklärungen des Anti-Flynn-Effekts (S. 30; NZZ, Hein 2019). Der Effekt zeigt sich nur, wenn **alte Normen auf neue Stichproben** angewendet werden.',
+        },
+        {
+          t: 'callout',
+          tone: 'merke',
+          title: 'Bezug zur Vorlesung',
+          text: [
+            'Hohe Erblichkeit (ca. 50 %) schliesst grosse Umwelteffekte über Generationen **nicht** aus – Erblichkeit sagt nichts über Veränderbarkeit (Riemann 2005; Kapitel Anlage und Umwelt).',
+            'Hohe **Rangstabilität** (Deary) und **Mittelwertsveränderung** (Flynn) widersprechen sich nicht: rank-order vs. mean-level (Kapitel Stabilität).',
+            'Kritik am Artikel: journalistisch, nur Männer, keine Effektgrössen; offen, ob die Intelligenz oder nur die Testleistung sinkt.',
           ],
         },
       ],

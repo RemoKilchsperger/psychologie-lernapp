@@ -15,6 +15,7 @@ import {
   VierZweige,
   WbFaktoren,
 } from './Widgets2';
+import { CattellDaten, Erheiterbarkeit, Facs, Instanzen, KorrelationR, PclR, Phasen, Verstaerkung } from './Widgets3';
 
 export function Widget({ id }: { id: WidgetId }) {
   switch (id) {
@@ -76,32 +77,59 @@ export function Widget({ id }: { id: WidgetId }) {
       return <Perma />;
     case 'via':
       return <Via />;
+    case 'instanzen':
+      return <Instanzen />;
+    case 'phasen':
+      return <Phasen />;
+    case 'verstaerkung':
+      return <Verstaerkung />;
+    case 'cattell-daten':
+      return <CattellDaten />;
+    case 'facs':
+      return <Facs />;
+    case 'erheiterbarkeit':
+      return <Erheiterbarkeit />;
+    case 'korrelation-r':
+      return <KorrelationR />;
+    case 'pcl-r':
+      return <PclR />;
   }
 }
 
 /* ═════════════════════════ Kapitel 1 ═════════════════════════ */
 
 const LANDKARTE_CATS = [
-  { id: 'f', label: 'Fähigkeiten', color: '#2563eb' },
+  { id: 'f', label: 'Fähigkeit', color: '#2563eb' },
+  { id: 'm', label: 'Mischbereich', color: '#7c3aed' },
   { id: 'h', label: 'Habitus', color: '#db2777' },
 ];
+const LANDKARTE_DESC: Record<string, string> = {
+  f: 'Leistungsbereich: «besser / schlechter», maximales Verhalten',
+  m: 'Mitte: Mischung aus Fähigkeit und Habitus',
+  h: 'typisches Verhalten: kein «besser / schlechter»',
+};
 const LANDKARTE: SortItem[] = [
-  { text: 'Intelligenz', cat: 'f', why: 'Leistungsbereich – es gibt besser/schlechter. (S. 17)' },
-  { text: 'Kompetenzen', cat: 'f', why: 'Auf der Folie bei den Fähigkeiten; laut Notiz eine Mischung aus Fähigkeit und Habitus. (S. 17)' },
-  { text: 'Stile', cat: 'f', why: 'Auf der Folie bei den Fähigkeiten. (S. 17)' },
-  { text: 'Kreativität', cat: 'f', why: 'Bei den Fähigkeiten aufgeführt, laut Notiz aber nicht eindeutig zuzuordnen. (S. 17)' },
-  { text: 'Temperament', cat: 'h', why: 'Typisches Verhalten, kein besser/schlechter. (S. 17)' },
-  { text: 'Charakter (z. B. VIA)', cat: 'h', why: '(S. 17)' },
-  { text: 'Affekt (z. B. PANAS)', cat: 'h', why: '(S. 17)' },
-  { text: 'Motivation', cat: 'h', why: '(S. 17)' },
-  { text: 'Interessen (Holland)', cat: 'h', why: '(S. 17)' },
-  { text: 'Einstellungen / Werthaltungen', cat: 'h', why: '(S. 17)' },
+  { text: 'Intelligenz', cat: 'f', why: 'Leistungsbereich – es gibt besser/schlechter (maximales Verhalten). (F. 20)' },
+  { text: 'Kompetenzen', cat: 'm', why: 'Liegen in der Mitte: Mischung aus Fähigkeit und Habitus. (F. 20)' },
+  { text: 'Personen-«Fähigkeiten»', cat: 'm', why: 'Mischbereich in der Mitte der Landkarte. (F. 20)' },
+  { text: 'Stile', cat: 'm', why: 'Mischbereich in der Mitte der Landkarte. (F. 20)' },
+  { text: 'Big Five', cat: 'h', why: 'Typisches Verhalten, kein besser/schlechter. (F. 20)' },
+  { text: 'Temperament', cat: 'h', why: 'Typisches Verhalten, kein besser/schlechter. (F. 20)' },
+  { text: 'Charakter (z. B. VIA)', cat: 'h', why: 'VIA = Values in Action. (F. 20)' },
+  { text: 'Affekt (z. B. PANAS)', cat: 'h', why: 'PANAS = Positive and Negative Affect Schedule. (F. 20)' },
+  { text: 'Motivation', cat: 'h', why: '(F. 20)' },
+  { text: 'Interessen (Holland)', cat: 'h', why: '(F. 20)' },
+  { text: 'Einstellungen / Werthaltungen', cat: 'h', why: '(F. 20)' },
 ];
+const LANDKARTE_OPEN = ['Kreativität', 'emotionale Intelligenz'];
 
 function Landkarte() {
   const [mode, setMode] = useState<'karte' | 'trainer'>('karte');
   return (
-    <Shell title="Landkarte der Persönlichkeit" note="Grenzfälle: Kompetenz = Mischung aus Fähigkeit und Habitus; emotionale Intelligenz und Kreativität sind nicht eindeutig zuzuordnen. (S. 17, Notiz)">
+    <Shell
+      title="Landkarte der Persönlichkeit"
+      note="Fähigkeit – Mischbereich – Habitus. **Kreativität** und **emotionale Intelligenz** sind nicht eindeutig zugeordnet (gestrichelt). (F. 20)"
+    >
       <Seg
         label="Ansicht"
         value={mode}
@@ -112,28 +140,33 @@ function Landkarte() {
         ]}
       />
       {mode === 'karte' ? (
-        <div className="pk-map">
-          {LANDKARTE_CATS.map((c) => (
-            <div key={c.id} className="pk-map-area" style={{ ['--ch' as string]: c.color }}>
-              <h4>{c.label}</h4>
-              <p className="muted small">{c.id === 'f' ? 'Leistungsbereich: «besser / schlechter», maximales Verhalten' : 'typisches Verhalten: kein «besser / schlechter»'}</p>
-              <div className="ew-chiprow">
-                {LANDKARTE.filter((x) => x.cat === c.id).map((x) => (
-                  <span key={x.text} className="ew-chip">
-                    {x.text}
-                  </span>
-                ))}
-                {c.id === 'f' && <span className="ew-chip pk-chip-dashed">emotionale Intelligenz?</span>}
+        <>
+          <div className="pk-map three">
+            {LANDKARTE_CATS.map((c) => (
+              <div key={c.id} className="pk-map-area" style={{ ['--ch' as string]: c.color }}>
+                <h4>{c.label}</h4>
+                <p className="muted small">{LANDKARTE_DESC[c.id]}</p>
+                <div className="ew-chiprow">
+                  {LANDKARTE.filter((x) => x.cat === c.id).map((x) => (
+                    <span key={x.text} className="ew-chip">
+                      {x.text}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-          <div className="pk-map-bridge" aria-hidden>
-            Kompetenz
-            <br />= Mischung
+            ))}
           </div>
-        </div>
+          <div className="ew-chiprow pk-mt" style={{ ['--ch' as string]: '#64748b' }}>
+            <span className="muted small">nicht eindeutig zugeordnet:</span>
+            {LANDKARTE_OPEN.map((t) => (
+              <span key={t} className="ew-chip pk-chip-dashed">
+                {t}
+              </span>
+            ))}
+          </div>
+        </>
       ) : (
-        <SortTrainer categories={LANDKARTE_CATS} items={LANDKARTE} prompt="Fähigkeit oder Habitus:" />
+        <SortTrainer categories={LANDKARTE_CATS} items={LANDKARTE} prompt="Wo liegt auf der Landkarte:" />
       )}
     </Shell>
   );
@@ -179,18 +212,18 @@ function TraitHierarchie() {
 }
 
 const TEMPS = {
-  melancholisch: { saft: 'schwarze Galle', galen: 'Melancholiker (schwerblütig)', desc: 'traurig, nachdenklich', ek: 'labil + introvertiert' },
-  cholerisch: { saft: 'gelbe Galle', galen: 'Choleriker (warmblütig)', desc: 'reizbar, durchsetzungsfähig', ek: 'labil + extravertiert' },
-  phlegmatisch: { saft: 'Schleim', galen: 'Phlegmatiker (kaltblütig)', desc: 'passiv, ruhig, träge, zuverlässig', ek: 'stabil + introvertiert' },
-  sanguinisch: { saft: 'Blut', galen: 'Sanguiniker (leichtblütig)', desc: 'heiter, lebhaft, gesprächig, leichtsinnig', ek: 'stabil + extravertiert' },
+  melancholisch: { saft: 'schwarze Galle', galen: 'Melancholiker (schwerblütig)', desc: 'traurig, nachdenklich', ek: 'E− / N+ (labil + introvertiert)', wundt: 'stark, langsam', kant: 'Temperament des Gefühls' },
+  cholerisch: { saft: 'gelbe Galle', galen: 'Choleriker (warmblütig)', desc: 'reizbar, durchsetzungsfähig', ek: 'E+ / N+ (labil + extravertiert)', wundt: 'stark, schnell', kant: 'Temperament der Tätigkeit' },
+  phlegmatisch: { saft: 'Schleim', galen: 'Phlegmatiker (kaltblütig)', desc: 'passiv, ruhig, träge, zuverlässig', ek: 'E− / N− (stabil + introvertiert)', wundt: 'schwach, langsam', kant: 'Temperament der Tätigkeit' },
+  sanguinisch: { saft: 'Blut', galen: 'Sanguiniker (leichtblütig)', desc: 'heiter, lebhaft, gesprächig, leichtsinnig', ek: 'E+ / N− (stabil + extravertiert)', wundt: 'schwach, schnell', kant: 'Temperament des Gefühls' },
 } as const;
 type TempKey = keyof typeof TEMPS;
 
 const HISTORY = [
-  { name: 'Hippokrates', when: 'ca. 460–370 v. Chr.', text: 'Humoralpathologie: 4 Säfte, deren Gleichgewicht Gesundheit bedeutet (medizinisch, kausal).' },
-  { name: 'Galen', when: 'ca. 130–200', text: 'Verbindet die Säfte mit 4 Temperamenten → psycho-physische Konstitution (Typen).' },
+  { name: 'Hippokrates', when: 'ca. 460–370 v. Chr.', text: 'Humoralpathologie: 4 Säfte (Luft = Blut, Wasser = Schleim, Erde = schwarze Galle, Feuer = gelbe Galle); Gleichgewicht = gesund (medizinisch, kausal).' },
+  { name: 'Galen', when: 'ca. 130–200', text: 'Verbindet die Säfte mit 4 Temperamenten und löst sie vom Krankheitsbegriff → psycho-physische Konstitution (Typen). «temperare» = mischen.' },
   { name: 'Huarte', when: '1575', text: '«Examen»: Abweichungen von den Typen, verschiedene Fähigkeiten → Geburtstag der differentiellen Psychologie.' },
-  { name: 'Kant', when: '1798', text: 'Temperamente des Gefühls vs. der Tätigkeit, jeweils stark/schwach.' },
+  { name: 'Kant', when: '1798', text: 'Temperamente des **Gefühls** (sanguinisch, melancholisch) vs. der **Tätigkeit** (cholerisch, phlegmatisch); emotionale Grundlage der Persönlichkeit. Nicht nach E oder N gruppiert!' },
   { name: 'Wundt', when: '1903', text: 'Zwei Dimensionen: Stärke und Wechsel (Schnelligkeit) der Gemütsbewegungen.' },
   { name: 'Eysenck', when: '1954', text: 'Die 4 Temperamente als Kombination der Superfaktoren Extraversion und Neurotizismus.' },
 ];
@@ -217,7 +250,7 @@ function Temperamente() {
   return (
     <Shell
       title="Interaktiv: Vier Temperamente im Zwei-Dimensionen-Raum (Abb. 1)"
-      note="Nachgezeichnet nach S. 21 (Wundt 1903; Eysenck). [Ergänzung] Die Quadrantenzuordnung zu E/N ist die Standardzuordnung; auf der Folie nur als Grafik. Klicke ins Feld oder nutze die Regler."
+      note="Nachgezeichnet nach F. 32 (Wundt 1903; Eysenck 1954): sanguinisch E+/N− (schwach, schnell), phlegmatisch E−/N− (schwach, langsam), melancholisch E−/N+ (stark, langsam), cholerisch E+/N+ (stark, schnell). Klicke ins Feld oder nutze die Regler."
     >
       <Seg
         label="Achsen"
@@ -265,6 +298,10 @@ function Temperamente() {
             </dd>
             <dt>Körpersaft</dt>
             <dd>{t.saft}</dd>
+            <dt>Kant</dt>
+            <dd>{t.kant}</dd>
+            <dt>Wundt</dt>
+            <dd>{t.wundt}</dd>
             <dt>Eysenck</dt>
             <dd>{t.ek}</dd>
           </dl>
@@ -291,17 +328,23 @@ function Temperamente() {
         ))}
       </div>
       <p className="pk-detail">
-        <strong>{HISTORY[hist].name}:</strong> {HISTORY[hist].text}
+        <strong>{HISTORY[hist].name}:</strong> <Rich text={HISTORY[hist].text} />
       </p>
     </Shell>
   );
 }
 
 const VALID = [
+  { name: 'Strukturiertes Interview', old: 0.51, neu: 0.42 },
+  { name: 'Arbeitswissen-Test', old: 0.48, neu: 0.4 },
+  { name: 'Biografischer Fragebogen', old: 0.35, neu: 0.38 },
+  { name: 'Arbeitsprobe', old: 0.54, neu: 0.33 },
   { name: 'Kognitiver Fähigkeitstest', old: 0.51, neu: 0.31 },
   { name: 'Integritätstest', old: 0.41, neu: 0.31 },
-  { name: 'Assessment Center', old: 0.37, neu: 0.28 },
+  { name: 'Assessment Center', old: 0.37, neu: 0.29 },
+  { name: 'Interessen', old: 0.1, neu: 0.24 },
   { name: 'Gewissenhaftigkeit', old: 0.31, neu: 0.19 },
+  { name: 'Unstrukturiertes Interview', old: 0.38, neu: 0.19 },
   { name: 'Berufserfahrung', old: 0.18, neu: 0.07 },
 ];
 
@@ -313,7 +356,7 @@ function Validitaeten() {
   return (
     <Shell
       title="Vorhersage von Berufserfolg: Validitäten alt vs. neu"
-      note="Schmidt & Hunter (1998) → Sackett et al. (2021). Die neuen Werte sind v. a. wegen konservativerer Korrekturen in der Metaanalyse niedriger. (S. 23)"
+      note="Schmidt & Hunter (1998) → Sackett et al. (2021), sortiert nach dem neuen Wert. Die neuen Werte sind v. a. wegen konservativerer Korrekturen in der Metaanalyse meist niedriger; **Interessen** und **biografischer Fragebogen** steigen. Spitzenreiter neu: das **strukturierte Interview**. (F. 39)"
     >
       <div className="ew-legend">
         <span className="ew-legend-item">
@@ -323,17 +366,17 @@ function Validitaeten() {
           <span className="ew-swatch" style={{ background: 'var(--ch)' }} /> 2021 (Sackett et al.)
         </span>
       </div>
-      <svg viewBox="0 0 560 210" className="pk-svg wide" role="img" aria-label="Validitäten 1998 und 2021">
+      <svg viewBox="0 0 560 372" className="pk-svg wide" role="img" aria-label="Validitäten 1998 und 2021">
         {[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map((v) => (
           <g key={v}>
-            <line x1={x(v)} y1="8" x2={x(v)} y2="182" className="pk-grid" />
-            <text x={x(v)} y="198" className="pk-t s">
+            <line x1={x(v)} y1="8" x2={x(v)} y2="344" className="pk-grid" />
+            <text x={x(v)} y="360" className="pk-t s">
               {r2(v)}
             </text>
           </g>
         ))}
         {VALID.map((d, i) => {
-          const y = 30 + i * 36;
+          const y = 28 + i * 30;
           const dim = hover !== null && hover !== i;
           return (
             <g key={d.name} style={{ opacity: dim ? 0.3 : 1 }} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
@@ -1111,7 +1154,7 @@ function Verwandtschaft() {
 }
 
 const PLOMIN = [
-  { id: 'MZ.T', name: 'EZ zusammen', r: 0.86, g: 1, u: 1, cut: true },
+  { id: 'MZ.T', name: 'EZ zusammen', r: 0.87, g: 1, u: 1, cut: false },
   { id: 'MZ.A', name: 'EZ getrennt', r: 0.73, g: 1, u: 0 },
   { id: 'DZ.T', name: 'ZZ zusammen', r: 0.6, g: 0.5, u: 1 },
   { id: 'SIB.T', name: 'Geschwister zus.', r: 0.47, g: 0.5, u: 1 },
@@ -1123,8 +1166,8 @@ const PLOMIN = [
   { id: 'PO adop.', name: 'Adoptiveltern–Kind', r: 0.3, g: 0, u: 1 },
 ];
 const PLOMIN_CMP = [
-  { label: 'Gene gleich, Umwelt variiert', ids: ['MZ.T', 'MZ.A'], text: 'EZ zusammen (≈ .86) vs. getrennt (.73): Gleiche Gene, aber getrennte Umwelt senkt die Ähnlichkeit nur wenig → geteilte Umwelt spielt eine kleinere Rolle als die Gene.' },
-  { label: 'Umwelt gleich, Gene variieren', ids: ['MZ.T', 'DZ.T'], text: 'EZ vs. ZZ, beide zusammen aufgewachsen: Grundlage der Falconer-Formel. 2 · (.86 − .60) = .52 → ca. die Hälfte der Varianz genetisch.' },
+  { label: 'Gene gleich, Umwelt variiert', ids: ['MZ.T', 'MZ.A'], text: 'EZ zusammen (.87) vs. getrennt (.73): Gleiche Gene, aber getrennte Umwelt senkt die Ähnlichkeit nur wenig → geteilte Umwelt spielt eine kleinere Rolle als die Gene.' },
+  { label: 'Umwelt gleich, Gene variieren', ids: ['MZ.T', 'DZ.T'], text: 'EZ vs. ZZ, beide zusammen aufgewachsen: Grundlage der Falconer-Formel. 2 · (.87 − .60) = .54 → ca. die Hälfte der Varianz genetisch (Lehrbuchbeispiel Bouchard & McGue 1981: .86/.60 → .52).' },
   { label: 'Nur Gene (50 %), keine Umwelt', ids: ['SIB.A', 'PO.A', 'DZ.A'], text: 'Getrennt aufgewachsene Verwandte sind sich trotz fehlender gemeinsamer Umwelt ähnlich (.25–.32) → Einfluss der Gene.' },
   { label: 'Nur Umwelt, keine Gene', ids: ['SIB adop.', 'PO adop.'], text: 'Genetisch nicht Verwandte in derselben Familie (.30/.31) → Einfluss der geteilten Umwelt. Achtung: eingeschränkte Umweltvarianz bei Adoptivfamilien (Asendorpf 2024).' },
 ];
@@ -1142,7 +1185,7 @@ function Plomin() {
   return (
     <Shell
       title="Interaktiv: IQ-Korrelationen nach Verwandtschaft und Umwelt (Abb. 4)"
-      note="Plomin & Petrill (1997), neu gezeichnet nach S. 85. T = zusammen, A = getrennt aufgewachsen. Der Wert für EZ zusammen ist auf der Folie abgeschnitten; ≈ .86 entspricht dem Rechenbeispiel von Bouchard & McGue (S. 99)."
+      note="Plomin & Petrill (1997), neu gezeichnet nach S. 85 bzw. Kap. 4, F. 26. T = zusammen, A = getrennt aufgewachsen. Je höher die genetische Verwandtschaft, desto höher r; gemeinsames Aufwachsen erhöht die Ähnlichkeit zusätzlich."
     >
       <div className="ew-chiprow pk-mb">
         {PLOMIN_CMP.map((c, i) => (

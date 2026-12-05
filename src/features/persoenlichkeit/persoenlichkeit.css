@@ -123,6 +123,8 @@
 
 /* Landkarte */
 .pk-map { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; }
+.pk-map.three { grid-template-columns: 1fr 0.8fr 1fr; }
+.pk-map + .pk-mt { align-items: center; }
 .pk-map-area { border: 2px solid color-mix(in srgb, var(--ch) 45%, var(--border)); background: color-mix(in srgb, var(--ch) 6%, var(--surface)); border-radius: 14px; padding: 12px 14px; }
 .pk-map-area h4 { margin: 0 0 2px; color: var(--ch); }
 .pk-map-area p { margin: 0 0 8px; }
@@ -328,7 +330,7 @@
   .pk-split { grid-template-columns: minmax(0, 1fr); }
   .pk-split > .pk-svg { max-width: 340px; margin: 0 auto; }
   .pk-sliders3, .pk-sliders3.two { grid-template-columns: 1fr; }
-  .pk-map { grid-template-columns: 1fr; }
+  .pk-map, .pk-map.three { grid-template-columns: 1fr; }
   .pk-map-bridge { position: static; transform: none; justify-self: center; }
   .pk-history { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pk-bis-grid { grid-template-columns: 110px repeat(3, minmax(0, 1fr)); }
@@ -352,3 +354,21 @@
   .pk-kv dd { margin-bottom: 6px; }
   .pk-stair { width: 100%; }
 }
+
+/* PCL-R-Rechner */
+.pk-pcl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 18px; margin-bottom: 12px; }
+.pk-pcl h4 { margin: 6px 0 2px; font-size: 0.85rem; }
+.pk-pcl .ew-bar-row { grid-template-columns: 1fr auto; font-size: 0.82rem; }
+.pk-pcl .ew-seg button { padding: 2px 10px; }
+.pk-bar-row.pk-bar-wide { grid-template-columns: 120px 1fr minmax(120px, 210px); }
+.pk-bar-wide .ew-bar-value { white-space: normal; text-align: left; font-size: 0.8rem; }
+
+/* Übersicht: rote Fäden und Personen */
+.pk-links { display: grid; gap: 8px; margin: 0; }
+.pk-links > div { display: grid; grid-template-columns: 210px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.pk-links dt { font-weight: 700; }
+.pk-links dd { margin: 0; }
+.pk-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.pk-person { font: inherit; color: var(--text); text-align: left; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.pk-person span { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 640px) { .pk-links > div { grid-template-columns: 1fr; gap: 2px; } }

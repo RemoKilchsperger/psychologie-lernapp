@@ -6,7 +6,8 @@ export const kap1: Chapter = {
   short: 'Einführung',
   title: 'Einführung und historische Wegbereitende',
   date: '18.09.2026',
-  pages: 'S. 11–27',
+  pages: 'Foliensatz 01 · 48 Folien · OneNote S. 11–27',
+  lit: 'Rammsayer & Weber (2016), Kap. 1',
   color: '#db2777',
   kern: [
     '**Persönlichkeit** = relativ stabile, situationsübergreifende Merkmale des Verhaltens und Erlebens. Definitionen sind **beschreibend, nicht wertend**. (S. 11, 13)',
@@ -15,6 +16,7 @@ export const kap1: Chapter = {
     '**Traits** sind latente Konstrukte, aus beobachtbarem Verhalten erschlossen. Die Persönlichkeitspsychologie denkt **dimensional**. (S. 11, 27)',
     'Die **4-Temperamentenlehre** (Hippokrates → Galen → Kant → Wundt → Eysenck) entwickelte sich von **Typen zu Dimensionen**; **Huarte (1575)** = «Geburtstag der differentiellen Psychologie». (S. 19–21)',
     'Persönlichkeit sagt relevante Kriterien vorher, z. B. Berufserfolg: Intelligenz *r* = .51, Gewissenhaftigkeit *r* = .31. (S. 25)',
+    'Landkarte: Persönlichkeit = **Fähigkeit** (besser/schlechter, z. B. Intelligenz) vs. **Habitus** (typisches Verhalten, z. B. Big Five); Kompetenzen und Stile liegen dazwischen. (F. 20)',
   ],
   sections: [
     {
@@ -121,7 +123,16 @@ export const kap1: Chapter = {
             ['**Typologien**', 'nomothetisch', 'Merkmalskomplexe', 'Einteilung in Typen, **keine Differenzierung innerhalb eines Typs**'],
             ['**Allgemeine Psychologie**', 'nomothetisch', '«Fehler»-Varianz', '«durchschnittliche» Persönlichkeit, Unterschiede nicht angestrebt'],
           ],
-          caption: 'Tab. 1: Forschungsansätze (S. 13). Idiographisch = nur der individuumzentrierte Ansatz; die drei anderen sind nomothetisch.',
+          caption: 'Tab. 1: Forschungsansätze (S. 13; F. 10). Kontinuum von **idiographisch** (idios = eigen; der individuumzentrierte Ansatz) zu **nomothetisch** (nomos = Gesetz; die Allgemeine Psychologie); Differentielle Psychologie und Typologien liegen dazwischen.',
+        },
+        {
+          t: 'list',
+          title: 'Beispiele für Differentielle Psychologie (F. 14–17)',
+          items: [
+            '**Ruch (1997):** Versuch in einem heiteren vs. widrigen Versuchsraum – der Raum beeinflusst alle, aber je nach **Trait-Heiterkeit** unterschiedlich stark.',
+            '**Bildungsbericht 2023:** «**Leaky pipeline**» – der Frauenanteil sinkt mit jeder akademischen Stufe; die Internetqualität zu Hause hängt von der Bildung der Eltern ab.',
+            'Unterschiede zwischen **Gruppen** (Geschlecht, Kultur, Alter, soziale Gruppe) sind Gegenstand der Differentiellen Psychologie, sofern verhaltensrelevant. (F. 13)',
+          ],
         },
         {
           t: 'callout',
@@ -168,22 +179,23 @@ export const kap1: Chapter = {
           t: 'list',
           items: [
             '**Hippokrates (ca. 460–370 v. Chr.):** **Humoralpathologie** (4-Säfte-Lehre). Elemente haben ihren Sitz in den Säften: Luft = Blut, Wasser = Schleim, Erde = schwarze Galle, Feuer = gelbe Galle. Gleichgewicht der Säfte = Gesundheit; Lebensumstände (Alter, Geschlecht, Bäder, Schlaf, Sport) beeinflussen das Mischverhältnis. (S. 19)',
-            '**Galen (ca. 130–200):** verbindet die vier Säfte mit **vier Temperamenten**; das Mischverhältnis ist nicht mehr pathologisch, sondern bestimmt die psycho-physische Konstitution. (S. 19)',
-            '**Kant (1798):** Temperamente des **Gefühls** vs. der **Tätigkeit**, jeweils stark/schwach; emotionale Grundlage der Persönlichkeit. (S. 21)',
+            '**Galen (ca. 130–200):** verbindet die vier Säfte mit **vier Temperamenten** und löst sie vom **Krankheitsbegriff**; das Mischverhältnis bestimmt die psycho-physische Konstitution («temperare» = mischen). (S. 19; F. 29)',
+            '**Huarte (1575, «Examen»):** betont individuelle Abweichungen von den Typen («Schrullen, Grillen, Sonderbarkeiten») → «Geburtstag der Differentiellen Psychologie». (F. 30)',
+            '**Kant (1798):** Temperamente des **Gefühls** (sanguinisch, melancholisch) vs. der **Tätigkeit** (cholerisch, phlegmatisch); emotionale Grundlage der Persönlichkeit. (S. 21; F. 31)',
             '**Wundt (1903):** zwei Dimensionen – **Stärke** und **Wechsel (Schnelligkeit)** der Gemütsbewegungen. (S. 21)',
             '**Eysenck (1954):** die 4 Temperamente als Kombinationen der Superfaktoren **Extraversion (E)** und **Neurotizismus (N)**, in Anlehnung an Wundt. (S. 21, 71)',
           ],
         },
         {
           t: 'table',
-          head: ['Temperament', 'Körpersaft', 'Beschreibung'],
+          head: ['Temperament', 'Körpersaft', 'Beschreibung (Galen)', 'Wundt (Stärke, Wechsel)', 'Eysenck'],
           rows: [
-            ['**Sanguiniker** (leichtblütig)', 'Blut', 'heiter, lebhaft, gesprächig, leichtsinnig'],
-            ['**Phlegmatiker** (kaltblütig)', 'Schleim', 'passiv, ruhig, träge, zuverlässig'],
-            ['**Melancholiker** (schwerblütig)', 'schwarze Galle', 'traurig, nachdenklich'],
-            ['**Choleriker** (warmblütig)', 'gelbe Galle', 'reizbar, durchsetzungsfähig'],
+            ['**Sanguiniker** (leichtblütig)', 'Blut', 'heiter, lebhaft, gesprächig, leichtsinnig', 'schwach, schnell', 'E+ / N−'],
+            ['**Phlegmatiker** (kaltblütig)', 'Schleim', 'passiv, ruhig, träge, zuverlässig', 'schwach, langsam', 'E− / N−'],
+            ['**Melancholiker** (schwerblütig)', 'schwarze Galle', 'traurig, nachdenklich', 'stark, langsam', 'E− / N+'],
+            ['**Choleriker** (warmblütig)', 'gelbe Galle', 'reizbar, durchsetzungsfähig', 'stark, schnell', 'E+ / N+'],
           ],
-          caption: 'Tab. 2: Die vier Temperamente nach Galen (S. 19)',
+          caption: 'Tab. 2: Die vier Temperamente nach Galen, Wundt und Eysenck (S. 19; F. 27–32). Achtung: Choleriker = E+/N+, Phlegmatiker = E−/N−.',
         },
         { t: 'widget', w: 'temperamente' },
         {
@@ -208,6 +220,12 @@ export const kap1: Chapter = {
             'Zuerst rein **physiologische** (kausale), danach **deskriptiv-psychologische** Theorie. Die Humoralphysiologie wurde im späten Mittelalter als unzutreffend erkannt; der Verhaltensanteil lebt in der Anthropologie weiter (Kant).',
             'Enger Zusammenhang **Persönlichkeit–Emotion** schon von den Griechen beschrieben (heute vielfach bestätigt).',
           ],
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Missbrauch von Typologien (F. 34)',
+          text: 'Propaganda-Postkarte «Die 4 Temperamente» aus dem 1. Weltkrieg: Ganze Völker wurden einem Temperament zugeordnet – **Stereotypisierung** ganzer Gruppen.',
         },
       ],
     },
@@ -241,7 +259,15 @@ export const kap1: Chapter = {
           items: [
             'Vergleich (Schmidt-Atzert & Amelang 2012): Intelligenz–Berufserfolg *r* = .51; Gewissenhaftigkeit–Berufserfolg *r* = .31; **Persönlichkeit–Wohlbefinden *r* = .36**. (S. 25)',
             '**Digitale Spuren:** Computer-Urteile aus Facebook-Likes (*r* = .56) sind treffsicherer als Urteile von Facebook-Freunden (*r* = .49) (Youyou et al. 2015). Kosinski: aus 68 Likes Hautfarbe (95 %), sexuelle Orientierung (88 %), Partei (85 %). (S. 25)',
+            'Ab ca. **10 Likes** urteilt der Computer so gut wie Arbeitskolleg*innen (.27), ab ca. **70** wie Freund*innen (.45), ab ca. **150** wie Familienmitglieder (.50), ab ca. **300** wie Partner*innen (.58). Metaanalyse Hinds & Joinson: **moderate** Effekte. (F. 41–43)',
+            '→ **Ethische Brisanz:** Persönlichkeitsprofile aus digitalen Spuren lassen sich missbrauchen (Cambridge Analytica). (F. 43)',
           ],
+        },
+        { t: 'figure', fig: 'youyou' },
+        {
+          t: 'callout',
+          tone: 'merke',
+          text: 'Persönlichkeitstheorien zielen **nicht auf Einzigartigkeit**, sondern darauf, mit Beschreibungen **Wichtiges vorherzusagen**. Vorhersagen sind nur bei **relativer Stabilität** sinnvoll; absolute Stabilität gibt es nicht. (F. 7, 12, Mitschrift)',
         },
       ],
     },

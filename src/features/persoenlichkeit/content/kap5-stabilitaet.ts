@@ -6,7 +6,7 @@ export const kap5: Chapter = {
   short: 'Stabilität',
   title: 'Stabilität und Veränderbarkeit',
   date: '11.11.2026',
-  pages: 'S. 102–113',
+  pages: 'Foliensatz 05 · 28 Folien · OneNote S. 102–113',
   color: '#d97706',
   kern: [
     '**Stabilität** ist Teil der Trait-Definition (Abgrenzung zu States); **Veränderbarkeit** ist wichtig für Interventionen. (S. 103)',
@@ -25,7 +25,8 @@ export const kap5: Chapter = {
           t: 'list',
           items: [
             '**William James (1890):** Mit 30 sei der Charakter «**wie Gips**» gesetzt. (S. 102) – gilt so nicht. (Notiz)',
-            '**Eysenck:** Persönlichkeit als «mehr oder weniger stabile und dauerhafte Organisation» → Stabilität ist **Teil der Definition**; Merkmale unterscheiden sich stark in ihrer Stabilität. (S. 103)',
+            '**Eysenck:** Persönlichkeit als «mehr oder weniger stabile und dauerhafte Organisation» → Stabilität ist **Teil der Definition**; Merkmale unterscheiden sich stark in ihrer Stabilität. Veränderungen verlaufen nicht gleichmässig – meist am grössten von früher Kindheit bis Jugend. (S. 103; F. 7)',
+            '**Bleidorn et al. (2021):** Wenn Traits mit wünschenswerten Outcomes zusammenhängen (z. B. Extraversion ↔ Lebenszufriedenheit), ist ihre **Veränderbarkeit** besonders interessant. (F. 8)',
           ],
         },
         {
@@ -128,7 +129,7 @@ export const kap5: Chapter = {
           items: [
             {
               term: 'Reifung (Maturity principle)',
-              text: 'Im Mittel Entwicklung in Richtung grösserer Reife; gemessen über **mean-level changes** ganzer Gruppen; zeigt sich über Kohorten, Geschlechter und z. T. Kulturen hinweg. Reife-assoziierte Traits nehmen bei jungen Erwachsenen zu. (S. 109) [Ergänzung] Gemeint sind typischerweise Gewissenhaftigkeit, Verträglichkeit und emotionale Stabilität; auf der Folie nicht lesbar.',
+              text: 'Im Mittel Entwicklung in Richtung grösserer Reife im **jungen Erwachsenenalter**: **+C, +A, −N** (nicht +E!); gemessen über **mean-level changes** ganzer Gruppen; zeigt sich über Kohorten, Geschlechter und z. T. Kulturen hinweg (Bleidorn 2013/2019). (S. 109; F. 19)',
             },
             {
               term: 'Disruption hypothesis',
@@ -137,6 +138,17 @@ export const kap5: Chapter = {
           ],
         },
         { t: 'widget', w: 'lebensphasen' },
+        {
+          t: 'table',
+          head: ['Phase', 'Befund'],
+          rows: [
+            ['**Pubertät**', '**Disruption hypothesis:** vorübergehende Abnahme sozial relevanter Traits **−C, −E, −A** (F. 20)'],
+            ['**Junges Erwachsenenalter**', '**Reifung:** +C, +A, −N (F. 19)'],
+            ['**Mittleres Alter**', 'hohe Stabilität; Costa et al. (2000): kaum Effekte, **keine «Midlife-Crisis»** nachweisbar'],
+            ['**Sehr hohes Alter**', '**+N**, −A, −E, −C (Graham 2020; Mõttus 2012) (F. 21)'],
+          ],
+          caption: 'Persönlichkeitsveränderung in den Lebensabschnitten (mean-level)',
+        },
         {
           t: 'p',
           text: 'Im **kognitiven Leistungsbereich** sind die Stabilitäten **höher** als im habituellen Bereich. (S. 112)',
@@ -161,10 +173,12 @@ export const kap5: Chapter = {
             ['Verwitwung', 'C bei Männern↓, bei Frauen↑', ''],
             ['Beziehungsende', 'kein Effekt', ''],
             ['Ehe', 'Effekt auf Wohlbefinden, aber keine Längsschnitte zur Persönlichkeit', ''],
-            ['Scheidung, Elternschaft, Arbeitslosigkeit', 'uneinheitlich', ''],
+            ['Elternschaft', 'gemischt (Väter E↑, C↓ oder gar nichts)', ''],
+            ['Scheidung', 'uneinheitlich', ''],
+            ['Arbeitslosigkeit', 'je nach Geschlecht und Hintergrund', ''],
             ['Pensionierung', 'dürftige Studienlage', ''],
           ],
-          caption: 'S. 108',
+          caption: 'Kritische Lebensereignisse (Bleidorn et al. 2016; S. 108; F. 17–18). Herausforderungen: Der **Kontext** bestimmt die Wirkung (z. B. Geburt mit/ohne soziale Unterstützung; Denissen 2019), Ereignisse hängen voneinander ab, und die psychologische Situation ist individuell.',
         },
       ],
     },
