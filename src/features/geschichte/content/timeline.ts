@@ -1,18 +1,19 @@
 import type { Lane, TimelineEpoch, TimelineItem } from '../model';
 
 /**
- * Übersichts-Zeitstrahl aus der Zusammenfassung (S. 2) – vom Altertum bis 1960.
+ * Übersichts-Zeitstrahl aus der Zusammenfassung – vom Altertum bis 1975 (Blöcke 1–12).
  * Die Achse hat wie im PDF Massstabswechsel: je näher an der Gegenwart, desto gedehnter.
  */
 
 /** Stützstellen der Achse: [Jahr, Anteil der Breite 0..1] – stückweise linear (Werte aus dem PDF abgemessen). */
 export const AXIS: [number, number][] = [
   [-800, 0],
-  [500, 0.169],
-  [1500, 0.295],
-  [1750, 0.465],
-  [1870, 0.655],
-  [1960, 1],
+  [500, 0.155],
+  [1500, 0.27],
+  [1750, 0.425],
+  [1870, 0.6],
+  [1960, 0.915],
+  [1975, 1],
 ];
 
 /** Massstabswechsel (rote Markierungen im PDF) */
@@ -35,6 +36,7 @@ export const TICKS: { year: number; label: string }[] = [
   { year: 1900, label: '1900' },
   { year: 1930, label: '1930' },
   { year: 1960, label: '1960' },
+  { year: 1975, label: '1975' },
 ];
 
 export function xOf(year: number): number {
@@ -57,6 +59,7 @@ export const lanes: Lane[] = [
   { id: 'wiss', title: 'Wissenschaftl. Psychologie & Schulen', color: '#16a34a' },
   { id: 'psychiatrie', title: 'Psychiatrie', color: '#be185d' },
   { id: 'tiefen', title: 'Tiefenpsychologie', color: '#9333ea' },
+  { id: 'lernen', title: 'Lernen & Entwicklung', color: '#ca8a04' },
 ];
 
 export const epochs: TimelineEpoch[] = [
@@ -121,7 +124,7 @@ export const items: TimelineItem[] = [
     text: 'Galilei wird der Ketzerei angeklagt – Einbettung der frühen Neuzeit (Aufklärung).',
   },
   {
-    id: 'islam', lane: 'seele', row: 3, label: 'Islam. Blütezeit (ab Kalifat 622)', from: 622, date: 'ab 622', star: true, ch: 'mittelalter',
+    id: 'islam', lane: 'seele', row: 3, label: 'Islam. Blütezeit (9. Jh.)', from: 820, date: 'v. a. 9. Jh.; al-Ma’mun regierte 813–833 [Ergänzung]', star: true, ch: 'mittelalter',
     text: '«Islamic golden age»: Weiterentwicklung griechischer/römischer Philosophie; **Bagdad** unter al-Ma’mun, Toleranz, Rationalismus. Bewahrung und Weitergabe antiken Wissens an Europa.',
   },
   {
@@ -319,5 +322,69 @@ export const items: TimelineItem[] = [
   {
     id: 'ipv', lane: 'tiefen', row: 4, label: '1910 IPV', from: 1910, date: '1910', ch: 'tiefen',
     text: 'Internationale Psychoanalytische Vereinigung.',
+  },
+  {
+    id: 'strukturmodell', lane: 'tiefen', row: 4, label: '1923 Strukturmodell', from: 1923, date: '1923', side: 'right', ch: 'tiefen',
+    text: 'Freuds «seelischer Apparat»: **Es** (Lustprinzip), **Ich** (Realitätsprinzip), **Über-Ich** (Gewissen) – Parallele zu Platons dreigeteilter Seele.',
+  },
+  {
+    id: 'jung', lane: 'tiefen', row: 5, label: 'C. G. Jung', from: 1875, to: 1961, date: '1875–1961', ch: 'jung',
+    text: 'Analytische Psychologie: persönliches und **kollektives Unbewusstes**, Komplexe, **Archetypen**, Selbst und Individuation; Libido = allgemeine Lebenskraft.',
+  },
+  {
+    id: 'traumdeutung', lane: 'tiefen', row: 6, label: '1900 Traumdeutung', from: 1900, date: '1900', ch: 'tiefen',
+    text: '«Die Traumdeutung»: Der Traum als **«Königsweg»** zum Unbewussten.',
+  },
+  {
+    id: 'jung-bruch', lane: 'tiefen', row: 6, label: '1912 Bruch Freud–Jung', from: 1912, date: '1912', side: 'right', ch: 'jung',
+    text: '«Wandlungen und Symbole der Libido»: Jung lehnt Freuds Sexualtheorie ab; Freud stört Jungs Neigung zu Mystik und Religion.',
+  },
+
+  /* ───────── Nationalsozialismus (Block 11) ───────── */
+  {
+    id: 'ns', lane: 'wiss', row: 5, label: 'NS-Zeit', from: 1933, to: 1945, date: '1933–1945', ch: 'ns',
+    text: '1933 Berufsbeamtengesetz: jüdische Wissenschaftler müssen gehen, Emigration, Verbot der Psychoanalyse; Beifall am 13. Kongress der DGfP. Aufschwung der **Wehrmachtspsychologie** (Eignungsdiagnostik).',
+  },
+  {
+    id: 'goering', lane: 'wiss', row: 6, label: '1936 Göring-Institut', from: 1936, date: '1936', ch: 'ns',
+    text: 'Deutsches Institut für psychologische Forschung und Psychotherapie in den Räumen des Berliner Psychoanalytischen Instituts.',
+  },
+  {
+    id: 'diplom', lane: 'wiss', row: 6, label: '1941 Diplom', from: 1941, date: '1941', side: 'right', ch: 'ns',
+    text: 'Diplom-Prüfungsordnung tritt in Kraft → Psychologie wird eigener Studiengang.',
+  },
+  {
+    id: 'ps-euthanasie', lane: 'psychiatrie', row: 4, label: '«Euthanasie» (NS)', from: 1939, to: 1945, date: '1939–1945', ch: 'ns',
+    text: 'Mind. **296 000** ermordete psychisch kranke und behinderte Menschen, auch Kinder; rund 350 000 Zwangssterilisationen. Die Psychiatrie war aktiv beteiligt.',
+  },
+
+  /* ───────── Lernen & Entwicklung (Block 12) ───────── */
+  {
+    id: 'pawlow', lane: 'lernen', row: 0, label: 'Pawlow (klass. Konditionieren)', from: 1849, to: 1936, date: '1849–1936', ch: 'lernen',
+    text: '«Bedingter Reflex»: Speichelfluss schon bei Geräuschen vor der Fütterung; unbedingte (angeboren) vs. bedingte (erworben) Reflexe.',
+  },
+  {
+    id: 'thorndike', lane: 'lernen', row: 1, label: 'Thorndike (Gesetz der Wirkung)', from: 1874, to: 1949, date: '1874–1949', ch: 'lernen',
+    text: 'Versuch und Irrtum: Katzen im Problemkäfig → **law of effect**.',
+  },
+  {
+    id: 'watson', lane: 'lernen', row: 2, label: 'Watson (Behaviorismus)', from: 1878, to: 1958, date: '1878–1958', ch: 'lernen',
+    text: 'Psychologie als objektive Naturwissenschaft des Verhaltens; keine Introspektion; extreme Umweltposition («Gebt mir ein Dutzend gesunder Kinder …»).',
+  },
+  {
+    id: 'skinner', lane: 'lernen', row: 3, label: 'Skinner (operant)', from: 1904, to: 1990, date: '1904–1990', ch: 'lernen',
+    text: 'Operantes Konditionieren in der Skinner-Box: Verhalten wird durch seine Folgen verstärkt; Bekräftigungspläne, shaping, Lernmaschinen.',
+  },
+  {
+    id: 'cbuehler', lane: 'lernen', row: 4, label: 'Charlotte Bühler', from: 1893, to: 1974, date: '1893–1974', ch: 'lernen',
+    text: 'Entwicklungspsychologie über die **ganze Lebensspanne** (1933); geisteswissenschaftlich (Tagebücher Jugendlicher); 1962 Humanistische Psychologie.',
+  },
+  {
+    id: 'albert', lane: 'lernen', row: 5, label: '1920 kleiner Albert', from: 1920, date: '1920', ch: 'lernen',
+    text: 'Watson & Rayner: Angst vor einer weissen Ratte wird klassisch konditioniert – ethisch bedenklich.',
+  },
+  {
+    id: 'humanistisch', lane: 'lernen', row: 5, label: '1962 Humanist. Psychologie', from: 1962, date: '1962', ch: 'lernen',
+    text: 'Gründung der Humanistischen Psychologie (u. a. Charlotte Bühler) – Epoche 7.',
   },
 ];

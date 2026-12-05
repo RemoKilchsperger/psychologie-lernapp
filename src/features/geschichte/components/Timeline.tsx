@@ -129,13 +129,6 @@ export function Timeline({ onOpen, focusCh, onClearFocus }: { onOpen: (ch: Chapt
                     const l = xOf(e.from);
                     const r = xOf(e.to);
                     const w = r - l;
-                    if (e.nr === 7) {
-                      return (
-                        <button key={e.nr} className={'gs-tl-epoch e7' + (epoch === 7 ? ' on' : '')} style={{ top: 26 }} onClick={() => setEpoch(epoch === 7 ? null : 7)} title={`${e.title} (${e.range})`}>
-                          7 ab 1960 Vermischung →
-                        </button>
-                      );
-                    }
                     return (
                       <button
                         key={e.nr}

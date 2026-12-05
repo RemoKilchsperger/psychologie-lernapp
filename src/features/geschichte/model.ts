@@ -1,16 +1,30 @@
 /**
  * Datenmodell des Lernmoduls «Einführung in die Psychologie und ihre Geschichte» (G1-1).
- * Ein Kapitel entspricht einem Abschnitt der Zusammenfassung (= Block 1–9 der Vorlesung).
+ * Ein Kapitel entspricht einem Abschnitt der Zusammenfassung (= Block 1–12 der Vorlesung; Blöcke 9 und 10 = Tiefenpsychologie I/II).
  *
  * Textkonventionen (siehe components/Rich.tsx):
  *   **fett**                                   → Fachbegriff
  *   (B3/F. 54), (LB S. 83), (Notiz), (Leitfrage) → kleine Quellenmarke
+ *   Folienangaben: Blöcke 1–9 nach durchgehender Nummerierung, Blöcke 10–12 innerhalb des Foliensatzes.
  *   [Ergänzung]                                → Marke «Ergänzung» (weder Folie noch Lehrbuch)
  */
 
-export type ChapterId = 'grundlagen' | 'antike' | 'mittelalter' | 'neuzeit' | 'psychognostik' | 'wissenschaft' | 'schulen' | 'psychiatrie' | 'tiefen';
+export type ChapterId = 'grundlagen' | 'antike' | 'mittelalter' | 'neuzeit' | 'psychognostik' | 'wissenschaft' | 'schulen' | 'psychiatrie' | 'tiefen' | 'jung' | 'ns' | 'lernen';
 
-export type FigureKey = 'spirale' | 'weberfechner' | 'gestalt' | 'struktur';
+export type FigureKey =
+  | 'spirale'
+  | 'weberfechner'
+  | 'gestalt'
+  | 'struktur'
+  | 'reflex'
+  | 'tiervergleich'
+  | 'schaedel'
+  | 'wundt-gefuehl'
+  | 'pinel'
+  | 'tranquillizer'
+  | 'jung-schichten'
+  | 'pawlow'
+  | 'lebenslauf';
 
 export type WidgetId =
   | 'geschichtsmodelle'
@@ -32,7 +46,11 @@ export type WidgetId =
   | 'lewin'
   | 'psychiatrie'
   | 'instanzen'
-  | 'adler';
+  | 'adler'
+  | 'jung-psyche'
+  | 'klassisch'
+  | 'operant'
+  | 'ns-chronik';
 
 export type Tone = 'merke' | 'ergaenzung' | 'notiz' | 'achtung' | 'beispiel' | 'pruefung' | 'zitat';
 
@@ -116,7 +134,7 @@ export type QuizQuestion = MCQuestion | KprimQuestion;
 
 /* ───────────── Zeitstrahl ───────────── */
 
-export type LaneId = 'seele' | 'gnostik' | 'wiss' | 'psychiatrie' | 'tiefen';
+export type LaneId = 'seele' | 'gnostik' | 'wiss' | 'psychiatrie' | 'tiefen' | 'lernen';
 
 export interface Lane {
   id: LaneId;

@@ -108,6 +108,69 @@ export const pitfalls: Pitfall[] = [
     b: { label: 'Epoche 5', text: 'Gründungsphase, **Ende 19. Jh.** – überlappt mit 4.' },
     tipp: '**1879** gehört zur **Gründungsphase** (Epoche 5).',
   },
+  {
+    ch: 'mittelalter',
+    topic: 'Augustinus vs. Thomas',
+    a: { label: 'Augustinus', text: 'knüpft an **Platon** an: Dualismus, **Introspektion** und Glaube, «Gottesstaat».' },
+    b: { label: 'Thomas von Aquin', text: 'knüpft an **Aristoteles** an: **Scholastik**, Vernunft und Glaube verbinden.' },
+    tipp: 'Alphabet hilft: **A**ugustinus kommt vor **T**homas – und Platon (Lehrer) vor Aristoteles (Schüler).',
+  },
+  {
+    ch: 'antike',
+    topic: 'Teilseelen nicht vertauschen',
+    a: { label: 'Platon', text: '**begehrend / zielstrebig (Mut) / denkend** – Unterleib, Brust, Kopf; nur die denkende ist unsterblich.' },
+    b: { label: 'Aristoteles', text: '**vegetativ / animalisch / denkend** – bilden eine Gesamtseele.' },
+    tipp: 'Platon verortet im **Körper**, Aristoteles stuft nach **Lebewesen** (Pflanze, Tier, Mensch).',
+  },
+  {
+    ch: 'psychiatrie',
+    topic: 'Moralisches Regime vs. Zwangsmethoden',
+    a: { label: 'Moralisches Regime (ab 1790)', text: '**Pinel**: Verständnis, Freundlichkeit, **Abbau von Zwang**.' },
+    b: { label: 'Zwangsmethoden (19. Jh.)', text: '**Tranquillizer** (Zwangsstuhl), **Drehbett**, Isolierung – trotz moralischem Regime.' },
+    tipp: 'Beides existierte im 19. Jh. nebeneinander – nicht als «Fortschritt in einer Linie» lesen.',
+  },
+  {
+    ch: 'psychiatrie',
+    topic: 'Lobotomie vs. EKT',
+    a: { label: 'Lobotomie', text: '**1935**; Burghölzli 1946–1959: 162 Operierte.' },
+    b: { label: 'EKT', text: '**1938**; ab 1960 durch Psychopharmaka verdrängt, um 2000 «Renaissance».' },
+    tipp: 'Reihenfolge: **erst Lobotomie (1935), dann EKT (1938)** – beide zunächst breit ohne Einwilligung angewendet.',
+  },
+  {
+    ch: 'jung',
+    topic: 'Bruchjahre Adler vs. Jung',
+    a: { label: 'Adler', text: '**1911** – bestreitet die zentrale Rolle der Sexualität.' },
+    b: { label: 'Jung', text: '**1912** – «Wandlungen und Symbole der Libido»; Mystik/Religion.' },
+    tipp: 'Institutionen: Mittwoch-Gesellschaft **1902** → Wiener Vereinigung **1908** → IPV **1910** → Brüche **1911/1912**.',
+  },
+  {
+    ch: 'jung',
+    topic: 'Libido bei Freud vs. Jung',
+    a: { label: 'Freud', text: '**sexuelle** Triebenergie (einzige Triebenergie, später + Todestrieb).' },
+    b: { label: 'Jung', text: '**allgemeine Lebenskraft** – psychische Energie überhaupt.' },
+    tipp: 'Genau dieser Unterschied war ein Hauptgrund für den Bruch 1912.',
+  },
+  {
+    ch: 'lernen',
+    topic: 'Negative Verstärkung vs. Bestrafung',
+    a: { label: 'Negative Verstärkung', text: '**Unangenehmes fällt weg** → Verhalten **nimmt zu**.' },
+    b: { label: 'Bestrafung', text: 'Unangenehmes kommt dazu (1. Art) oder Angenehmes fällt weg (2. Art) → Verhalten **nimmt ab**.' },
+    tipp: '«Negativ» heisst **wegnehmen**, nicht «schlecht». Verstärkung lässt Verhalten **immer** zunehmen.',
+  },
+  {
+    ch: 'lernen',
+    topic: 'Kleiner Hans vs. kleiner Albert',
+    a: { label: 'Kleiner Hans (Freud, 1909)', text: 'Pferdephobie = verschobene **Angst vor dem Vater** (Ödipus).' },
+    b: { label: 'Kleiner Albert (Watson & Rayner, 1920)', text: 'Angst vor der Ratte **konditioniert** durch einen Schreckreiz.' },
+    tipp: 'Gleiches Phänomen (Tierangst beim Kind), zwei Paradigmen: Psychoanalyse vs. Behaviorismus.',
+  },
+  {
+    ch: 'lernen',
+    topic: 'Karl vs. Charlotte Bühler',
+    a: { label: 'Karl Bühler', text: '**Würzburger Schule**, Aha-Erlebnis, Kontroverse mit Wundt (1907/08).' },
+    b: { label: 'Charlotte Bühler', text: '**Entwicklungspsychologie** über die Lebensspanne, Humanistische Psychologie (1962).' },
+    tipp: 'Ehepaar – beide in Wien, beide emigriert; nicht verwechseln.',
+  },
 ];
 
 /* ───────────── Widersprüche Folien ↔ Lehrbuch (Folienvariante gilt) ───────────── */
@@ -123,6 +186,8 @@ export const contradictions: { ch: ChapterId; topic: string; folie: string; lb: 
     folie: '«Gründung des ersten experimentalpsychologischen Instituts»',
     lb: '1879 Versuchszimmer, Institut im formellen Sinn 1883 (S. 226 f.)',
   },
+  { ch: 'antike', topic: 'Aristoteles: Geist', folie: 'Seele und Körper untrennbar (monistisch)', lb: 'Ausnahme: der Geist sei vom Körper getrennt und unsterblich (S. 45)' },
+  { ch: 'tiefen', topic: 'Kleiner Hans', folie: 'Fall Freuds', lb: 'Freud behandelte Hans nicht selbst, sondern über Aufzeichnungen des Vaters (S. 338)' },
   { ch: 'wissenschaft', topic: 'Fechner-Gesetz', folie: 'E = K · ln R + C', lb: 'γ = k (log β − log b) – gleiche Aussage, andere Notation (S. 214)' },
 ];
 
@@ -139,6 +204,25 @@ export const controlQuestions: { ch: ChapterId[]; q: string; answer: string[] }[
       '→ **Lavater** (1772, Epoche 4)',
       '→ **Wundt** (1879, Epoche 5)',
       '→ **Mittwoch-Gesellschaft** (1902, Epoche 6)',
+    ],
+  },
+  {
+    ch: ['neuzeit', 'psychognostik', 'wissenschaft', 'tiefen', 'lernen'],
+    q: 'Zeitliche Einordnung II: Ordne chronologisch und nenne die Epoche: Gründung der Mittwoch-Gesellschaft · Galls Phrenologie-Vortragsreise · Wundts Institut in Leipzig · Lavaters «Physiognomische Fragmente» · Watsons «kleiner Albert».',
+    answer: [
+      '**Lavater** (1772, Epoche 4)',
+      '→ **Gall** (1805, Epoche 4)',
+      '→ **Wundt** (1879, Epoche 5)',
+      '→ **Mittwoch-Gesellschaft** (1902, Epoche 6)',
+      '→ **kleiner Albert** (1920, Epoche 6)',
+    ],
+  },
+  {
+    ch: ['tiefen', 'lernen'],
+    q: 'Wie würden Freud und Watson die Angst eines Kindes vor einem Tier jeweils erklären?',
+    answer: [
+      '**Freud** («kleiner Hans»): verschobene Angst vor dem Vater (Ödipuskonflikt).',
+      '**Watson** («kleiner Albert»): durch Kopplung mit einem Schreckreiz **konditionierte** Reaktion.',
     ],
   },
   {
@@ -172,7 +256,7 @@ export const controlQuestions: { ch: ChapterId[]; q: string; answer: string[] }[
   },
 ];
 
-/* ───────────── Leitfragen (Blöcke 1–7 offiziell, 8–9 eigene Repetitionsfragen) ───────────── */
+/* ───────────── Leitfragen (Blöcke 1–11 offiziell, Block 12 eigene Repetitionsfragen) ───────────── */
 
 export const leitfragen: Leitfrage[] = [
   /* Block 1 */
@@ -799,71 +883,330 @@ export const leitfragen: Leitfrage[] = [
     ],
   },
 
-  /* Block 8 – eigene Repetitionsfragen */
+  /* Block 8 – Psychiatriegeschichte */
   {
     ch: 'psychiatrie',
-    official: false,
-    q: 'Welche Erklärung psychischer Krankheiten hielt sich von der Antike bis in die Neuzeit?',
-    a: ['Die **Humoralpathologie** (Vier-Säfte-Lehre): Krankheit durch ein Ungleichgewicht der Säfte → Aderlass, Abführen, Diäten.'],
-  },
-  {
-    ch: 'psychiatrie',
-    official: false,
-    q: 'Warum entstand die Psychiatrie als Institution?',
-    a: ['Aus der **Not überforderter Familien**, die ihre Angehörigen nicht pflegen konnten; zudem wollte man die Kranken **ausserhalb**, nicht in der Nähe haben.'],
-  },
-  {
-    ch: 'psychiatrie',
-    official: false,
-    q: 'Was war das «moralische Regime» und wer war ein bekannter Verfechter?',
-    a: ['Ab **1790** in Frankreich und England: Verständnis, Freundlichkeit, geduldige Pflege, **Verzicht auf entbehrliche Zwangsmassnahmen**.', 'Verfechter: **Philippe Pinel** (paternalistische Milieutherapie).'],
-  },
-  {
-    ch: 'psychiatrie',
-    official: false,
-    q: 'Welche Eingriffe prägten die Psychiatrie im 20. Jahrhundert, und was änderte sich nach dem Krieg?',
+    official: true,
+    q: 'Wie wurden in der Antike «Krankheiten im Kopf» und «Fieber im Herzen» behandelt?',
     a: [
-      '**Lobotomie (1935)**, **EKT (1938)** – zunächst breit ohne Indikation, Aufklärung, Anästhesie; ab 1960 durch **Psychopharmaka** verdrängt.',
-      'Nachkriegszeit: **Deinstitutionalisierung**, Spezialisierung, **Sozialpsychiatrie**.',
+      'Mit **natürlichen Mitteln** (Heilpflanzen, Früchte, Öl, Honig) und **übernatürlichen Mitteln** (Amulette, Gebete, Rituale). (B8/F. 5)',
+      'Hippokrates erklärte z. B. die Epilepsie **natürlich** (Humoralpathologie): Behandlung = **Ausleiten des überschüssigen Saftes**. (B8/F. 6)',
     ],
   },
   {
     ch: 'psychiatrie',
-    official: false,
-    q: 'Wo sehen Sie Probleme beim Anwenden von Zwangsmassnahmen?',
-    a: ['Verletzung von Würde und Autonomie, Traumatisierung, Vertrauensverlust, Missbrauchsgefahr. Historisch: Zwangsmassnahmen zur «Erziehung» erwiesen sich als **verheerend**.'],
+    official: true,
+    q: 'Welche Erklärungen für die Ursache psychischer Krankheiten wurden im Mittelalter verwendet?',
+    a: ['**Humoralpathologisch** (Ungleichgewicht der Säfte) oder als **Strafe Gottes**; auch Visionen wurden religiös gedeutet. (B8/F. 7)'],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Wer kümmerte sich im Mittelalter um die Betreuung psychisch kranker Menschen?',
+    a: [
+      'Meist die **Familie**. Im **Spätmittelalter** (ca. 1250–1500) entstanden **Hospitäler** mit ersten Abteilungen für «Wahnsinnige». (B8/F. 7)',
+      'Betroffene erlebten oft **Spott und Ausgrenzung** (Margery Kempe → Stigmatisierung). (B8/F. 8)',
+    ],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Wie wurden psychisch kranke Menschen im Mittelalter behandelt bzw. wie versuchte man sie zu heilen?',
+    a: ['**Hildegard von Bingen:** Kräuter, Kopfwärmer. **Bader/Barbiere:** Aderlass, Amulette – Grundlage meist die Säftelehre. (B8/F. 9)'],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Was geschah im Mittelalter mit extremen Fällen psychisch kranker Menschen?',
+    a: ['Unterbringung in **Armenspitälern**, Einsperren in **Holzkäfige** oder **Verbannung**. 1403 hatte das Bethlem (London) gerade **9 Plätze**. (B8/F. 9)'],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Was wissen Sie in Bezug auf Hexenverfolgungen und psychisch kranke Menschen?',
+    a: [
+      'In der **Übergangszeit (1450–1500)** setzten **Hexenverfolgungen** ein. (B8/F. 10)',
+      'Auffälliges, «verrücktes» Verhalten konnte als **Hexerei oder Besessenheit** gedeutet werden – psychisch Kranke gerieten so in die Verfolgung. [Ergänzung]',
+    ],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Was bedeutete die Einführung des «moralischen Regimes» für die Patienten?',
+    a: [
+      'Ab **1790** (Frankreich, England): **Verständnis, Freundlichkeit**, geduldige Pflege und **Verzicht auf entbehrliche Zwangsmassnahmen** – statt Verwahrung «wie wilde Tiere». (B8/F. 11)',
+      'Verfechter: **Philippe Pinel** (paternalistische Milieutherapie). Das Bild «Pinel befreit die Irren von ihren Ketten» ist laut LB romantisch verklärt. (LB S. 155)',
+    ],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Wie wurden Zwangseinweisungen im 19. Jahrhundert gehandhabt?',
+    a: ['Meist **per Gericht**; die Zahl der **Anstalten nahm drastisch zu**. (B8/F. 12) Beispiel Friedrich Krauss: 1816 in die Anstalt Antwerpen eingewiesen. (B8/Handout)'],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Was für Zwangsmethoden wurden im 19. Jahrhundert in der Psychiatrie angewendet?',
+    a: [
+      '**Isolierung**, **Zwangsstuhl** («Tranquillizer»), **Drehbett/Drehapparat** – begründet mit dem Konzept der **Über- bzw. Untererregtheit**. (B8/F. 12)',
+      'Daneben «psychische Medizin» (Opium, Digitalis), Bäder und moralisches Regime.',
+    ],
+  },
+  {
+    ch: 'psychiatrie',
+    official: true,
+    q: 'Ab wann kamen im 20. Jahrhundert ca. Psychopharmaka zum Einsatz?',
+    a: [
+      'Ab den **1950er-Jahren**; um **1960** verdrängten sie Lobotomie (1935) und EKT (1938) weitgehend. (B8/F. 16–17)',
+    ],
   },
 
-  /* Block 9 – eigene Repetitionsfragen */
+  /* Block 9 – Freud und Adler */
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Wer war Sigmund Freud? Wo lebte er?',
+    a: [
+      'Arzt (Neuropathologe), **Begründer der Psychoanalyse** (1856–1939).',
+      'Geboren in **Freiberg (Mähren)**, aufgewachsen und tätig in **Wien**; 1938 Emigration nach **London**, dort 1939 gestorben. (LB S. 334 f.)',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Wer waren Freuds bekannteste Lehrer und was lernte er bei ihnen?',
+    a: [
+      '**Ernst Wilhelm von Brücke:** Physiologie, präzise **Labormethodik**, naturwissenschaftliches Denken.',
+      '**Jean-Martin Charcot** (Salpêtrière, 1885): **Hypnose** bei **Hysterie**, Neurosentheorien. Dazu die Zusammenarbeit mit **Josef Breuer** (Redekur, Anna O.). (B9/F. 7, 9; LB S. 335)',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Was wird unter dem «Strukturmodell» verstanden? Was wird darin unterschieden, und an wessen Vorstellung der Seele knüpft Freud an?',
+    a: [
+      '**Es:** unbewusst, triebhaft, Lustprinzip · **Ich:** Realitätsprinzip, vermittelt zwischen Es, Über-Ich und Realität · **Über-Ich:** Gewissen, verinnerlichte Normen. Der grösste Teil ist unbewusst. (B9/F. 11–12)',
+      'Anknüpfung an **Platons dreigeteilte Seele** (Vernunft, Mut, Begierde).',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Was versteht Freud unter «Verdrängung»?',
+    a: ['Zentraler **Abwehrmechanismus**: Angst auslösende Wünsche und Vorstellungen werden aus dem Bewusstsein **ins Unbewusste geschoben** – nicht gelöscht, sie **wirken weiter** (z. B. als Symptom). (LB S. 328)'],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Wie organisierte Freud die Verbreitung seiner Psychoanalyse?',
+    a: [
+      '**1902 Mittwoch-Gesellschaft → 1908 Wiener Psychoanalytische Vereinigung → 1910 Internationale PV.**',
+      'Getreue belohnte er mit einem **Ring**, Abweichler wurden **verstossen** (Adler, Jung). (LB S. 335)',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Was ist in Freuds Theorie der Grundtrieb des Menschen, welchen Trieb stellte er ihm gegenüber, und wie versteht er ihr Zusammenspiel?',
+    a: [
+      'Grundtrieb: **Sexualität (Libido/Eros)** als einzige Triebenergie.',
+      'Ab **1920** der **Todestrieb** («Jenseits des Lustprinzips»): Die Libido drängt vorwärts (Leben, Vereinigung), der Todestrieb zurück zur Zerstörung – beide wirken **zusammen und gegeneinander**. (B9/F. 14; LB S. 329)',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Wie interpretierte Freud die Zeichnung des «kleinen Hans»?',
+    a: [
+      'Das **Zaumzeug** des Pferdes ähnle dem **Schnurrbart des Vaters** – im Pferd sehe Hans den **Vater**. Die Pferdephobie sei Angst vor dem Vater (Ödipus, Kastrationsangst). (LB S. 327)',
+      'Freud behandelte Hans **nicht selbst**, sondern nach Aufzeichnungen des Vaters. (LB S. 338)',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Was wird unter dem Ödipus- bzw. Elektrakomplex verstanden?',
+    a: ['Liebe zum **gegengeschlechtlichen** Elternteil führt zu Rivalität und Hass gegenüber dem **gleichgeschlechtlichen** (nach den Sagen von Ödipus bzw. Elektra). Aus dem Scheitern lernt das Kind Gebote und Verbote → **Entstehung des Über-Ichs**. (LB S. 327 f.)'],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Was ist zentral bei Adlers Neurosenlehre?',
+    a: ['Nicht die Sexualität, sondern **Erfahrungen eigener Unzulänglichkeit** (Minderwertigkeit, z. B. Kleinwuchs, Sprachfehler) bilden den Kern – der Mensch will sie **kompensieren**. (LB S. 332 f.)'],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Was könnte Adler damit meinen, «von einer Minus-Lage in eine Plus-Lage zu gelangen»?',
+    a: ['Das Streben, erlebte **Minderwertigkeit** (Minus) durch **Kompensation** auszugleichen und Anerkennung, Überlegenheit oder Sicherheit (Plus) zu erreichen.'],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Wie kann es nach Adler zu einer Neurose kommen, und was hat das Gemeinschaftsgefühl damit zu tun?',
+    a: [
+      'Wird das Ausgleichsstreben krankhaft übersteigert (**Überkompensation**), entstehen **neurotische Symptome** und sozialschädliches **Machtstreben** (z. B. krankhafter Ehrgeiz).',
+      'Das **Gemeinschaftsgefühl** setzt diesem Streben die gesunde Grenze – **fehlt es**, entsteht die Neurose. (LB S. 332 f.)',
+    ],
+  },
+  {
+    ch: 'tiefen',
+    official: true,
+    q: 'Wie sah das therapeutische Setting bei Adler aus?',
+    a: ['**Gespräch auf Augenhöhe**, Sitzen gegenüber statt Couch – oft im **Kaffeehaus**; optimistisches Menschenbild («Der Mensch … kann sich ändern»). (B9/F. 18–19)'],
+  },
   {
     ch: 'tiefen',
     official: false,
     q: 'Ist Freud der Entdecker des Unbewussten?',
-    a: ['**Nein.** Vorläufer: **Fechner** (Begriff des Unbewussten), **Eduard von Hartmann** (Philosoph des Unbewussten), **Nietzsche**.'],
+    a: ['**Nein.** Vorläufer: **Fechner** (Begriff des Unbewussten), **Eduard von Hartmann** (Philosoph des Unbewussten), **Nietzsche**. (B9/F. 6)'],
   },
+
+  /* Block 10 – C. G. Jung */
   {
-    ch: 'tiefen',
-    official: false,
-    q: 'Woher stammt das Setting der Psychoanalyse?',
-    a: ['**Charcot** (Hypnose bei Hysterie) → Fall **Anna O.** (Breuers Patientin) → **Redekur / «talking cure»** → Couch, freies Erzählen statt Somnambulie.'],
-  },
-  {
-    ch: 'tiefen',
-    official: false,
-    q: 'Beschreiben Sie Freuds Strukturmodell.',
+    ch: 'jung',
+    official: true,
+    q: 'Warum kam es zwischen Freud und Jung zu einem Bruch in ihrer Beziehung?',
     a: [
-      '**Es:** Unbewusstes, Triebhaftes; Lustprinzip.',
-      '**Ich:** bewusste Instanz; Realitätsprinzip; vermittelt zwischen Es, Über-Ich und Realität.',
-      '**Über-Ich:** Gewissen, verinnerlichte Normen (Ödipus-Situation). «Wo Es war, soll Ich werden.»',
+      'Jung **lehnte Freuds Sexualtheorie ab** (Libido = allgemeine Lebenskraft); Freud störte Jungs Neigung zu **Mystik und Religion** – schon auf der USA-Reise 1909 sichtbar. (LB S. 339)',
+      '**1912** «Wandlungen und Symbole der Libido» → Bruch. (B10/F. 3)',
     ],
   },
   {
-    ch: 'tiefen',
-    official: false,
-    q: 'Warum trennte sich Adler von Freud, und welche Begriffe gehören zu seiner Individualpsychologie?',
+    ch: 'jung',
+    official: true,
+    q: 'Jung trennte das Bewusste (Reich der Sprache) und das Unbewusste (Reich der Bilder). Welche Schwierigkeiten gab es nach ihm zwischen diesen beiden Teilen?',
+    a: ['Ein **«Kommunikationsproblem»**: Das Unbewusste spricht in **Bildern und Symbolen** (Träume, Mythen), das Bewusstsein in **Sprache** – die Botschaften müssen erst übersetzt bzw. gedeutet werden. (B10/F. 4; LB S. 330)'],
+  },
+  {
+    ch: 'jung',
+    official: true,
+    q: 'Wie unterteilte Jung das Unbewusste und was schrieb er diesen Teilen zu?',
     a: [
-      '1911: Er **bestritt die zentrale Rolle der Sexualität**.',
-      'Lebensplan, Leitlinien, Lebensstil, **Minderwertigkeit**, **Kompensation** (Überkompensation → neurotische Symptome), **Gemeinschaftsgefühl**.',
+      '**Persönliches Unbewusstes:** Verdrängtes und Vergessenes, organisiert in **Komplexen** (z. B. Autoritätskomplex) – nicht alles sexuell.',
+      '**Kollektives Unbewusstes:** **Erbe der Menschheit**, enthält die **Archetypen** (Vater, Mutter, Held, Selbst); Mythen als seine Projektion. (B10/F. 4, 7)',
     ],
+  },
+  {
+    ch: 'jung',
+    official: true,
+    q: 'Was verstand Jung unter Libido?',
+    a: ['Eine **allgemeine psychische Lebenskraft/Energie** – nicht nur sexuell wie bei Freud. (B10/F. 8)'],
+  },
+  {
+    ch: 'jung',
+    official: true,
+    q: 'Wie kann es nach Jung zu einer Neurose kommen?',
+    a: [
+      'Ein **Komplex** zieht **zu viel Libido** an sich und wird **überwertig** – er beherrscht das Erleben. (B10/F. 8)',
+      'Therapie: Komplexe auflösen – Gespräch, **aktive Imagination**, Traumdeutung, Sandspiel, Malen.',
+    ],
+  },
+  {
+    ch: 'jung',
+    official: true,
+    q: 'Eine Person zieht ans Meer und findet dort Trost. Wie wird dies von Jung gedeutet?',
+    a: ['Das **Meer** gehört zu den **Urbildern des Weiblich-Mütterlichen** (B10/F. 6). Wer dort Trost findet, sucht unbewusst die Geborgenheit des **Mutter-Archetyps** («Grosse Mutter») – Deutung im Sinne Jungs.'],
+  },
+
+  /* Block 11 – Psychologie im Nationalsozialismus */
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Was hatte das 1933 eingeführte Gesetz zur Wiederherstellung des Berufsbeamtentums für Psychologen/Psychologinnen mit jüdischen Wurzeln für Konsequenzen?',
+    a: ['Sie **verloren ihre Stellen** an Universitäten und Instituten und mussten oft **emigrieren** (u. a. Lewin, Stern, die Bühlers). Die Deutsche Gesellschaft für Psychologie **protestierte nicht**; der Schwerpunkt der Psychologie verlagerte sich in die **USA**. (B11/F. 3; LB S. 357)'],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Wie war die Psychoanalyse Freuds von der Machtergreifung der Nationalsozialisten betroffen?',
+    a: [
+      'Als «jüdische Wissenschaft» **verboten**, ihre **Bücher verbrannt**, Analytiker **emigrierten** (Freud 1938 nach London).',
+      'Das Berliner Psychoanalytische Institut wurde ab **1936** unter Ärzten als **«Göring-Institut»** weitergeführt. (B11/F. 3; LB S. 422)',
+    ],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'In welchem psychologischen Bereich fand ein Aufschwung statt?',
+    a: ['In der **Wehrmachtspsychologie**: **Eignungsdiagnostik** und **Personalauslese** (mehrere hundert Stellen). Zudem 1941 die **Diplom-Prüfungsordnung** → eigener Studiengang. (B11/F. 3, 5; LB S. 358, 388 f.)'],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Wer war der grösste Arbeitgeber für die Psychologen?',
+    a: ['Die **Wehrmacht** – 1942 beschäftigte allein die **Luftwaffe 150 Psychologen**. (B11/F. 3)'],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Warum wird der 13. Kongress der Deutschen Gesellschaft für Psychologie in Leipzig 1933 als berüchtigt bezeichnet?',
+    a: ['Statt Protest gab es **Beifall für die neuen Machthaber**; die DGfP schloss jüdische Mitglieder rasch aus, und Kruegers **Ganzheitspsychologie** stützte rassistisches Denken. (B11/F. 4; LB S. 357)'],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Welcher Bereich wurde bezüglich der Beteiligung von Psychologen/Psychologinnen bisher am wenigsten aufgearbeitet?',
+    a: ['Die **angewandte Psychologie bzw. Diagnostik** – etwa in der «Ostmark» (Eignungsdiagnostik für Wehrmacht und Zwangsarbeit, Jugendstrafvollzug, «Am Spiegelgrund»); daher die Studie von Wieser (2020). (B11/F. 6) Einordnung nach Vorlesung, nicht ganz gesichert.'],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Wie wurden die Kinder «Am Spiegelgrund» bezüglich «anlagebedingter Asozialität» und «erblicher charakterlicher Abartigkeit» diagnostiziert? Was wurde nicht berücksichtigt?',
+    a: [
+      'Auffälliges Verhalten wurde als **vererbt** gedeutet (erbbiologische Sicht). (B11/F. 6)',
+      '**Nicht berücksichtigt:** Umwelt und Lebensumstände – Armut, Familie, Heimaufenthalt, Krieg.',
+    ],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Was ist mit Eugenik gemeint, und wie wurde diese Idee von den Nationalsozialisten ausgeweitet?',
+    a: [
+      '**Eugenik** (griech. eugenes = wohlgeboren; Francis Galton): Verbesserung der Bevölkerung, indem «gesundes» Erbgut gefördert und «ungesundes» gemindert wird – ursprünglich mit Erziehung und Sozialpolitik. (LB S. 282–284)',
+      'Die Nationalsozialisten weiteten sie zur **Zwangssterilisation** (rund 350 000) und zur **Ermordung** kranker Menschen aus. (B11/F. 7)',
+    ],
+  },
+  {
+    ch: 'ns',
+    official: true,
+    q: 'Was für Patientinnen und Patienten fielen in der Psychiatrie der «Euthanasie» zum Opfer?',
+    a: ['**Psychisch kranke** sowie **geistig und körperlich behinderte** Menschen in Anstalten, **auch Kinder**, die als «erbkrank», unheilbar oder «lebensunwert» galten – **mindestens 296 000** Todesopfer. (B11/F. 7)'],
+  },
+
+  /* Block 12 – eigene Repetitionsfragen (für diesen Block gibt es keine offiziellen Leitfragen) */
+  {
+    ch: 'lernen',
+    official: false,
+    q: 'Beschreiben Sie Pawlows Experiment mit den Begriffen des klassischen Konditionierens.',
+    a: [
+      'Vorher: Futter (**unbedingter Reiz**) → Speichelfluss (**unbedingte Reaktion**); Glockenton = **neutraler Reiz**.',
+      'Während: Ton + Futter wiederholt gekoppelt. Nachher: Der Ton allein (**bedingter Reiz**) löst Speichelfluss aus (**bedingte Reaktion**). (B12/F. 4)',
+    ],
+  },
+  {
+    ch: 'lernen',
+    official: false,
+    q: 'Was zeigte Watsons Experiment mit dem «kleinen Albert», und wie unterscheidet sich seine Deutung von Freuds «kleinem Hans»?',
+    a: [
+      'Angst ist **erlernt (konditioniert)**: Ratte + lauter Schlag → mit 11 Monaten löst die Ratte allein Schreck aus. Ethisch bedenklich. (B12/F. 7)',
+      'Freud deutete die Pferdephobie des kleinen Hans **psychodynamisch** (Angst vor dem Vater), Watson hätte sie als **konditionierte Angst** erklärt.',
+    ],
+  },
+  {
+    ch: 'lernen',
+    official: false,
+    q: 'Was ist der Unterschied zwischen negativer Verstärkung und Bestrafung?',
+    a: [
+      '**Negative Verstärkung:** Ein **unangenehmer Reiz fällt weg** → das Verhalten **nimmt zu**.',
+      '**Bestrafung:** Unangenehmes wird dargeboten (1. Art) oder Angenehmes weggenommen (2. Art) → das Verhalten **nimmt ab**. (B12/F. 10)',
+    ],
+  },
+  {
+    ch: 'lernen',
+    official: false,
+    q: 'Was trug Charlotte Bühler zur Psychologie bei?',
+    a: ['Sie dehnte die **Entwicklungspsychologie auf die ganze Lebensspanne** aus (Biografien nach vier Dimensionen, 1933), arbeitete **geisteswissenschaftlich** mit Tagebüchern Jugendlicher und gründete 1962 die **Humanistische Psychologie** mit. (B12/F. 15–17; LB S. 375 f.)'],
   },
 ];
