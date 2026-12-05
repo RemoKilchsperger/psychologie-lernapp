@@ -50,9 +50,17 @@ export const kap4: Chapter = {
           ],
         },
         {
-          t: 'list',
-          title: 'Beispiele (Fol. 25–26)',
-          items: ['Saugreflex', 'Rooting-/Suchreflex', 'Schreitreflex', 'Moro-/Schreckreflex', 'Schwimmreflex'],
+          t: 'table',
+          caption: 'Neugeborenenreflexe (Fol. 25–26; VL-Zusammenfassung F. 3–5; LB S. 112–113)',
+          head: ['Reflex', 'Auslöser', 'Reaktion'],
+          rows: [
+            ['**Saugreflex**', 'Berührung des **Mundes**', 'Saugen'],
+            ['**Rooting-Reflex** (Suchreflex)', 'Berührung der **Wange**', 'Kopf zur Berührung drehen, Mund öffnen'],
+            ['**Greifreflex**', 'Berührung der Handinnenfläche (auch Fusssohle)', 'Festes Umklammern, trägt das eigene Gewicht'],
+            ['**Schreitreflex**', 'Aufrecht gehalten, Füsse auf einer Unterlage', 'Schreitbewegungen'],
+            ['**Moro-/Schreckreflex**', 'Erschrecken', 'Arme nach aussen und wieder zusammen (vermutlich Anklammern); verschwindet spätestens nach 6 Monaten'],
+            ['**Schwimmreflex**', 'Bauchlage im Wasser', 'Paddelbewegungen, Atem anhalten'],
+          ],
         },
         {
           t: 'list',
@@ -177,7 +185,8 @@ export const kap4: Chapter = {
           items: [
             '**Grössenkonstanz** schon früh nach der Geburt.',
             'Monokulares Kriterium **relative Grösse** ab ca. 0;6 (Greifen nach der längeren Seite eines Trapezfensters).',
-            '**Visuelle Klippe:** ca. 6 Monate alte Kinder krabbeln kaum über die tiefe Seite.',
+            '**Visuelle Klippe** (Gibson & Walk, 1960): ca. 6 Monate alte Kinder krabbeln kaum über die tiefe Seite. **2–3 Monate:** Herzrate **sinkt** (Interesse); **9 Monate:** Herzrate **steigt** (Angst) → Tiefenangst ist **nicht angeboren**, sondern wird mit Krabbelerfahrung gelernt.',
+            'Stereoskopisches Sehen ab ca. 8 Wochen; mit 5–6 Monaten sind fast alle Tiefencues verfügbar.',
             'Wann Tiefencues genutzt werden, hängt von **individueller Lernerfahrung** ab.',
           ],
         },
@@ -228,6 +237,64 @@ export const kap4: Chapter = {
             {
               title: 'Visuell-haptisch (Fol. 34)',
               bullets: ['4 Monate alte Kinder erkennen **ertastete** Objekte visuell wieder'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'glossar',
+      title: 'Prüfungsbegriffe aus dem Glossar',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'Alle Begriffe aus den Glossaren «Motorikentwicklung» und «Sensorikentwicklung», die oben noch nicht als Karteikarte vorkommen.',
+        },
+        {
+          t: 'defs',
+          items: [
+            { term: 'Saugreflex', text: 'Berührung des **Mundes** → Saugen. (Rooting dagegen: Berührung der Wange.) (F. 3–5; LB S. 112)' },
+            { term: 'Rooting-Reflex (Suchreflex)', text: 'Berührung der **Wange** → Kopf zur Berührung drehen und Mund öffnen; hilft, die Brust zu finden. (F. 3–5; LB S. 112)' },
+            { term: 'Greifreflex', text: 'Berührung der Handinnenfläche (auch Fusssohle) → festes Umklammern, das das eigene Gewicht tragen kann; Ausgangspunkt für gezieltes Greifen. (F. 3–5)' },
+            { term: 'Schreitreflex', text: 'Aufrecht gehaltenes Neugeborenes mit den Füssen auf einer Unterlage macht **Schreitbewegungen**. (F. 3–5)' },
+            {
+              term: 'Moro-Reflex (Schreckreflex)',
+              text: 'Bei Erschrecken werden die Arme nach aussen und wieder zusammengeführt (vermutlich Anklammern). Verschwindet spätestens nach 6 Monaten – tritt er mit 9 Monaten noch auf → Hinweis auf **neurologische Störung**. (F. 3–5)',
+            },
+            { term: 'Grobmotorik', text: 'Bewegungen des **ganzen Körpers** bzw. grosser Muskelgruppen zur Fortbewegung und Haltung (Drehen, Krabbeln, Sitzen, Gehen). Nso-Kinder hatten mit 3 Monaten hier einen Vorsprung. (F. 7–11)' },
+            { term: 'Feinmotorik', text: 'Präzise Bewegungen **kleiner Muskelgruppen**, v. a. der Hände (Greifen: Ganzhandgriff → Pinzettengriff). Kaum Kulturunterschiede (Nso vs. Deutschland). (F. 6, 11)' },
+            {
+              term: 'Visuelle Wahrnehmung',
+              text: 'Sehen. Bei Geburt noch geringe Sehschärfe (volle Leistung erst in den ersten Lebensmonaten); frühe Präferenzen für einfache, symmetrische, kurvilineare, bewegte Muster und Gesichter. (F. 14–25; LB S. 116–124)',
+            },
+            {
+              term: 'Auditive Wahrnehmung',
+              text: 'Hören. Schon im letzten Schwangerschaftsdrittel möglich; Erwachsenenniveau erst mit 5–8 J. Präferenz für Mutterstimme, Muttersprache, Ammensprache. (F. 26–27; LB S. 125–126)',
+            },
+            {
+              term: 'Wahrnehmungsdifferenzierung',
+              text: 'Zunehmende Fähigkeit, Reize **feiner zu unterscheiden** (z. B. Gesichter, Laute). Gleichzeitig spezialisiert sich die Wahrnehmung auf das, womit das Kind Erfahrung hat → **perceptual narrowing** (Affengesichter, andere Ethnien, fremde Sprachlaute werden schlechter unterschieden). (F. 19; LB S. 119; eigene Zusammenfassung)',
+            },
+            {
+              term: 'Musterergänzung',
+              text: 'Säuglinge ergänzen einzelne Elemente zu einem **Gesamtmuster**: 0;3 «sehen» ein virtuelles Quadrat aus Pac-Man-Figuren (Ghim, 1990); 0;4 erwarten einen durchgehenden Stab hinter einem Quader (Kellman & Spelke, 1983) – gemeinsame Bewegung ist die zentrale Information. (F. 20–22; LB S. 119–120)',
+            },
+            {
+              term: 'Grössenkonstanz',
+              text: 'Ein Objekt wird als gleich gross wahrgenommen, obwohl sein Netzhautbild je nach Entfernung grösser/kleiner ist. Schon **sehr früh nach der Geburt** nachweisbar (Habituation; Slater et al., 1990). (F. 23; LB S. 120–121)',
+            },
+            {
+              term: 'Tiefencues',
+              text: 'Hinweisreize für räumliche Tiefe: binokular (stereoskopisches Sehen ab ca. 8 Wochen) und monokular (z. B. **relative Grösse**: ab ca. 0;6 greifen Säuglinge nach der scheinbar näheren, längeren Seite eines Trapezfensters). Nutzung hängt von Lernerfahrung ab. (F. 23–24; LB S. 121–123)',
+            },
+            {
+              term: 'Visuelle Klippe',
+              text: 'Glasplatte über einer «flachen» und einer «tiefen» Seite (Gibson & Walk, 1960). Krabbelnde Kinder (ca. 6 Monate) meiden die tiefe Seite; 2–3 Monate alte zeigen Interesse (Herzrate ↓), 9 Monate alte Angst (Herzrate ↑) → Tiefenangst wird **gelernt**. Auch genutzt für soziales Referenzieren. (F. 24–25; LB S. 123–124)',
+            },
+            {
+              term: 'Ammensprache',
+              text: 'An Säuglinge/Kleinkinder **angepasste Sprechweise**: höhere Stimme, übertriebene Intonation, vereinfachte Formen, Wiederholungen. Wird schon von Neugeborenen bevorzugt und erleichtert das Erkennen sprachlicher Elemente. (F. 27; LB S. 126, 220)',
             },
           ],
         },

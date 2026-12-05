@@ -66,21 +66,24 @@ Neues Modul: `deck.ts` anlegen und in `src/learn/decks.ts` eintragen.
 ## Eigene Lernumgebung: Entwicklungspsychologie
 
 Entwicklungspsychologie hat statt der Standard-Fachseite eine eigene Lernumgebung (`custom: 'entwicklung'` im Fach).
-Quellen: `Entwicklungspsychologie_Kindes-und-Jugendalter_Zusammenfassung.pdf` (Kap. 1–6, Abb. 1–10) und
-`Entwicklungspsychologie_Bindung_Zusammenfassung.pdf` (Kap. 7 «Bindung», eigener Foliensatz Fol. 1–24, Abb. 11–12).
+Quellen: `Entwicklungspsychologie_Kindes-und-Jugendalter_Zusammenfassung.pdf` (Kap. 1–6, Abb. 1–10),
+`Entwicklungspsychologie_Bindung_Zusammenfassung.pdf` (Kap. 7 «Bindung», eigener Foliensatz Fol. 1–24, Abb. 11–12),
+die Zusammenfassungen der Foliensätze zu Emotionen, Sprache, Selbstkonzept, sozialen Beziehungen, Jugendalter und
+Entwicklungsabweichungen (Kap. 8–13), die Glossare des Kurses (je Kapitel ein Abschnitt «Prüfungsbegriffe aus dem Glossar»)
+und Lohaus (2024, 5. Aufl.) gemäss Liste der prüfungsrelevanten Literatur.
 
 ```
 src/features/entwicklung/
   EntwicklungApp.tsx         Tabs: Übersicht · Kapitel · Karteikarten · Stolperfallen · Kontrollfragen · Quiz
   model.ts                   Datenmodell (Kapitel → Abschnitte → Blöcke)
   figures.ts + img/          Abbildungen aus der Zusammenfassung
-  content/kap1…kap7-*.ts     ein Kapitel pro Vorlesung bzw. Foliensatz
+  content/kap1…kap13-*.ts    ein Kapitel pro Vorlesung bzw. Foliensatz
   content/extras.ts          Altersachse, Stolperfallen, Kontrollfragen
   content/quiz.ts            MC-Fragen (mit Kapitel-Zuordnung)
   components/                Blöcke, interaktive Widgets (Bindung: WidgetsBindung.tsx), Quiz, Karteikarten …
 ```
 
-Im Text: `**fett**` = Fachbegriff, `(Fol. 3)`, `(LB S. 55)`, `(Notiz)` werden als Quellenmarke dargestellt.
+Im Text: `**fett**` = Fachbegriff, `(Fol. 3)`, `(F. 3)`, `(VL)`, `(LB S. 55)`, `(LB Kap. 12)`, `(Notiz)` werden als Quellenmarke dargestellt.
 Karteikarten entstehen automatisch aus allen `defs`-Blöcken.
 
 ## Eigene Lernumgebung: Einführung in die Psychologie und ihre Geschichte

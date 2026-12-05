@@ -24,6 +24,8 @@ export const ageBands: AgeBand[] = [
       { age: '2 Wochen', text: 'Imitation: Zunge herausstrecken', ch: 'lernen' },
       { age: 'erste 7 Tage', text: 'Höchstes Sterberisiko im 1. Lebensjahr', ch: 'physisch' },
       { age: '0–6 Wo.', text: 'Bowlby Phase 1: Bindungsverhalten an jede Person; reflektorisches Lächeln (1. Monat)', ch: 'bindung' },
+      { age: 'erste Wochen', text: 'Endogenes Lächeln; undifferenzierter Distress', ch: 'emotionen' },
+      { age: 'Geburt', text: 'Kategoriale Lautwahrnehmung (Eimas: «ba»/«pa»); Präferenz für Ammensprache', ch: 'sprache' },
     ],
   },
   {
@@ -39,6 +41,9 @@ export const ageBands: AgeBand[] = [
       { age: '0;4', text: 'Solidität (Spelke); Präferenz freundlicher Gesichter; visuell-haptisches Wiedererkennen', ch: 'kognition2' },
       { age: '0;5', text: 'Intermodal: Blick zum sich nähernden Zug', ch: 'motorik' },
       { age: '0;6', text: 'Relative Grösse als Tiefencue; visuelle Klippe; Affengesichter noch unterscheidbar', ch: 'motorik' },
+      { age: '6.–10. Wo.', text: 'Soziales Lächeln (auch für Unvertraute)', ch: 'emotionen' },
+      { age: '6–10 Mon.', text: 'Plappern: Silben nähern sich der Umgebungssprache an', ch: 'sprache' },
+      { age: '0;4', text: 'Klarer Ärger beim Festhalten der Arme (Holodynski)', ch: 'emotionen' },
     ],
   },
   {
@@ -51,6 +56,10 @@ export const ageBands: AgeBand[] = [
       { age: '0;8', text: 'Soziales Referenzieren; Unterscheidung vertraut/unvertraut', ch: 'kognition2' },
       { age: '0;9', text: 'Perceptual narrowing: Affengesichter / andere Ethnien nicht mehr unterschieden', ch: 'motorik' },
       { age: '0;10–0;11', text: 'Kategorien Tiere – Möbel', ch: 'kognition2' },
+      { age: '0;7–0;8', text: 'Selektives Lächeln für Vertraute; Fremdenangst; Ärger mit Hinwendung zur Mutter', ch: 'emotionen' },
+      { age: 'ab 0;6', text: 'Lautwahrnehmung spezialisiert sich auf die Umgebungssprache', ch: 'sprache' },
+      { age: '8–12 Mon.', text: 'Soziales Referenzieren (visuelle Klippe, Sorce et al.)', ch: 'emotionen' },
+      { age: 'ca. 1;0', text: 'Erstes Wort; holophrasische Phase', ch: 'sprache' },
     ],
   },
   {
@@ -66,6 +75,9 @@ export const ageBands: AgeBand[] = [
       { age: '1;3', text: 'Imitation von Handlungen aus dem Fernsehen; mehrstufige Kausalketten', ch: 'lernen' },
       { age: '1;6', text: 'Nachahmung von Absichten; Intentionen durch Beobachtung', ch: 'lernen' },
       { age: '0–2 J.', text: 'Piaget: sensumotorische Stufe (Objektpermanenz, A-nicht-B-Fehler)', ch: 'piaget' },
+      { age: '2. Hälfte 2. Lj.', text: 'Vokabelspurt; Ø ca. 170 aktive Wörter mit 20 Mon.', ch: 'sprache' },
+      { age: 'Mitte 2. Lj.', text: 'Objektives Selbstbewusstsein (Rouge-Test) → selbstreferenzielle Emotionen (Scham, Stolz)', ch: 'emotionen' },
+      { age: '2;0', text: 'Late talking: < 50 Wörter mit 24 Mon.; Zweiwortsätze, telegrafische Sprache', ch: 'sprache' },
     ],
   },
   {
@@ -79,6 +91,8 @@ export const ageBands: AgeBand[] = [
       { age: '3–5 J.', text: 'Theory of Mind (Smarties, Sally-Anne mit ca. 4 J.)', ch: 'kognition2' },
       { age: 'ca. 4 J.', text: 'Kausales Denken im Alltag; deduktiv mit «Stell dir vor …»', ch: 'kognition2' },
       { age: 'Kindergarten', text: 'Biologisches Wissen: nur Lebewesen wachsen, erkranken, heilen', ch: 'kognition2' },
+      { age: '3–6 J.', text: 'Übergeneralisierung von Grammatikregeln («gehte»); Überdehnung von Wortbedeutungen', ch: 'sprache' },
+      { age: 'Vorschule', text: 'Selbstkonzept unrealistisch positiv; Emotionsregulation zunehmend intrapsychisch', ch: 'selbst' },
     ],
   },
   {
@@ -86,10 +100,18 @@ export const ageBands: AgeBand[] = [
     span: 'ab 6 Jahren',
     items: [
       { age: '5–8 J.', text: 'Hören auf Erwachsenenniveau', ch: 'motorik' },
+      { age: 'Grundschule', text: 'Pflanzen werden als Lebewesen erkannt', ch: 'kognition2' },
+      { age: 'ab Schuleintritt', text: 'Soziale Vergleiche → Selbstwert sinkt, Selbstkonzept wird realistischer und ausdifferenziert', ch: 'selbst' },
+      { age: 'Mädchen 7–13 J.', text: 'Pubertätseintritt (Ø 11 J.); Jungen 9–14 J. (Ø 13 J.)', ch: 'jugend' },
+      { age: 'ab ca. 13 J.', text: 'Mehr Depression bei Mädchen; Kindheit: höhere Prävalenz bei Jungen', ch: 'abweichungen' },
       { age: '7–11 J.', text: 'Piaget: konkret-operationale Stufe', ch: 'piaget' },
       { age: 'ab 12 J.', text: 'Piaget: formal-operationale Stufe (abstrakt, hypothetisch)', ch: 'piaget' },
       { age: '12–13 J.', text: 'Systematische Hypothesenprüfung (Pendel)', ch: 'kognition2' },
       { age: 'Jugend', text: 'Aktive Anlage-Umwelt-Korrelation wird immer wichtiger', ch: 'einfuehrung' },
+      { age: 'Jugend', text: 'Melatonin später → Abendtyp; Reifungsungleichgewicht limbisches System vs. präfrontaler Kortex', ch: 'jugend' },
+      { age: 'Jugend', text: 'Identitätskrise (Erikson, Marcia); modifizierter autoritativer Erziehungsstil', ch: 'selbst' },
+      { age: 'späte Jugend', text: 'Tiefpunkt des Selbstwerts', ch: 'selbst' },
+      { age: '16–20 J.', text: 'Höhepunkt der Delinquenz (meist jugendbegrenzt, Moffitt)', ch: 'abweichungen' },
     ],
   },
 ];
@@ -229,6 +251,111 @@ export const pitfalls: Pitfall[] = [
     b: { label: 'Multiple Bindung', text: 'Bindungen an **mehrere** Personen, Muster können sich unterscheiden; Kompensation möglich.' },
     tipp: 'Monotropie stammt von Bowlby, ist aber nicht der aktuelle Stand.',
   },
+  {
+    ch: 'emotionen',
+    topic: 'Lächeln im 1. Lebensjahr',
+    a: { label: 'Soziales Lächeln', text: 'ab **6.–10. Woche**, für **alle** Gesichter – auch Unvertraute.' },
+    b: { label: 'Selektives Lächeln', text: 'ab ca. **7–8 Monaten**, nur noch für **Vertraute** (parallel Fremdenangst).' },
+    tipp: 'Davor: endogenes Lächeln in den ersten Wochen (meist im Schlaf).',
+  },
+  {
+    ch: 'emotionen',
+    topic: 'Ansätze der Emotionsentwicklung',
+    a: { label: 'Strukturalistisch', text: '**Angeborene Basisemotionen** mit universellem Ausdruck (Ekman).' },
+    b: { label: 'Funktionalistisch', text: 'Emotion entsteht aus der **Bewertung** eines Ereignisses für eigene Ziele.' },
+    tipp: 'Soziokulturell = Emotionen werden durch Sozialisation geformt.',
+  },
+  {
+    ch: 'emotionen',
+    topic: 'Wann setzt die Regulation an?',
+    a: { label: 'Vor der Emotion', text: 'Situationsselektion, -modifikation, Aufmerksamkeitslenkung, Bewertungsänderung.' },
+    b: { label: 'Nach der Emotion', text: '**Reaktionsmodulation** (z. B. Mut zusprechen, Ausdruck unterdrücken).' },
+    tipp: 'Gross: nur die Reaktionsmodulation wirkt erst nach Entstehen der Emotion.',
+  },
+  {
+    ch: 'sprache',
+    topic: 'Fehler beim Spracherwerb',
+    a: { label: 'Überdehnung', text: 'Ein **Wort** wird zu weit gefasst («Hase» für Meerschweinchen) – **Semantik**.' },
+    b: { label: 'Übergeneralisierung', text: 'Eine **Grammatikregel** wird auf Ausnahmen angewandt («gehte») – **Morphologie/Syntax**.' },
+    tipp: 'Übergeneralisierung zeigt Regelwissen, ist also ein Fortschritt.',
+  },
+  {
+    ch: 'sprache',
+    topic: 'Vorannahmen beim Wortlernen',
+    a: { label: 'Ganzheitsannahme', text: 'Ein neues Wort bezeichnet das **ganze Objekt**, nicht einen Teil.' },
+    b: { label: 'Disjunktionsannahme', text: 'Hat ein Objekt schon einen Namen, bezeichnet ein neues Wort **einen Teil/eine Eigenschaft**.' },
+    tipp: 'Taxonomieannahme: gleiche Kategorie, nicht thematisch Zugehöriges.',
+  },
+  {
+    ch: 'selbst',
+    topic: 'Selbstkonzept vs. Selbstwert',
+    a: { label: 'Selbstkonzept', text: '**Kognitiv:** Was weiss ich über mich?' },
+    b: { label: 'Selbstwert', text: '**Affektiv:** Wie bewerte ich das?' },
+    tipp: 'Niedriger Selbstwert ≠ automatisch negatives Selbstkonzept.',
+  },
+  {
+    ch: 'selbst',
+    topic: 'Marcia: Krise ohne Verpflichtung?',
+    a: { label: 'Moratorium', text: '**Aktive Krise**, Alternativen werden geprüft, noch keine Festlegung.' },
+    b: { label: 'Diffuse Identität', text: '**Weder Krise noch Verpflichtung** – keine aktive Suche.' },
+    tipp: 'Übernommen = Verpflichtung ohne Krise; erarbeitet = Verpflichtung nach Krise.',
+  },
+  {
+    ch: 'selbst',
+    topic: 'I/E-Modell',
+    a: { label: 'External', text: 'Vergleich mit **anderen** (interindividuell).' },
+    b: { label: 'Internal', text: 'Vergleich der **eigenen Fächer** untereinander (intraindividuell).' },
+    tipp: 'Gleiche Logik wie intra-/interindividuell in Kapitel 1 – aber Achtung: «extern» = zwischen Personen.',
+  },
+  {
+    ch: 'sozial',
+    topic: 'Erziehungsstile mit hoher Lenkung',
+    a: { label: 'Autoritär', text: 'Hohe Lenkung, **wenig Wärme**; Regeln im Interesse der Eltern, nicht verinnerlicht.' },
+    b: { label: 'Autoritativ', text: 'Hohe Lenkung, **viel Wärme**; erklärte, kindgerechte Regeln – am förderlichsten.' },
+    tipp: 'autoriTATIV = mit erklärenden Taten; autoriTÄR = Befehl.',
+  },
+  {
+    ch: 'sozial',
+    topic: 'Soziometrischer Status',
+    a: { label: 'Ignoriert', text: 'Wenige positive **und** wenige negative Wahlen.' },
+    b: { label: 'Kontrovers', text: 'Viele positive **und** viele negative Wahlen.' },
+    tipp: 'Am gefährdetsten sind die **abgelehnten** Kinder (viele negative, wenige positive).',
+  },
+  {
+    ch: 'jugend',
+    topic: 'Ungünstiges pubertäres Timing',
+    a: { label: 'Mädchen', text: '**Früher** Eintritt ungünstig: internalisierende Symptome, ältere Peers.' },
+    b: { label: 'Jungen', text: '**Später** Eintritt ungünstig: negatives Körperkonzept, Hänseleien.' },
+    tipp: 'Früher Eintritt bringt für beide Kontakt zu älteren Peers (Substanzkonsum, Delinquenz).',
+  },
+  {
+    ch: 'jugend',
+    topic: 'Gehirnumbau in der Jugend',
+    a: { label: 'Graue Substanz', text: '**nimmt ab** (Pruning wenig genutzter Verbindungen).' },
+    b: { label: 'Weisse Substanz', text: '**nimmt zu** (Myelinisierung).' },
+    tipp: 'Beides ist Reifung, kein Verlust.',
+  },
+  {
+    ch: 'abweichungen',
+    topic: 'Suizid nach Geschlecht',
+    a: { label: 'Jungen', text: 'Mehr **vollendete** Suizide (letalere Methoden, höheres Aggressionsniveau).' },
+    b: { label: 'Mädchen', text: 'Mehr **Suizidversuche**.' },
+    tipp: 'Bei ca. der Hälfte der Suizide liegt eine Depression vor.',
+  },
+  {
+    ch: 'abweichungen',
+    topic: 'Dissozial – aggressiv – delinquent',
+    a: { label: 'Aggressiv', text: 'Ziel, **andere zu schädigen**; immer dissozial, nicht immer strafbar.' },
+    b: { label: 'Delinquent', text: 'Verstoss gegen das **Strafrecht**; nicht immer aggressiv (z. B. Drogenbesitz).' },
+    tipp: 'Dissozial ist der Oberbegriff für Verstösse gegen soziale Normen.',
+  },
+  {
+    ch: 'abweichungen',
+    topic: 'Moffitt-Typologie',
+    a: { label: 'Persistent', text: 'Beginn in der **Kindheit**, hohe Risikobelastung, bis ins Erwachsenenalter – **ungünstig**.' },
+    b: { label: 'Jugendbegrenzt', text: 'Beginn in der **Jugend**, häufig, passager – **günstige** Prognose.' },
+    tipp: 'Intensivtäter: ca. 10 % der **Täter** (nicht der Jugendlichen) begehen ⅓–⅔ der Taten.',
+  },
 ];
 
 /** Offene Kontrollfragen aus der Zusammenfassung mit Musterantworten. */
@@ -316,6 +443,103 @@ export const controlQuestions: ControlQuestion[] = [
       '100 Mütter **irritabler** Babys wurden **randomisiert** einer Experimentalgruppe (Feinfühligkeitstraining ab 0;6) oder einer Kontrollgruppe zugeteilt. Mit 1;0 waren in der EG **62 %** sicher gebunden, in der KG **28 %**; die EG-Kinder explorierten mehr und weinten weniger.',
       'Weil die Feinfühligkeit **experimentell verändert** und zufällig zugeteilt wurde, ist ein **kausaler** Schluss möglich. Eine Korrelation liesse offen, ob z. B. das Temperament des Kindes sowohl Feinfühligkeit als auch Bindung beeinflusst (Drittvariable, umgekehrte Wirkrichtung).',
       'Zudem zeigt die Studie: Ein schwieriges Temperament führt **nicht zwangsläufig** zu unsicherer Bindung.',
+    ],
+  },
+  {
+    ch: ['emotionen'],
+    q: 'Beschreibe die Strategien der Emotionsregulation nach Gross mit je einem Beispiel und den Entwicklungstrend.',
+    answer: [
+      '**Situationsselektion** (Situation meiden), **Situationsmodifikation** (Situation verändern), **Aufmerksamkeitslenkung** (wegschauen, ablenken), **Bewertungsänderung** (Situation umdeuten) – alle vor der Emotion; **Reaktionsmodulation** (sich Mut zusprechen) – nach der Emotion.',
+      'Trend: von **interpsychischer** (Bezugsperson reguliert mit) zu **intrapsychischer** Regulation; beide bleiben lebenslang wichtig.',
+    ],
+  },
+  {
+    ch: ['emotionen'],
+    q: 'Was ist Temperament, welche Typen unterscheiden Thomas & Chess, und was besagt das Passungsmodell?',
+    answer: [
+      'Temperament = früh sichtbare, relativ stabile Unterschiede in Reaktivität und Selbstregulation, zu **40–60 % genetisch**.',
+      'Typen: **einfach**, **schwierig**, **langsam auftauend**; ca. ein Drittel ist keinem Typ zuzuordnen.',
+      '**Passung (goodness of fit):** Problematisch wird es, wenn Temperament und Anforderungen der Umwelt nicht zusammenpassen – nicht das Temperament allein.',
+    ],
+  },
+  {
+    ch: ['sprache'],
+    q: 'Erkläre die Studie von Eimas et al. (1971) und was sie über die Sprachwahrnehmung von Säuglingen zeigt.',
+    answer: [
+      'Säuglinge hören Silben wie «ba», deren **Voice Onset Time** schrittweise verändert wird; gemessen wird die **Saugrate** (Habituation → Abnahme).',
+      'Die Saugrate steigt nur, wenn die Silbe **über die Kategoriegrenze** wechselt («ba» → «pa»), nicht bei gleich grossen Veränderungen innerhalb der Kategorie → **kategoriale Wahrnehmung** schon bei Säuglingen.',
+    ],
+  },
+  {
+    ch: ['sprache'],
+    q: 'Nenne die Etappen der Sprachproduktion mit Altersangaben und typische Fehler.',
+    answer: [
+      '**Gesten** → **Plappern** (ca. 6–10 Mon.) → **holophrasische Phase** (Ende 1./Beginn 2. Lj.) → **Vokabelspurt** (2. Hälfte 2. Lj., Ø 170 Wörter mit 20 Mon.) → **telegrafische Sprache** («Hose nass») → Grammatik.',
+      'Fehler: **Überdehnung** (Wortbedeutung zu weit), **Übergeneralisierung** (Regel auf Ausnahmen, «gehte»). Late talking: < 50 Wörter mit 24 Monaten.',
+    ],
+  },
+  {
+    ch: ['selbst'],
+    q: 'Beschreibe die vier Identitätsstadien nach Marcia und worin Marcia sich von Erikson unterscheidet.',
+    answer: [
+      'Dimensionen **Krise** und **Verpflichtung**: **erarbeitet** (Krise + Verpflichtung), **übernommen** (Verpflichtung ohne Krise), **Moratorium** (Krise ohne Verpflichtung), **diffus** (weder noch).',
+      'Erikson: normative, altersgebundene Krisen. Marcia: **kein prototypischer Ablauf**, Wechsel zwischen Stadien möglich.',
+    ],
+  },
+  {
+    ch: ['selbst'],
+    q: 'Erkläre das Internal/External-Bezugsrahmenmodell an einem Beispiel.',
+    answer: [
+      'Schüler vergleichen sich **external** mit anderen (interindividuell) und **internal** zwischen eigenen Fächern (intraindividuell).',
+      'Wer in Mathe besser ist als in Deutsch, schätzt sich in Deutsch schlechter ein, als es der Klassenvergleich nahelegt → Mathe- und Sprachselbstkonzept korrelieren kaum, obwohl die Leistungen korrelieren.',
+    ],
+  },
+  {
+    ch: ['sozial'],
+    q: 'Beschreibe die vier Erziehungsstile nach Baumrind und welcher am förderlichsten ist.',
+    answer: [
+      'Dimensionen **Lenkung** und **Responsivität (Wärme)**: **autoritativ** (hoch/hoch), **autoritär** (hoch/niedrig), **permissiv** (niedrig/hoch), **vernachlässigend** (niedrig/niedrig).',
+      'Autoritativ ist am förderlichsten; im Jugendalter als **modifiziert autoritativer Stil** (Verhandeln von Autonomie).',
+    ],
+  },
+  {
+    ch: ['sozial'],
+    q: 'Was ist der feindselige Attributionsfehler und wie entsteht ein Teufelskreis?',
+    answer: [
+      'Aggressive Kinder unterstellen in **mehrdeutigen** Situationen eher **feindselige Absicht** (bei eindeutigen Situationen kein Unterschied).',
+      'Sie reagieren aggressiv → werden abgelehnt → erleben mehr feindselige Interaktionen → die Erwartung bestätigt sich.',
+    ],
+  },
+  {
+    ch: ['jugend'],
+    q: 'Erkläre das Reifungsungleichgewichts-Modell von Casey et al. (2008).',
+    answer: [
+      'Das **limbische Belohnungssystem** reift früh und schnell, der **präfrontale Kortex** (Impulskontrolle, Planung) langsam bis ins frühe Erwachsenenalter.',
+      'Die Lücke ist in der **Adoleszenz am grössten** → in emotionalen Situationen dominiert das limbische System → Risikoverhalten.',
+    ],
+  },
+  {
+    ch: ['jugend'],
+    q: 'Welche Folgen hat ein früher bzw. später Pubertätseintritt für Mädchen und Jungen?',
+    answer: [
+      'Früh: Kontakt zu älteren Peers, früherer Substanzkonsum und Delinquenz; bei **Mädchen** internalisierende Symptome (Ge et al., 2001: meiste depressive Symptome).',
+      'Spät: v. a. bei **Jungen** negatives Körperkonzept, Hänseleien. Fazit: früh ungünstig für Mädchen, spät für Jungen.',
+    ],
+  },
+  {
+    ch: ['abweichungen'],
+    q: 'Wie unterscheidet sich Depression im Kindes- und Jugendalter, und wie wird sie behandelt?',
+    answer: [
+      'Kindesalter: eher **körperliche Symptome** und Verhaltensauffälligkeiten; Jugend: erwachsenenähnliches Bild (Niedergeschlagenheit, Interessenverlust, Antriebslosigkeit); ab ca. 13 J. mehr Mädchen (Ruminieren).',
+      'Behandlung: **kognitive Verhaltenstherapie** (kognitive Umstrukturierung, soziale Kompetenzen, positive Aktivitäten, Problemlösen); Antidepressiva v. a. bei schweren Fällen, eingebettet in Psychotherapie.',
+    ],
+  },
+  {
+    ch: ['abweichungen'],
+    q: 'Beschreibe die Typologie von Moffitt (1993) und was daraus für Sanktionen folgt.',
+    answer: [
+      '**Persistenter Pfad:** früher Beginn in der Kindheit, viele Risikofaktoren, Fortsetzung ins Erwachsenenalter. **Jugendbegrenzter Pfad:** häufig, Beginn in der Jugend, Gipfel 16–20 J., danach Rückgang.',
+      'Jugendstrafrecht: **Erziehung vor Strafe**; harte Strafen wirken kaum, wichtiger sind Prävention und Unterstützung.',
     ],
   },
 ];
