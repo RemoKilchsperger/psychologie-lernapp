@@ -17,6 +17,8 @@ import {
   V1Karte,
 } from './Widgets3';
 import { CueSort, Cueing, DualPfad, Effizienz, Fit, Illusorisch, ProtoObjekt, Soa, Spotlight, SucheSort, VisuelleSuche } from './Widgets4';
+import { AttentionalBlink, Behrmann, Bewusstsein, Doppelaufgabe, GreenBavelier, Gummilinse, Mot, OCraven, OrtObjektSort, Praevalenz } from './Widgets5';
+import { ChaseSimon, Mehrspeicher, SeriellePosition, SpeicherSort, Sperling, Verarbeitungstiefe, Wiederholung, Zahlenspanne } from './WidgetsGedaechtnis';
 
 export function Widget({ id }: { id: WidgetId }) {
   switch (id) {
@@ -90,6 +92,42 @@ export function Widget({ id }: { id: WidgetId }) {
       return <ProtoObjekt />;
     case 'dual-pfad':
       return <DualPfad />;
+    case 'praevalenz':
+      return <Praevalenz />;
+    case 'attentional-blink':
+      return <AttentionalBlink />;
+    case 'gummilinse':
+      return <Gummilinse />;
+    case 'behrmann':
+      return <Behrmann />;
+    case 'ocraven':
+      return <OCraven />;
+    case 'ort-objekt-sort':
+      return <OrtObjektSort />;
+    case 'doppelaufgabe':
+      return <Doppelaufgabe />;
+    case 'mot':
+      return <Mot />;
+    case 'green-bavelier':
+      return <GreenBavelier />;
+    case 'bewusstsein':
+      return <Bewusstsein />;
+    case 'mehrspeicher':
+      return <Mehrspeicher />;
+    case 'sperling':
+      return <Sperling />;
+    case 'zahlenspanne':
+      return <Zahlenspanne />;
+    case 'chase-simon':
+      return <ChaseSimon />;
+    case 'serielle-position':
+      return <SeriellePosition />;
+    case 'wiederholung':
+      return <Wiederholung />;
+    case 'verarbeitungstiefe':
+      return <Verarbeitungstiefe />;
+    case 'speicher-sort':
+      return <SpeicherSort />;
   }
 }
 

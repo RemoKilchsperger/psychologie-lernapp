@@ -1,8 +1,8 @@
 import { Fragment, type ReactNode } from 'react';
 
 // Quellenmarken: (F. 32), (F. 37–40), (LB S. 7), (Notiz); [Web] und [Ergänzung] als farbige Marken.
-const TOKEN = /(\*\*.+?\*\*|(?<!\p{L})\*[^*\s][^*]*?\*(?!\p{L})|\((?:(?:Einf|Wahrn|Vorst|Aufm)\.\s)?(?:F\.\s|LB\sS\.|Notiz)[^)]*\)|\[Web\]|\[Ergänzung\])/gu;
-const SRC = /^\((?:(?:Einf|Wahrn|Vorst|Aufm)\.\s)?(?:F\.\s|LB\sS\.|Notiz)/;
+const TOKEN = /(\*\*.+?\*\*|(?<!\p{L})\*[^*\s][^*]*?\*(?!\p{L})|\((?:(?:Einf|Wahrn|Vorst|Aufm|Ged)\.\s)?(?:F\.\s|LB\sS\.|Notiz)[^)]*\)|\[Web\]|\[Ergänzung\])/gu;
+const SRC = /^\((?:(?:Einf|Wahrn|Vorst|Aufm|Ged)\.\s)?(?:F\.\s|LB\sS\.|Notiz)/;
 const SUB = /\b([A-Za-z]{1,3})_([A-Za-zäöü]{1,14})\b/g;
 
 /** Formelzeichen wie RT_A oder t_Entscheidung → RT<sub>A</sub> */

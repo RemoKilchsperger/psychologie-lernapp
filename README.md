@@ -127,23 +127,28 @@ Im Text: `(S. 13)`, `(Notiz)` = Quellenmarke (Seite im OneNote-Export), `[Ergän
 
 ## Eigene Lernumgebung: Kognitive Psychologie
 
-`custom: 'kognitiv'` im Fach. Quellen: `Kognitive_Psychologie_Gesamt_Zusammenfassung.pdf` (Vorlesungen 1–4, 16 S., 15 Abbildungen) und `Kognition_Aufmerksamkeit-Teil2_Zusammenfassung.pdf` (6 S., 7 Abbildungen; in Kapitel 4 eingearbeitet).
+`custom: 'kognitiv'` im Fach. Quellen: `Kognitive_Psychologie_Gesamt_Zusammenfassung.pdf` (Vorlesungen 1–4, 15 Abbildungen),
+`Kognition_Aufmerksamkeit-Teil2_Zusammenfassung.pdf`, `KogPsy_Aufmerksamkeit-Teil3_Zusammenfassung.pdf` und `KogPsy_Aufmerksamkeit-Teil4_Zusammenfassung.pdf`
+(alle in Kapitel 4 eingearbeitet, Abschnitte «Teil 2 · …» bis «Teil 4 · …») sowie `KogPsy_Gedaechtnis-Teil1_Zusammenfassung.pdf` (Kapitel 5).
 Aufbau wie Persönlichkeitspsychologie, nutzt `entwicklung.css` (ew-*), `persoenlichkeit.css` (pk-*) plus `kognitiv.css` (kg-*).
 Prüfung: MC 2 h, A-Typ **1 aus 5** und Kprim.
 
 ```
 src/features/kognitiv/
-  KognitivApp.tsx            Tabs: Übersicht · Kapitel · Karteikarten · Stolperfallen · Kontrollfragen · Quiz
-  model.ts                   Datenmodell (4 Kapitel, Blöcke, A-Typ- und Kprim-Fragen)
-  figures.ts + img/          alle 26 Abbildungen aus den Zusammenfassungen (Abb. 16–26 = Aufmerksamkeit Teil 2 inkl. Exkurse)
-  content/kap1…kap4-*.ts     Einführung · Wahrnehmung · Mentale Vorstellungen · Aufmerksamkeit (Teil 1 und 2)
+  KognitivApp.tsx            Tabs: Übersicht · Kapitel · Karteikarten · Studien-Memory · Stolperfallen · Kontrollfragen · Quiz · Prüfungssimulation
+  model.ts                   Datenmodell (5 Kapitel, Blöcke, A-Typ- und Kprim-Fragen)
+  figures.ts + img/          46 Abbildungen (16–26 Aufm. Teil 2, 27–34 Teil 3, 35–40 Teil 4, 41–46 Gedächtnis)
+  content/kap1…kap5-*.ts     Einführung · Wahrnehmung · Mentale Vorstellungen · Aufmerksamkeit · Gedächtnis
+  content/kap4-teil3-4.ts    Abschnitte Aufmerksamkeit Teil 3 und 4 (in kap4 angehängt)
   content/extras.ts          Schlüsselzahlen, Stolperfallen, Kontrollfragen
-  content/quiz.ts            138 MC-Fragen (A-Typ mit 5 Optionen + Kprim)
-  components/Widgets*.tsx    35 interaktive Grafiken (Stroop-, Rotations-, Cueing-, Suche- und Bindungs-Selbstversuch, Donders, Sternberg,
-                             Sehbahn, rezeptive Felder, Gestalt, SDT/ROC, Scanning, V1, Filtermodelle, Perceptual Load, FIT, Dual-Pfad …)
+  content/quiz.ts            212 MC-Fragen (A-Typ mit 5 Optionen + Kprim; IDs e*, w*, v*, a1–a97, g1–g37)
+  content/studien.ts         Studienpaare fürs Studien-Memory
+  components/Widgets*.tsx    53 interaktive Grafiken; Widgets5.tsx = Aufm. Teil 3–4 (RSVP-, MOT-Selbstversuch, Gummilinse,
+                             O'Craven …), WidgetsGedaechtnis.tsx = Gedächtnis (Sperling-, Zahlenspanne-, Serielle-Position- und
+                             Verarbeitungstiefe-Selbstversuch, Mehrspeichermodell …)
 ```
 
-Im Text: `(F. 32)`, `(LB S. 7)` = Quellenmarke, `[Web]` = blaue Marke (Internetquelle der Notizen), `[Ergänzung]` = gelbe Marke.
+Im Text: `(F. 32)`, `(LB S. 7)`, `(Notiz)` (= Mitschrift) = Quellenmarke, `[Web]` = blaue Marke (Internetquelle der Notizen), `[Ergänzung]` = gelbe Marke.
 
 ## Neues Fach / Semester hinzufügen
 

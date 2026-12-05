@@ -1,5 +1,5 @@
 /**
- * Datenmodell des Lernmoduls Kognitive Psychologie (Vorlesungen 1–4 inkl. Aufmerksamkeit Teil 2, HS 2026).
+ * Datenmodell des Lernmoduls Kognitive Psychologie (Vorlesungen 1–5: Aufmerksamkeit Teil 1–4, Gedächtnis Teil 1; HS 2026).
  * Ein Kapitel entspricht einem Kapitel der Zusammenfassung, besteht aus Abschnitten,
  * und jeder Abschnitt aus einer Folge von Inhaltsblöcken.
  *
@@ -11,7 +11,7 @@
  *   [Ergänzung]           → gelbe Marke: steht weder auf den Folien noch in der Zusammenfassung
  */
 
-export type ChapterId = 'einfuehrung' | 'wahrnehmung' | 'vorstellungen' | 'aufmerksamkeit';
+export type ChapterId = 'einfuehrung' | 'wahrnehmung' | 'vorstellungen' | 'aufmerksamkeit' | 'gedaechtnis';
 
 export type FigureKey =
   | 'donders'
@@ -39,7 +39,27 @@ export type FigureKey =
   | 'illusorisch'
   | 'proto-objekt'
   | 'reachspace'
-  | 'dual-pfad';
+  | 'dual-pfad'
+  | 'praevalenz'
+  | 'attentional-blink'
+  | 'laberge'
+  | 'mueller-verhalten'
+  | 'mueller-v1'
+  | 'behrmann-reize'
+  | 'behrmann-rt'
+  | 'ocraven'
+  | 'shiffrin-schneider'
+  | 'strayer'
+  | 'mot'
+  | 'gb-action'
+  | 'gb-tetris'
+  | 'bewusstsein'
+  | 'mehrspeicher'
+  | 'sperling'
+  | 'chase-simon'
+  | 'serielle-position'
+  | 'ebbinghaus'
+  | 'craik-tulving';
 
 export type WidgetId =
   | 'interpretiert'
@@ -76,7 +96,25 @@ export type WidgetId =
   | 'effizienz'
   | 'illusorisch'
   | 'proto-objekt'
-  | 'dual-pfad';
+  | 'dual-pfad'
+  | 'praevalenz'
+  | 'attentional-blink'
+  | 'gummilinse'
+  | 'behrmann'
+  | 'ocraven'
+  | 'ort-objekt-sort'
+  | 'doppelaufgabe'
+  | 'mot'
+  | 'green-bavelier'
+  | 'bewusstsein'
+  | 'mehrspeicher'
+  | 'sperling'
+  | 'zahlenspanne'
+  | 'chase-simon'
+  | 'serielle-position'
+  | 'wiederholung'
+  | 'verarbeitungstiefe'
+  | 'speicher-sort';
 
 export type Tone = 'merke' | 'ergaenzung' | 'notiz' | 'achtung' | 'beispiel' | 'pruefung';
 

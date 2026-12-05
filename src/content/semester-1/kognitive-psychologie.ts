@@ -3,9 +3,10 @@ import { chapters } from '../../features/kognitiv/content';
 import { quiz } from '../../features/kognitiv/content/quiz';
 
 /**
- * Kognitive Psychologie (HS 2026, Vorlesungen 1–4 inkl. Aufmerksamkeit Teil 2).
+ * Kognitive Psychologie (HS 2026: Einführung, Wahrnehmung, Vorstellungen, Aufmerksamkeit Teil 1–4, Gedächtnis Teil 1).
  * Die Inhalte und die Darstellung liegen in src/features/kognitiv/ (eigene Lernumgebung).
- * Quellen: Kognitive_Psychologie_Gesamt_Zusammenfassung.pdf, Kognition_Aufmerksamkeit-Teil2_Zusammenfassung.pdf
+ * Quellen: Kognitive_Psychologie_Gesamt_Zusammenfassung.pdf, Kognition_Aufmerksamkeit-Teil2_Zusammenfassung.pdf,
+ *          KogPsy_Aufmerksamkeit-Teil3/-Teil4_Zusammenfassung.pdf, KogPsy_Gedaechtnis-Teil1_Zusammenfassung.pdf
  *
  * `sections` dient hier nur der Fortschrittsanzeige auf der Startseite (ein Eintrag pro Kapitel).
  * `quiz` enthält nur die A-Typ-Fragen (die Standardansicht kennt kein Kprim); die eigene Lernumgebung nutzt alle.
