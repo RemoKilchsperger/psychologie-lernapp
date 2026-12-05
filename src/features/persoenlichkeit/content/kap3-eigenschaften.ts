@@ -6,7 +6,8 @@ export const kap3: Chapter = {
   short: 'Eigenschaftstheorien',
   title: 'Eigenschaftstheorien und Gesamtsysteme',
   date: '14.10.2026',
-  pages: 'S. 58–71',
+  pages: 'Foliensatz 03 · 62 Folien · OneNote S. 58–71',
+  lit: 'Rammsayer & Weber (2016), Kap. 12 (Faktorenanalyse: Kap. 11, S. 202–203)',
   color: '#7c3aed',
   kern: [
     'Zwei Ebenen: oben latente **Eigenschaften/Traits/Faktoren/Superfaktoren**, unten beobachtbare **Items, Verhaltensweisen, Symptome**. Eigenschaften zeigen **Stabilität** (über Zeit) und **Konsistenz** (über Situationen). (S. 58)',
@@ -149,7 +150,7 @@ export const kap3: Chapter = {
           t: 'callout',
           tone: 'pruefung',
           title: 'Prüfungshinweis (S. 64, Notiz)',
-          text: 'Begriffe den Big Five **zuordnen** und die Faktoren **erklären** können. → Übe mit dem Facetten-Trainer.',
+          text: 'Begriffe den Big Five **zuordnen** und die Faktoren **erklären** können; Facetten dem richtigen Faktor zuordnen. Typische Fallen: **Impulsivität und Depression = N**; **Gefühle und Handlungen = O**; **Kompetenz und Besonnenheit = C**; **Durchsetzungsfähigkeit = E**; **Bescheidenheit und Freimütigkeit = A**. → Übe mit dem Facetten-Trainer.',
         },
         { t: 'widget', w: 'bigfive-facetten' },
         {
@@ -174,8 +175,8 @@ export const kap3: Chapter = {
         {
           t: 'callout',
           tone: 'beispiel',
-          title: 'Beispiel Schweiz',
-          text: 'Regionale Unterschiede der Big Five zwischen Kantonen; die Passung Person–Region (**person-environment fit**) hängt mit Wohlbefinden zusammen. (S. 65)',
+          title: 'Beispiel Schweiz – nicht prüfungsrelevant',
+          text: 'Psychologische Geografie: regionale Unterschiede der Big Five zwischen Kantonen; die Passung Person–Region (**person-environment fit**) hängt mit Wohlbefinden zusammen. Laut Folien **nicht prüfungsrelevant**. (S. 65; F. 35–37)',
         },
       ],
     },
@@ -197,9 +198,9 @@ export const kap3: Chapter = {
         {
           t: 'defs',
           items: [
-            { term: 'Extraversion (Eysenck)', text: 'Introversion vs. Extraversion. Traits: gesellig, lebhaft, aktiv, durchsetzungsfähig, reizsuchend, sorglos, dominant, optimistisch, abenteuerlustig. (S. 66, 70)' },
-            { term: 'Neurotizismus (Eysenck)', text: 'Emotionale Stabilität vs. Labilität. Hoch N → grösseres Risiko für Neurosen. (S. 66)' },
-            { term: 'Psychotizismus (P)', text: 'Später ergänzt: Impulskontrolle vs. Impulsivität. Hoch P → grösseres Risiko für Psychosen. **Quantitatives Kontinuum** im Normalbereich, nicht gleich Psychose. (S. 66–67)' },
+            { term: 'Extraversion (Eysenck)', text: 'Introversion vs. Extraversion. Traits (Eysenck & Eysenck 1985): gesellig, lebhaft, aktiv, bestimmt, reizsuchend, sorglos, dominant, ungestüm, kühn. (S. 66, 70; F. 45)' },
+            { term: 'Neurotizismus (Eysenck)', text: 'Emotionale Stabilität vs. Labilität. Traits: ängstlich, niedergeschlagen, Schuldgefühle, niedriges Selbstwertgefühl, angespannt, irrational, schüchtern, launisch, emotional. Hoch N → grösseres Risiko für Neurosen. (S. 66; F. 46)' },
+            { term: 'Psychotizismus (P)', text: 'Später ergänzt: Impulskontrolle vs. Impulsivität. Traits: aggressiv, gefühlskalt, egozentrisch, unpersönlich, impulsiv, uneinfühlsam, **kreativ**, hartherzig, antisozial. Hoch P → grösseres Risiko für Psychosen. **Quantitatives Kontinuum** im Normalbereich, nicht gleich Psychose. (S. 66–67; F. 47)' },
           ],
         },
         { t: 'widget', w: 'pen-hierarchie' },
@@ -213,7 +214,18 @@ export const kap3: Chapter = {
         },
         {
           t: 'p',
-          text: '**P (1952):** Test von **Kretschmers** Annahmen: kontinuierlicher Übergang Normalität–Psychose, also **quantitative, nicht qualitative** Unterschiede (Gegenbeispiel kategorial: «Mandarine vs. Apfel», entweder–oder). 1992 skizziert Eysenck die ganze P-Dimension. (S. 66–67)',
+          text: '**P (1952):** Test von **Kretschmers** Annahmen: kontinuierlicher Übergang Normalität–Psychose, also **quantitative, nicht qualitative** Unterschiede (Gegenbeispiel kategorial: «Mandarine vs. Apfel», entweder–oder; quantitativ: «kleiner vs. grosser Apfel»). 1992 skizziert Eysenck die ganze P-Dimension. (S. 66–67; F. 40–43)',
+        },
+        { t: 'figure', fig: 'p-dimension' },
+        {
+          t: 'callout',
+          tone: 'merke',
+          title: 'Die P-Dimension (F. 41–43)',
+          text: [
+            '**Low P:** altruistisch, sozialisiert, empathisch, konform.',
+            '**High P:** kriminell, impulsiv, psychopathisch, schizoid … bis schizophren; je weiter rechts, desto grösser das **Psychoserisiko** (P_A).',
+            'Achtung: «**kreativ**» gehört bei Eysenck zu **P**, nicht zu E.',
+          ],
         },
         {
           t: 'compare',
@@ -240,7 +252,9 @@ export const kap3: Chapter = {
             '**P** findet sich aufgeteilt in (niedrige) **Verträglichkeit** und **Gewissenhaftigkeit**; Costa & McCrae: P sei eine «**willkürliche Vermischung**» von V und G. (S. 69, 71)',
             '**Offenheit:** am meisten diskutiert; historisch und bei Eysenck nicht enthalten; im FFM z. T. «Culture» oder «Intellect». Eysenck: O gehört zu den **Einstellungen**; vermutlich nicht gefunden, weil seine Stichprobe aus **traumatisierten Soldaten** bestand. (S. 69, 71)',
             '**Psychoanalyse:** Freud nutzte Extraversion/Introversion/Neurose; **Jung** beschrieb E/I als **Typen**; Neurose als Extremform des Neurotizismus. (S. 71)',
-            '**Warum verschiedene Lösungen?** Unterschiedliche Stichproben, Variablenauswahl und Methoden (lexikalisch vs. Extremgruppen). (S. 69)',
+            '**Warum 3 vs. 5 Faktoren?** Weichenstellungen: **Stichprobe**, Auswahl und Ausschluss von Wörtern, **Faktorenzahl**, **Rotation**, Benennung – lexikalisch vs. Extremgruppen. Heute: Big Five + **Moralfaktor** (→ HEXACO mit Ehrlichkeit-Bescheidenheit). (S. 69; F. 52)',
+            '**Praxis:** Weil die Marker sich unterscheiden, sind **E-Werte verschiedener Tests nicht direkt vergleichbar**. (F. 53–54)',
+            '**Fazit:** Werden wir je die «Wahrheit» erfahren? – Modelle sind **Konstrukte**. (F. 62)',
           ],
         },
         {
@@ -248,7 +262,7 @@ export const kap3: Chapter = {
           items: [
             {
               term: 'Compound traits',
-              text: 'Zusammengesetzte Merkmale (Items laden auf mehreren Faktoren), praxisrelevant: z. B. **Integrität** (C, A, ES), **Kundenorientierung** (A, ES, C), **Stresstoleranz** (ES, A, C), **Managementpotenzial** (ES, EX, C); ES = emotionale Stabilität. (S. 70)',
+              text: 'Zusammengesetzte Merkmale (Items laden auf mehreren Faktoren); sie sagen **Berufsleistung besser vorher als Einzelfaktoren**: **Integrität** (C, A, ES; .41), **Kundenorientierung** (A, ES, C; .39), **Stresstoleranz** (ES, A, C; .41), **Führungs- bzw. Managementpotenzial** (ES, EX, C; .42), Drogen/Alkohol (.19); ES = emotionale Stabilität. (S. 70; F. 56)',
             },
           ],
         },

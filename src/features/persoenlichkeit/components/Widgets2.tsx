@@ -210,7 +210,7 @@ const PHASES = [
     id: 'jung',
     name: 'Junges Erwachsenenalter',
     span: 'ca. 18–30',
-    text: '**Reifung:** Reife-assoziierte Traits nehmen zu (mean-level changes) [Ergänzung] – typischerweise C, A und emotionale Stabilität. Hier gibt es auch die **meisten individuellen Abweichungen** vom Populationstrend (Schwaba & Bleidorn 2018). (S. 109–110)',
+    text: '**Reifung:** Reife-assoziierte Traits nehmen zu (mean-level changes): **+C, +A, −N** (Bleidorn 2013/2019). Hier gibt es auch die **meisten individuellen Abweichungen** vom Populationstrend (Schwaba & Bleidorn 2018). (S. 109–110; Kap. 5, F. 19, 22)',
     tr: [
       ['C', '↑'],
       ['A', '↑'],
@@ -228,7 +228,7 @@ const PHASES = [
     id: 'alt',
     name: 'Sehr hohes Alter',
     span: 'ab ca. 80',
-    text: '**Abnahme emotionaler Stabilität.** (S. 110) [Ergänzung] Die Altersgrenze ist eine grobe Orientierung.',
+    text: '**Abnahme emotionaler Stabilität** (N↑) sowie A, E und C↓ (Graham 2020; Mõttus 2012). (S. 110; Kap. 5, F. 21) [Ergänzung] Die Altersgrenze ist eine grobe Orientierung.',
     tr: [
       ['N', '↑'],
       ['A', '↓'],

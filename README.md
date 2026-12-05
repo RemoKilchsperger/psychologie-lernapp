@@ -126,23 +126,25 @@ Im Text: `(B3/F. 54)` (Blöcke 1–9 durchgehend nummeriert), `(B10/F. 4)` (ab B
 
 ## Eigene Lernumgebung: Persönlichkeitspsychologie
 
-`custom: 'persoenlichkeit'` im Fach. Quelle: `Persönlichkeitspsychologie_Semesterstoff-HS26_Zusammenfassung.pdf`
-(8 Kapitel, Abb. 6–9 als Bilder; Abb. 1–5 als interaktive Grafiken nachgebaut). Aufbau wie Entwicklungspsychologie,
-nutzt `entwicklung.css` (ew-*) plus `persoenlichkeit.css` (pk-*). Prüfung: MC im A-Typ und Kprim.
+`custom: 'persoenlichkeit'` im Fach. Quellen: `Persönlichkeitspsychologie_Alle_Themen_Zusammenfassung.pdf`
+(Gesamtzusammenfassung der 14 Foliensätze, 13 Kapitel inkl. Transferaufgaben Psychoanalyse, Behaviorismus, Methoden)
+und der frühere OneNote-Export (`Semesterstoff-HS26`). Abb. 6–26 als Bilder, die übrigen Grafiken interaktiv nachgebaut.
+Aufbau wie Entwicklungspsychologie, nutzt `entwicklung.css` (ew-*) plus `persoenlichkeit.css` (pk-*). Prüfung: MC im A-Typ und Kprim.
 
 ```
 src/features/persoenlichkeit/
   PersoenlichkeitApp.tsx     Tabs: Übersicht · Kapitel · Karteikarten · Stolperfallen · Kontrollfragen · Quiz
   model.ts                   Datenmodell (Kapitel, Blöcke inkl. Formelkarte, A-Typ- und Kprim-Fragen)
-  figures.ts + img/          Abb. 6–9 aus der Zusammenfassung
-  content/kap1…kap8-*.ts     ein Kapitel pro Vorlesung
-  content/extras.ts          Schlüsselzahlen (Übersicht), Stolperfallen, Kontrollfragen
+  figures.ts + img/          Abb. 6–26 aus den Zusammenfassungen
+  content/kap*-*.ts          ein Kapitel pro Foliensatz (Reihenfolge über `nr` und content/index.ts)
+  content/extras.ts          Schlüsselzahlen, Stolperfallen, Kontrollfragen, rote Fäden, Personen
   content/quiz.ts            MC-Fragen (A-Typ + Kprim)
   components/WidgetKit.tsx   Rahmen, Zuordnungs-Trainer, Hilfsfunktionen
   components/Widgets*.tsx    interaktive Grafiken (IQ-/Falconer-Rechner, Temperamente, FA, Plomin, Arold, Rotter …)
 ```
 
-Im Text: `(S. 13)`, `(Notiz)` = Quellenmarke (Seite im OneNote-Export), `[Ergänzung]` = gelbe Marke, `r_MZ` → Index.
+Im Text: `(F. 13)` = Folie im Foliensatz des jeweiligen Kapitels, `(S. 13)` = Seite im OneNote-Export, `(Notiz)` = Quellenmarke,
+`[Ergänzung]` = gelbe Marke, `r_MZ` → Index.
 
 ## Eigene Lernumgebung: Kognitive Psychologie
 

@@ -2,10 +2,11 @@ import type { Chapter } from '../model';
 
 export const kap7: Chapter = {
   id: 'ei',
-  nr: 7,
+  nr: 10,
   short: 'Emotionale Intelligenz',
   title: 'Emotionale Intelligenz',
-  pages: 'S. 145–191',
+  pages: 'Foliensatz 07 · 51 Folien · OneNote S. 145–191',
+  lit: 'Prüfungsrelevant: Lehrbuch Kap. 7, S. 148–150',
   color: '#dc2626',
   kern: [
     'Ausgangspunkt **Wechsler (1944):** Personen mit gleichem IQ unterscheiden sich in der Bewältigung ihrer Umwelt. Verwandtes Konstrukt: **soziale Intelligenz** (Thorndike 1920). (S. 148, 150)',
@@ -23,6 +24,14 @@ export const kap7: Chapter = {
         {
           t: 'p',
           text: 'Im Alltag werden «emotionale» und «soziale Intelligenz» oft **synonym** gebraucht; Überlappung mit **Emotionsregulation** (Gross) und **Gardners inter-/intrapersonaler Intelligenz**. (S. 149)',
+        },
+        {
+          t: 'list',
+          items: [
+            '**Einstieg – kritisches Lesen von Daten:** NZZ-Artikel zu «arbeitslosen Akademiker*innen» – absolute vs. relative Zahlen, mehr Absolvent*innen, KI, Wirtschaftslage. (F. 2–4)',
+            'Auf der **Landkarte** liegt EI zwischen Fähigkeit und Habitus – die Einordnung ist umstritten. (F. 5)',
+            '**Emotionserkennung** hängt von den Dekodierenden (States, Traits) und von der Situation (psychologisch vs. objektiv) ab. (F. 13)',
+          ],
         },
         {
           t: 'defs',
@@ -86,6 +95,12 @@ export const kap7: Chapter = {
             '**Generelle Stimmung:** Lebensfreude, Optimismus',
           ],
         },
+        { t: 'figure', fig: 'bar-on' },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          text: '**Goleman** war ursprünglich **Journalist** und gehört zu den **Mixed Models** – nicht zum Ability-Ansatz. Kritik an Mayer: Das Ability-Modell mische Fähigkeit und Temperament (Expressivität).',
+        },
         { t: 'widget', w: 'ei-konzeptionen' },
       ],
     },
@@ -123,7 +138,13 @@ export const kap7: Chapter = {
             { term: 'Expert*innenkriterium', text: 'Zustimmung von **21 Emotionsforschenden** (ISRE); nur für die **Forschung**. (S. 162–165)' },
           ],
         },
+        { t: 'figure', fig: 'msceit' },
         { t: 'widget', w: 'konsensus' },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'Das Expert*innenkriterium (21 Mitglieder der International Society for Research on Emotion) dient **nur der Forschung**. Im Anwendungskontext wird der MSCEIT nach **Konsensusnormen** ausgewertet. (F. 22–25)',
+        },
       ],
     },
     {
@@ -155,6 +176,15 @@ export const kap7: Chapter = {
             'Gute Testdefinitionen nötig.',
             'EI ist eine **breite Intelligenz** (ähnlich Cattell-Horn-Carroll-three stratum model), neben sozialer und personal intelligence.',
             'EI dient dem **hot information processing** (Informationen mit hoher persönlicher Relevanz).',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          title: 'Nur Kernaussagen (F. 42–45)',
+          text: [
+            'Carrolls **Three-Stratum-Modell** (g – breite – spezifische Fähigkeiten) und die Integration der EI (Mestre et al. 2016) werden **nur in den Kernaussagen** geprüft.',
+            '**Heisse Intelligenzen:** emotionale, **persönliche** (über Persönlichkeit nachdenken) und **soziale** Intelligenz (Beziehungen, Gruppen).',
           ],
         },
         {
@@ -199,7 +229,7 @@ export const kap7: Chapter = {
         {
           t: 'study',
           title: 'EI und Gesundheit',
-          source: 'Schutte et al. 2006 (S. 188–190)',
+          source: 'Schutte et al. 2007, 7898 Personen (S. 188–190)',
           method: 'Metaanalyse zum Zusammenhang von EI mit Gesundheit.',
           result: 'r = .29 psychische, .31 psychosomatische, .22 körperliche Gesundheit; Trait-EI stärker mit psychischer Gesundheit verbunden als Fähigkeits-EI.',
           takeaway: 'Am stärksten mit **psychosomatischer** Gesundheit (.31), am schwächsten mit körperlicher (.22).',

@@ -2,10 +2,11 @@ import type { Chapter } from '../model';
 
 export const kap6: Chapter = {
   id: 'lerntheorie',
-  nr: 6,
+  nr: 8,
   short: 'Soziale Lerntheorie',
   title: 'Soziale Lerntheorie (Rotter, Bandura)',
-  pages: 'S. 118–140',
+  pages: 'Foliensatz 06 · 27 Folien · OneNote S. 118–140',
+  lit: 'Rammsayer & Weber (2016), Kap. 5',
   color: '#0891b2',
   kern: [
     '**Kognitive Wende** (ca. 1970): Kritik am Behaviorismus, neue Ideen zum Lernen und neue Persönlichkeitskonzepte. (S. 118)',
@@ -29,6 +30,15 @@ export const kap6: Chapter = {
         {
           t: 'p',
           text: '**Radikale Form:** keine Verhaltenssteuerung durch innere Motive; alles Verhalten beruht auf **früheren Lernprozessen**; Vorhersage über frühere Erfahrungen in ähnlichen Situationen. (S. 121)',
+        },
+        {
+          t: 'list',
+          title: 'Einordnung (F. 3–6)',
+          items: [
+            'Auf der Landkarte: **Fähigkeit** (Intelligenzmodelle) vs. **Habitus** (historische Ansätze, Psychoanalyse, Behaviorismus, Eigenschaftstheorien) → neu kommt die **kognitive Wende** dazu.',
+            'Die soziale Lerntheorie baut auf **Psychoanalyse und Behaviorismus** auf und will beide überwinden.',
+            'Vertreter: **Rotter** (1916–2014), **Bandura** (1925–2021). Provokante Kritik von **Chomsky** (1988): Über Persönlichkeit lerne man mehr aus Romanen.',
+          ],
         },
         {
           t: 'defs',
@@ -80,6 +90,17 @@ export const kap6: Chapter = {
             },
           ],
         },
+        {
+          t: 'table',
+          head: ['Annas mögliche Reaktion', 'E', 'VW', 'VP'],
+          rows: [
+            ['Weglaufen', '+', '−', '−'],
+            ['Zurückschimpfen', '−', '+', '−'],
+            ['In Tränen ausbrechen', '−', '+', '−'],
+            ['**Ins Lächerliche ziehen**', '**+**', '**+**', '**+** → wahrscheinlichste Reaktion'],
+          ],
+          caption: 'Beispiel Toni & Anna (F. 17): Toni wirft Anna vor anderen vor, sie koche schlecht. Nur wo Erwartung **und** Verstärkungswert hoch sind, ist das Verhaltenspotenzial hoch.',
+        },
         { t: 'widget', w: 'rotter-vp' },
       ],
     },
@@ -113,7 +134,7 @@ export const kap6: Chapter = {
               title: 'Internal',
               sub: '«Ich habe Kontrolle»',
               bullets: [
-                'effizientere Informationsverarbeitung (besseres **intentionales und inzidentelles** Lernen)',
+                'effizientere Informationsverarbeitung (besseres **intentionales und inzidentelles** Lernen; Wolk & Ducette 1974)',
                 'höhere Lebensqualität bei chronischen Krankheiten',
                 'bessere Stressverarbeitung',
                 'hängt mit Arbeitsleistung zusammen',
@@ -204,13 +225,14 @@ export const kap6: Chapter = {
           title: 'Persönlichkeit als Moderator (S. 138–139)',
           text: [
             'Internale Kontrollüberzeugung → bessere Stressverarbeitung; external → nach negativen Lebensereignissen eher Depression/Ängstlichkeit.',
-            'Situationsfaktoren allein erklären nur **bis ca. 10 %** der negativen psychischen/physischen Zustände; der Einbezug von Persönlichkeitsmoderatoren verbessert die Vorhersage.',
+            '**Moderator** = Variable, die beeinflusst, wie stark ein Zusammenhang ausfällt.',
+            'Situationsfaktoren allein erklären nur **bis ca. 10 %** der negativen psychischen/physischen Zustände (Ozer 2003); der Einbezug von Persönlichkeitsmoderatoren verbessert die Vorhersage.',
             '**Post-traumatic growth** ist möglich.',
           ],
         },
         {
           t: 'p',
-          text: '**Weiterentwicklung:** bereichsspezifische Kontrollüberzeugungen (z. B. Diabetes, Arbeit; internal hängt mit Arbeitsleistung zusammen). (S. 139)',
+          text: '**Weiterentwicklung:** bereichsspezifische Kontrollüberzeugungen (z. B. diabetes- oder arbeitsbezogen; internal hängt mit Arbeitsleistung zusammen, Judge & Bono 2001). (S. 139; F. 26)',
         },
         {
           t: 'callout',

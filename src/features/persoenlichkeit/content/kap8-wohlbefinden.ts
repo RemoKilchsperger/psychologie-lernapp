@@ -2,15 +2,15 @@ import type { Chapter } from '../model';
 
 export const kap8: Chapter = {
   id: 'wohlbefinden',
-  nr: 8,
+  nr: 11,
   short: 'Wohlbefinden',
   title: 'Persönlichkeit und Wohlbefinden, Positive Psychologie',
   date: '09.12.2026',
-  pages: 'S. 193–220',
+  pages: 'Foliensatz 08 · 31 Folien · OneNote S. 193–220',
   color: '#65a30d',
   kern: [
     'Studierende sind belastet: rund **jede dritte Person** zeigt Depressionssymptome – fast doppelt so viele wie in der Wohnbevölkerung (BFS-Erhebung 2024). (S. 193)',
-    'Big Five und Wohlbefinden: **Neurotizismus negativ**, **Extraversion** (und Gewissenhaftigkeit) **positiv**. (S. 197–198)',
+    'Big Five und Wohlbefinden: **Neurotizismus negativ**; **Extraversion**, Verträglichkeit, Offenheit und Gewissenhaftigkeit **positiv** (F. 6; S. 197–198).',
     '**Soziodemografie** (Alter, Geschlecht, Bildung, Einkommen, Intelligenz) hängt kaum mit Glück zusammen; **Dankbarkeit, Optimismus, Arbeit, Selbstachtung** stark. (S. 198)',
     '**Top-down-Theorien** (Eigenschaften bestimmen Wohlbefinden) vs. **kompetenzorientierte Theorien** (erfolgreiche Bewältigung, Person-Umwelt-Fit). (S. 202)',
     '**PERMA** (Seligman 2011): fünf **unabhängige** Indikatoren von Wohlbefinden/Flourishing. Lebensereignisse verändern die Lebenszufriedenheit unterschiedlich nachhaltig (**Lucas 2007**). (S. 204–207)',
@@ -21,6 +21,12 @@ export const kap8: Chapter = {
       id: 'einfluss',
       title: 'Einflussfaktoren des Wohlbefindens',
       blocks: [
+        {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Einstieg: Daten kritisch lesen (F. 2–3)',
+          text: 'BFS-Daten (PHQ-9): Der Anteil Studierender mit **mittelschweren bis schweren Depressionssymptomen** ist von 2020 bis 2024 gestiegen; Frauen sind häufiger betroffen. Aber: Ein **Screening ist keine Diagnose**.',
+        },
         { t: 'figure', fig: 'bigfive-wb' },
         { t: 'widget', w: 'wb-faktoren' },
         {
@@ -43,6 +49,7 @@ export const kap8: Chapter = {
             '**Körperliche Aktivität** positiv mit **kurzfristigem** Wohlbefinden.',
             '**Lärm** beeinträchtigt Wohlbefinden.',
             '**Big Five und Träume** (Marin et al. 2026; 89 Studien): Neurotizismus ↔ Albträume; Offenheit ↔ Traumerinnerung, Lebhaftigkeit (schwach ↔ luzides Träumen); Extraversion ↔ Träume teilen.',
+            'Dass das **Wohlbefinden des eineiigen Zwillings** ein starker Prädiktor ist, spricht für einen **genetischen Anteil** am Wohlbefinden (vgl. Kapitel Anlage und Umwelt).',
           ],
         },
       ],
@@ -125,10 +132,12 @@ export const kap8: Chapter = {
         {
           t: 'callout',
           tone: 'merke',
-          title: 'Lebensereignisse (Lucas 2007)',
+          title: 'Lebensereignisse (Lucas 2007; F. 15–16)',
           text: [
-            '[Ergänzung] Nach **Heirat** kehrt die Zufriedenheit weitgehend zum Ausgangsniveau zurück; **Arbeitslosigkeit** und schwere **Behinderung** führen zu **anhaltenden Einbussen**.',
-            'Personen, die sich später **scheiden** lassen, zeigen schon um die Heirat einen anderen Verlauf als dauerhaft Verheiratete. (S. 207)',
+            '**Heirat:** kurzer Anstieg, danach Rückkehr zum Ausgangsniveau (**Adaptation**).',
+            '**Verwitwung:** starker Einbruch, langsame und **unvollständige** Erholung. **Scheidung:** Tief schon vor der Scheidung, danach leichte Erholung.',
+            '**Arbeitslosigkeit** und **Behinderung:** **keine vollständige Erholung** – die Adaptation bleibt unvollständig.',
+            'Später Geschiedene sind schon **vor der Heirat** weniger zufrieden → **Selektionseffekt**. (S. 207)',
           ],
         },
       ],
@@ -140,6 +149,15 @@ export const kap8: Chapter = {
         {
           t: 'p',
           text: 'Kontinuum von **Psychopathologie** (therapierbar) bis **Flourishing** (trainierbar); Charakterstärken als **psychologische Ressourcen**. (S. 208)',
+        },
+        {
+          t: 'steps',
+          items: [
+            { title: 'Mental Disorder', text: 'psychische Störung – therapierbar; erfassbar z. B. mit dem DAPP' },
+            { title: 'Languishing', text: '«Dahinwelken»: keine Störung, aber kaum Wohlbefinden' },
+            { title: 'Moderate', text: 'mittleres psychisches Wohlbefinden' },
+            { title: 'Flourishing', text: 'Aufblühen – Stärken sind trainierbar (VIA-IS). Die Positive Psychologie **ergänzt** die klinische Psychologie. (F. 17)' },
+          ],
         },
         { t: 'widget', w: 'via' },
         {
@@ -156,8 +174,26 @@ export const kap8: Chapter = {
           caption: 'Tab. 9: Tugenden und Stärken (VIA-Klassifikation, Peterson & Seligman 2004; S. 209). Schweiz: Neugier und Fairness hoch, Religiosität gering ausgeprägt (S. 210).',
         },
         {
+          t: 'callout',
+          tone: 'merke',
+          title: '«Herzensstärken» (Ruch et al. 2010; N = 15 588; F. 20–24)',
+          text: [
+            'Am stärksten mit **Lebenszufriedenheit** hängen zusammen: **Hoffnung** (ca. .55), **Enthusiasmus** (zest), **Bindungsfähigkeit** (love), **Neugier** (curiosity) und **Dankbarkeit** (gratitude).',
+            'Kaum Zusammenhang: **Bescheidenheit** (ca. 0).',
+            'Zuordnung beachten: Humor gehört zur Tugend **Transzendenz**, Enthusiasmus zu **Mut**, Vorsicht zu **Mässigung**.',
+          ],
+        },
+        {
           t: 'defs',
           items: [
+            {
+              term: 'Herzensstärken',
+              text: 'Die Charakterstärken mit dem stärksten Zusammenhang zur Lebenszufriedenheit: **Hoffnung** (ca. .55), **Enthusiasmus**, **Bindungsfähigkeit**, **Neugier**, **Dankbarkeit** (Ruch et al. 2010). Bescheidenheit hängt kaum zusammen. (F. 20–24)',
+            },
+            {
+              term: 'Languishing',
+              text: '«Dahinwelken»: Zustand ohne psychische Störung, aber mit geringem Wohlbefinden; liegt auf dem Kontinuum zwischen Mental Disorder und Moderate/Flourishing. (F. 17)',
+            },
             {
               term: 'VIA-Klassifikation',
               text: '«Values in Action» (Peterson & Seligman 2004): **24 Charakterstärken** in **6 Tugenden** (Weisheit und Wissen, Mut, Menschlichkeit, Gerechtigkeit, Mässigung, Transzendenz). Erfassung z. B. mit dem VIA-IS. (S. 209)',

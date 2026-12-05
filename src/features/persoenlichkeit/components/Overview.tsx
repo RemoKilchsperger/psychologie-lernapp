@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ChapterId } from '../model';
 import { EXAM_INFO, chapterById, chapters, glossary } from '../content';
-import { keyNumbers } from '../content/extras';
+import { crossLinks, keyNumbers, people } from '../content/extras';
 import { quiz } from '../content/quiz';
 import { useProgress } from '../../../lib/progress';
 import { qFlag } from './QuizView';
@@ -19,6 +19,9 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
   const correct = quiz.filter((q) => progress.flags[qFlag(q.id)] === 'ok').length;
   const known = glossary.filter((g) => progress.flags[`pers:fc:${g.term}`] === 'known').length;
   const kprim = quiz.filter((q) => q.kind === 'kprim').length;
+  const [hidePeople, setHidePeople] = useState(false);
+  const [peek, setPeek] = useState<Record<string, boolean>>({});
+  const sortedNumbers = keyNumbers.map((n, i) => ({ n, i })).sort((a, b) => chapterById[a.n.ch].nr - chapterById[b.n.ch].nr || a.i - b.i);
 
   return (
     <div className="ew-overview">
@@ -72,7 +75,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
       </section>
 
       <section>
-        <h3 className="ew-h">Die acht Kapitel</h3>
+        <h3 className="ew-h">Die {chapters.length} Kapitel</h3>
         <div className="ew-chgrid">
           {chapters.map((c) => {
             const qs = quiz.filter((q) => q.ch === c.id);
@@ -98,7 +101,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
                 </ul>
                 <div className="ew-chcard-foot">
                   <span className="ew-mini-bar">
-                    <span className="ok" style={{ width: `${(ok / qs.length) * 100}%` }} />
+                    <span className="ok" style={{ width: `${qs.length ? (ok / qs.length) * 100 : 0}%` }} />
                   </span>
                   <span className="muted small">
                     Quiz {ok}/{qs.length}
@@ -138,7 +141,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
           Übungsmodus (Werte verdecken)
         </label>
         <div className="pk-numbers">
-          {keyNumbers.map((n, i) => {
+          {sortedNumbers.map(({ n, i }) => {
             if (filter && n.ch !== filter) return null;
             const open = !hide || shown[i];
             return (
@@ -151,7 +154,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
                   </button>
                 )}
                 <span className="pk-number-text">
-                  {n.text} <span className="ew-src">S. {n.src.replace(/^S\.\s*/, '')}</span>
+                  {n.text} <span className="ew-src">{n.src}</span>
                 </span>
                 <button className="ew-dotbtn" title={`Zu Kapitel ${chapterById[n.ch].nr}: ${chapterById[n.ch].short}`} onClick={() => onOpen(n.ch)}>
                   <span className="ew-dot" />
@@ -159,6 +162,36 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section>
+        <h3 className="ew-h">Rote Fäden zwischen den Themen</h3>
+        <p className="muted small">Diese Verbindungen werden in MC-Fragen gerne kombiniert. (Gesamtzusammenfassung, Querverbindungen)</p>
+        <dl className="pk-links">
+          {crossLinks.map((l) => (
+            <div key={l.topic}>
+              <dt>{l.topic}</dt>
+              <dd>
+                <Rich text={l.text} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section>
+        <h3 className="ew-h">Personen, die man zuordnen können sollte</h3>
+        <label className="ew-check" style={{ margin: '0 0 10px' }}>
+          <input type="checkbox" checked={hidePeople} onChange={(e) => setHidePeople(e.target.checked)} /> Übungsmodus (Zuordnung verdecken – Karte antippen)
+        </label>
+        <div className="pk-people">
+          {people.map((p) => (
+            <button key={p.name} className="pk-person" onClick={() => setPeek((o) => ({ ...o, [p.name]: !o[p.name] }))}>
+              <strong>{p.name}</strong>
+              <span>{!hidePeople || peek[p.name] ? p.what : '?'}</span>
+            </button>
+          ))}
         </div>
       </section>
     </div>
