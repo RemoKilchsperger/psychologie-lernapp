@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { srsEntry, useProgress } from '../lib/progress';
 import { cardKey, chapterMap, type Deck, type DeckCard } from './types';
 import { dueLabel, isDue, shuffle, status, today, type SrsEntry } from './srs';
@@ -13,6 +13,7 @@ const NEW_PER_ROUND = 15;
 /**
  * Karteikarten eines Lernmoduls mit Lernkartei (Leitner): «Fällig & neu» zeigt die heute fälligen
  * Karten plus einige neue. Tastatur: Leertaste = umdrehen, 1 = nochmals, 2 = gewusst, ←/→ = blättern.
+ * Wischen: Karte nach rechts = gewusst, nach links = nochmals.
  */
 export function Flashcards({ deck }: { deck: Deck }) {
   const { progress, review } = useProgress();
@@ -231,6 +232,7 @@ export function FlashcardFace({
   onNav?: (d: number) => void;
 }) {
   const ch = deck.chapters.find((c) => c.id === card.ch);
+  const swipe = useSwipe(card.term, onRate);
   return (
     <div className="ew-fc-wrap">
       <div className="muted small lr-fc-meta">
@@ -240,7 +242,20 @@ export function FlashcardFace({
           <BoxDots entry={entry} /> {entry ? `Fach ${entry.box} · ${dueLabel(entry)}` : 'neue Karte'}
         </span>
       </div>
-      <button className={'ew-fc' + (flipped ? ' flipped' : '')} style={{ ['--ch' as string]: ch?.color }} onClick={onFlip}>
+      <button
+        className={'ew-fc lr-swipe' + (flipped ? ' flipped' : '') + (swipe.dragging ? ' dragging' : '')}
+        style={{ ['--ch' as string]: ch?.color, transform: swipe.dx ? `translateX(${swipe.dx}px) rotate(${swipe.dx / 25}deg)` : undefined }}
+        onClick={() => {
+          if (!swipe.consumeClick()) onFlip();
+        }}
+        {...swipe.handlers}
+      >
+        <span className="lr-swipe-tag known" style={{ opacity: Math.max(0, Math.min(1, swipe.dx / SWIPE_AT)) }} aria-hidden>
+          Gewusst ✓
+        </span>
+        <span className="lr-swipe-tag again" style={{ opacity: Math.max(0, Math.min(1, -swipe.dx / SWIPE_AT)) }} aria-hidden>
+          ↺ Nochmals
+        </span>
         {!flipped ? (
           <>
             <span className="ew-fc-term">{card.term}</span>
@@ -273,7 +288,84 @@ export function FlashcardFace({
           </button>
         )}
       </div>
-      {!flipped && <p className="muted small">Bewerten geht nach dem Umdrehen.</p>}
+      <p className="muted small">Karte wischen: nach rechts = gewusst, nach links = nochmals.</p>
     </div>
   );
+}
+
+/** Ab so vielen Pixeln seitlich zählt das Wischen als Bewertung */
+const SWIPE_AT = 90;
+
+/**
+ * Wischen einer Karteikarte mit Finger oder Maus: rechts = gewusst, links = nochmals.
+ * Kurzes Tippen dreht die Karte weiterhin um; senkrechtes Wischen scrollt die Seite.
+ */
+function useSwipe(cardId: string, onRate: (ok: boolean) => void) {
+  const [dx, setDx] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const moved = useRef(false);
+  const leaving = useRef(false);
+
+  // Neue Karte: wieder in die Mitte
+  useEffect(() => {
+    setDx(0);
+    setDragging(false);
+    leaving.current = false;
+  }, [cardId]);
+
+  const end = (e: RPointerEvent<HTMLElement>) => {
+    const s = start.current;
+    if (!s || s.id !== e.pointerId) return;
+    start.current = null;
+    setDragging(false);
+    if (Math.abs(dx) >= SWIPE_AT && !leaving.current) {
+      const ok = dx > 0;
+      leaving.current = true;
+      setDx((ok ? 1 : -1) * window.innerWidth);
+      window.setTimeout(() => onRate(ok), 180);
+    } else {
+      setDx(0);
+    }
+  };
+
+  const handlers = {
+    onPointerDown: (e: RPointerEvent<HTMLElement>) => {
+      if (leaving.current || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      moved.current = false;
+    },
+    onPointerMove: (e: RPointerEvent<HTMLElement>) => {
+      const s = start.current;
+      if (!s || s.id !== e.pointerId) return;
+      const x = e.clientX - s.x;
+      const y = e.clientY - s.y;
+      if (!moved.current) {
+        if (Math.abs(x) < 8 || Math.abs(x) < Math.abs(y)) {
+          if (Math.abs(y) > 12) start.current = null; // senkrecht: Seite scrollt
+          return;
+        }
+        moved.current = true;
+        setDragging(true);
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      setDx(x);
+    },
+    onPointerUp: end,
+    onPointerCancel: (e: RPointerEvent<HTMLElement>) => {
+      if (start.current?.id !== e.pointerId) return;
+      start.current = null;
+      setDragging(false);
+      setDx(0);
+    },
+  };
+
+  /** true, wenn der Klick zu einer Wischbewegung gehörte und nicht umdrehen soll */
+  const consumeClick = () => {
+    const m = moved.current;
+    moved.current = false;
+    return m;
+  };
+
+  return { dx, dragging, handlers, consumeClick };
 }

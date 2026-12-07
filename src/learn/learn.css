@@ -105,3 +105,17 @@
   .lr-history-row { grid-template-columns: 1fr auto; }
   .lr-history-row .ew-mini-bar { grid-column: 1 / -1; order: 3; }
 }
+
+/* Karteikarte wischen: rechts = gewusst, links = nochmals */
+.lr-swipe {
+  position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform 0.2s ease-out;
+}
+.lr-swipe.dragging { transition: none; cursor: grabbing; }
+.ew-fc-wrap:has(.lr-swipe) { overflow-x: clip; }
+.lr-swipe-tag {
+  position: absolute; top: 12px; font-weight: 700; font-size: 0.95rem; padding: 4px 10px; border-radius: 8px;
+  border: 2px solid; pointer-events: none; opacity: 0; background: var(--surface);
+}
+.lr-swipe-tag.known { left: 12px; color: var(--ok); transform: rotate(-8deg); }
+.lr-swipe-tag.again { right: 12px; color: #d97706; transform: rotate(8deg); }
