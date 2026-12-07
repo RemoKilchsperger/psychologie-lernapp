@@ -1,6 +1,6 @@
 /* ───────── Vorlesen in den Lernumgebungen ───────── */
 .vl-bar {
-  position: sticky; top: 64px; z-index: 6; margin: 0 0 16px;
+  margin: 0 0 16px; /* bleibt oben im Kapitel, scrollt nicht mit */
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px;
 }
 .vl-bar.active { box-shadow: 0 6px 24px rgb(0 0 0 / 0.1); border-color: color-mix(in srgb, var(--ch, var(--accent)) 45%, var(--border)); }
