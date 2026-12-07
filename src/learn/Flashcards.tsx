@@ -17,7 +17,9 @@ const NEW_PER_ROUND = 15;
 export function Flashcards({ deck }: { deck: Deck }) {
   const { progress, review } = useProgress();
   const chById = useMemo(() => chapterMap(deck), [deck]);
-  const [ch, setCh] = useState<string>('alle');
+  // Gewählte Themen; leer = alle. Mehrere Themen werden zu einem Stapel zusammengelegt.
+  const [chs, setChs] = useState<string[]>([]);
+  const [mix, setMix] = useState(true);
   const [mode, setMode] = useState<Mode>('faellig');
   const [view, setView] = useState<'karten' | 'liste'>('karten');
   const [search, setSearch] = useState('');
@@ -26,7 +28,8 @@ export function Flashcards({ deck }: { deck: Deck }) {
   const [round, setRound] = useState(0);
 
   const entry = (c: DeckCard) => srsEntry(progress, cardKey(deck, c.term));
-  const inChapter = deck.cards.filter((c) => ch === 'alle' || c.ch === ch);
+  const inChapter = deck.cards.filter((c) => chs.length === 0 || chs.includes(c.ch));
+  const order = <T,>(arr: T[]) => (mix ? shuffle(arr) : arr);
 
   // Stapel einmal pro Auswahl berechnen: Bewerten soll ihn nicht sofort umsortieren
   const cards = useMemo(() => {
@@ -35,13 +38,14 @@ export function Flashcards({ deck }: { deck: Deck }) {
       const s = search.trim().toLowerCase();
       return inChapter.filter((c) => !s || c.term.toLowerCase().includes(s) || deck.plain(c.text).toLowerCase().includes(s));
     }
-    if (mode === 'alle') return inChapter;
-    if (mode === 'unsicher') return inChapter.filter((c) => status(entry(c)) !== 'sicher');
+    if (mode === 'alle') return order(inChapter);
+    if (mode === 'unsicher') return order(inChapter.filter((c) => status(entry(c)) !== 'sicher'));
     const due = inChapter.filter((c) => isDue(entry(c), day));
-    const fresh = inChapter.filter((c) => !entry(c)).slice(0, NEW_PER_ROUND);
-    return [...shuffle(due), ...fresh];
+    // Beim Mischen kommen die neuen Karten aus allen gewählten Themen, nicht nur aus dem ersten
+    const fresh = order(inChapter.filter((c) => !entry(c))).slice(0, NEW_PER_ROUND);
+    return mix ? shuffle([...due, ...fresh]) : [...shuffle(due), ...fresh];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck, ch, mode, view, search, round]);
+  }, [deck, chs, mode, view, search, round, mix]);
 
   const counts = useMemo(() => {
     const day = today();
@@ -53,7 +57,7 @@ export function Flashcards({ deck }: { deck: Deck }) {
     }
     return c;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck, ch, progress.srs, progress.flags]);
+  }, [deck, chs, progress.srs, progress.flags]);
 
   const card = cards.length ? cards[Math.min(i, cards.length - 1)] : undefined;
   const finished = mode === 'faellig' && view === 'karten' && i >= cards.length && cards.length > 0;
@@ -102,7 +106,12 @@ export function Flashcards({ deck }: { deck: Deck }) {
         {deck.cards.length} Fachbegriffe · Lernkartei mit 5 Fächern: Gewusste Karten kommen nach 1, 3, 7, 16 und 35 Tagen wieder, nicht gewusste sofort.
       </p>
       <SrsBar counts={counts} />
-      <ChapterFilter chapters={deck.chapters} value={ch} onChange={(v) => restart(() => setCh(v))} />
+      <ChapterFilter chapters={deck.chapters} value={chs} onChange={(v) => restart(() => setChs(v))} />
+      <p className="muted small">
+        {chs.length === 0
+          ? 'Tipp: Mehrere Themen anklicken, um sie zusammen abzufragen.'
+          : `${chs.length} ${chs.length === 1 ? 'Thema' : 'Themen'} gewählt · ${inChapter.length} Karten`}
+      </p>
       <div className="ew-toolbar">
         <div className="ew-seg">
           <button className={view === 'karten' ? 'on' : ''} onClick={() => restart(() => setView('karten'))}>
@@ -125,6 +134,16 @@ export function Flashcards({ deck }: { deck: Deck }) {
                 {l}
               </button>
             ))}
+          </div>
+        ) : null}
+        {view === 'karten' ? (
+          <div className="ew-seg" role="radiogroup" aria-label="Reihenfolge">
+            <button role="radio" aria-checked={mix} className={mix ? 'on' : ''} onClick={() => restart(() => setMix(true))}>
+              Gemischt
+            </button>
+            <button role="radio" aria-checked={!mix} className={!mix ? 'on' : ''} onClick={() => restart(() => setMix(false))}>
+              Nach Thema
+            </button>
           </div>
         ) : (
           <input type="search" className="ew-search" placeholder="Begriff suchen …" value={search} onChange={(e) => setSearch(e.target.value)} />
