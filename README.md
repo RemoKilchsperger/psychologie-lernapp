@@ -10,6 +10,21 @@ npm run dev      # Entwicklungsserver, http://localhost:5173
 npm run build    # Produktions-Build nach dist/
 ```
 
+## Als App installieren (ohne Server)
+
+Bei jedem Push auf `main` baut GitHub Actions die App und veröffentlicht sie auf GitHub Pages:
+https://remokilchsperger.github.io/psychologie-lernapp/
+
+Die App ist eine PWA (`vite-plugin-pwa`): Beim ersten Öffnen werden alle Inhalte inkl. Abbildungen
+im Gerät gespeichert, danach läuft sie auch offline. Neue Versionen werden beim nächsten Öffnen mit
+Internet automatisch geladen.
+
+- **Laptop (Edge/Chrome):** Seite öffnen → in der Adressleiste auf «App installieren» klicken.
+- **Android (Chrome):** Menü ⋮ → «App installieren».
+- **iPhone (Safari):** Teilen → «Zum Home-Bildschirm».
+
+Der Lernfortschritt bleibt pro Gerät und Browser gespeichert (nicht zwischen Geräten synchronisiert).
+
 ## Struktur
 
 ```
