@@ -40,17 +40,25 @@ export function BoxDots({ entry }: { entry: SrsEntry | undefined }) {
   );
 }
 
-export function ChapterFilter({ chapters, value, onChange }: { chapters: DeckChapter[]; value: string; onChange: (v: string) => void }) {
+/**
+ * Themenwahl als Chips. Mehrfachauswahl: Ein Klick nimmt ein Thema dazu oder wieder weg,
+ * eine leere Auswahl bedeutet «Alle».
+ */
+export function ChapterFilter({ chapters, value, onChange }: { chapters: DeckChapter[]; value: string[]; onChange: (v: string[]) => void }) {
+  const toggle = (id: string) => onChange(value.includes(id) ? value.filter((x) => x !== id) : [...value, id]);
   return (
-    <div className="ew-chiprow ew-filter">
-      <button className={'ew-chipbtn' + (value === 'alle' ? ' on' : '')} onClick={() => onChange('alle')}>
+    <div className="ew-chiprow ew-filter" role="group" aria-label="Themen auswählen (mehrere möglich)">
+      <button className={'ew-chipbtn' + (value.length === 0 ? ' on' : '')} aria-pressed={value.length === 0} onClick={() => onChange([])}>
         Alle
       </button>
-      {chapters.map((c) => (
-        <button key={c.id} className={'ew-chipbtn' + (value === c.id ? ' on' : '')} style={{ ['--ch' as string]: c.color }} onClick={() => onChange(c.id)}>
-          <span className="ew-dot" /> {c.nr} {c.short}
-        </button>
-      ))}
+      {chapters.map((c) => {
+        const on = value.includes(c.id);
+        return (
+          <button key={c.id} className={'ew-chipbtn' + (on ? ' on' : '')} aria-pressed={on} style={{ ['--ch' as string]: c.color }} onClick={() => toggle(c.id)}>
+            <span className="ew-dot" /> {c.nr} {c.short}
+          </button>
+        );
+      })}
     </div>
   );
 }
