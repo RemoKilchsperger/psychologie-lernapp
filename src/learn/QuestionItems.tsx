@@ -1,5 +1,18 @@
 import { useState, type ComponentType } from 'react';
-import { isKprim, kprimScore, type DeckChapter, type KprimQuestion, type MCQuestion, type QuizQuestion } from './types';
+import {
+  fmtNum,
+  isKprim,
+  isNum,
+  kprimScore,
+  numCorrect,
+  parseNum,
+  typeLabel,
+  type DeckChapter,
+  type KprimQuestion,
+  type MCQuestion,
+  type NumQuestion,
+  type QuizQuestion,
+} from './types';
 import { shuffle } from './srs';
 
 type RichC = ComponentType<{ text: string }>;
@@ -8,6 +21,7 @@ const LETTERS = 'ABCDEFG';
 
 /** Antwortoptionen bzw. Kprim-Aussagen mischen, damit die Position nichts verrät */
 export function prepareQuestion(q: QuizQuestion): QuizQuestion {
+  if (isNum(q)) return q;
   if (isKprim(q)) return { ...q, statements: shuffle(q.statements) };
   const opts = shuffle(q.options.map((text, i) => ({ text, ok: i === q.correct })));
   return { ...q, options: opts.map((o) => o.text), correct: opts.findIndex((o) => o.ok) };
@@ -15,6 +29,7 @@ export function prepareQuestion(q: QuizQuestion): QuizQuestion {
 
 /** Frage mit sofortiger Rückmeldung (Quiz, «Heute lernen») */
 export function QuestionItem({ q, Rich, answered, onSubmit }: { q: QuizQuestion; Rich: RichC; answered: boolean; onSubmit: (pts: number) => void }) {
+  if (isNum(q)) return <NumItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />;
   return isKprim(q) ? (
     <KprimItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />
   ) : (
@@ -71,6 +86,100 @@ function KprimItem({ q, Rich, answered, onSubmit }: { q: KprimQuestion; Rich: Ri
       ) : (
         <div className="feedback">
           <strong>{nOk === 4 ? 'Alles richtig – 1 Punkt!' : nOk === 3 ? '3 von 4 richtig – ½ Punkt.' : `${nOk} von 4 richtig – 0 Punkte.`}</strong>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Datentabelle einer Rechenaufgabe */
+export function NumData({ q }: { q: NumQuestion }) {
+  if (!q.table) return null;
+  return (
+    <div className="ew-table-scroll lr-numdata">
+      <table>
+        <thead>
+          <tr>
+            {q.table.head.map((h, i) => (
+              <th key={i}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {q.table.rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, j) => (
+                <td key={j}>{typeof c === 'number' ? fmtNum(c) : c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Eingabefeld für eine Zahl (Quiz und Prüfung) */
+export function NumInput({ q, value, onChange, onEnter, disabled }: { q: NumQuestion; value: string; onChange: (v: string) => void; onEnter?: () => void; disabled?: boolean }) {
+  const invalid = value.trim() !== '' && parseNum(value) === null;
+  return (
+    <>
+      <NumData q={q} />
+      <div className="lr-num">
+        <input
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          className={'lr-num-input' + (invalid ? ' invalid' : '')}
+          value={value}
+          disabled={disabled}
+          placeholder="Ergebnis"
+          aria-label="Ergebnis"
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && onEnter?.()}
+        />
+        {q.unit && <span className="lr-num-unit">{q.unit}</span>}
+      </div>
+      <p className="muted small">{invalid ? 'Bitte nur eine Zahl eingeben (Komma oder Punkt).' : `Runde sinnvoll; akzeptiert wird ± ${fmtNum(q.tol)}.`}</p>
+    </>
+  );
+}
+
+/** Lösungsweg einer Rechenaufgabe */
+export function NumSteps({ q, Rich }: { q: NumQuestion; Rich: RichC }) {
+  return (
+    <>
+      <ol className="lr-steps">
+        {q.steps.map((s, i) => (
+          <li key={i}>
+            <Rich text={s} />
+          </li>
+        ))}
+      </ol>
+      {q.why && (
+        <p className="small">
+          <Rich text={q.why} />
+        </p>
+      )}
+    </>
+  );
+}
+
+function NumItem({ q, Rich, answered, onSubmit }: { q: NumQuestion; Rich: RichC; answered: boolean; onSubmit: (pts: number) => void }) {
+  const [val, setVal] = useState('');
+  const ok = numCorrect(q, val);
+  const check = () => parseNum(val) !== null && !answered && onSubmit(ok ? 1 : 0);
+  return (
+    <>
+      <NumInput q={q} value={val} onChange={setVal} onEnter={check} disabled={answered} />
+      {!answered ? (
+        <button className="btn lr-mt" disabled={parseNum(val) === null} onClick={check}>
+          Antwort prüfen
+        </button>
+      ) : (
+        <div className="feedback">
+          <strong>{ok ? 'Richtig!' : `Leider falsch – richtig ist ${fmtNum(q.answer)}${q.unit ? ' ' + q.unit : ''}.`}</strong>
+          <NumSteps q={q} Rich={Rich} />
         </div>
       )}
     </>
@@ -153,7 +262,7 @@ export function SolutionItem({
   q: QuizQuestion;
   ch?: DeckChapter;
   Rich: RichC;
-  answer?: number | null | (boolean | null)[];
+  answer?: number | string | null | (boolean | null)[];
   points?: number;
 }) {
   return (
@@ -164,13 +273,23 @@ export function SolutionItem({
             {ch.short}
           </span>
         )}
-        <span className="ew-chip">{isKprim(q) ? 'Kprim' : 'A-Typ'}</span>
+        <span className="ew-chip">{typeLabel(q)}</span>
         {points !== undefined && <span className={'lr-pts' + (points === 1 ? ' ok' : points > 0 ? ' half' : ' bad')}>{points.toLocaleString('de-CH')} P.</span>}
       </div>
       <p>
         <strong>{q.q}</strong>
       </p>
-      {isKprim(q) ? (
+      {isNum(q) ? (
+        <div className="small lr-sol">
+          <NumData q={q} />
+          {typeof answer === 'string' && !numCorrect(q, answer) && <p className="bad">✗ Deine Antwort: {answer.trim() || 'nicht beantwortet'}</p>}
+          <p className="ok">
+            ✓ {fmtNum(q.answer)}
+            {q.unit ? ' ' + q.unit : ''}
+          </p>
+          <NumSteps q={q} Rich={Rich} />
+        </div>
+      ) : isKprim(q) ? (
         <ul className="small lr-sol">
           {q.statements.map((s, i) => {
             const mine = Array.isArray(answer) ? answer[i] : undefined;
