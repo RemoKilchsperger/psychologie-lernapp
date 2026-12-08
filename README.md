@@ -62,7 +62,7 @@ einen `block` oder mehrere `parts` (Unterteile mit je eigenem Block) sowie optio
 
 ## Karteikarten, Quiz, Prüfungssimulation und «Heute lernen»
 
-Die Lernumgebungen (Geschichte, Entwicklung, Kognitiv, Persönlichkeit, Quantitative Methoden) nutzen gemeinsame Bausteine in `src/learn/`:
+Die Lernumgebungen (Geschichte, Entwicklung, Kognitiv, Persönlichkeit, Quantitative Methoden, Grundlagen Methoden) nutzen gemeinsame Bausteine in `src/learn/`:
 
 ```
 src/learn/
@@ -206,6 +206,27 @@ src/features/quant/
 ```
 
 Im Text: `(F. 32)` = Folie, `[Ergänzung]` = gelbe Marke, `r_{xy}` → Index.
+
+## Eigene Lernumgebung: Grundlagen Methoden
+
+`custom: 'methoden'` im Fach. Quelle: `Grundlagen-Methoden-1_Gesamtfoliensatz-F2-1_Zusammenfassung.pdf` (Gesamtfoliensatz F2-1,
+278 Folien, 8 Kapitel, Abb. 1–15) und Huber (2019). Aufbau wie Kognitive Psychologie, nutzt `entwicklung.css` (ew-*),
+`persoenlichkeit.css` (pk-*) plus `methoden.css` (gm-*). Schwerpunkt Anwendung: Übungen und Prüfungsfragen sind Fallaufgaben.
+
+```
+src/features/methoden/
+  MethodenApp.tsx            Tabs: Übersicht · Kapitel · Übungen · Karteikarten · Stolperfallen · Fallanalysen · Quiz · Prüfungssimulation
+  model.ts                   Datenmodell (8 Kapitel, Blöcke inkl. `{ t: 'uebung' }`, Fallaufgaben, A-Typ- und Kprim-Fragen)
+  figures.ts + img/          Abb. 1–15 aus der Zusammenfassung
+  content/kap1-2 … kap7-8.ts Hypothesen · Variablen & Messen · Untersuchungsarten · Design · Stichproben · Faktoriell & Within · Störvariablen · Ethik
+  content/uebungen.ts        Fallaufgaben (Vignette → ein oder mehrere Analyse-Schritte, auch Mehrfachauswahl)
+  content/extras.ts          Stolperfallen, Fallanalysen (offen, mit Musterantwort)
+  content/quiz.ts            75 Prüfungsfragen (A-Typ 4 Optionen + Kprim), fast alle mit Fallbeschreibung
+  components/Uebungen.tsx    Fall-Trainer, Design-Rechner, Interaktions-Trainer (2×2-Diagramme), Randomisierungs-Simulation, Tab «Übungen»
+```
+
+Übungen erscheinen in den Kapiteln beim passenden Stoff und gesammelt im Tab «Übungen» (inkl. gemischter Fallrunde).
+Prüfungsdauer und -umfang stehen nicht in den Unterlagen → in `deck.ts` geschätzt (60 min, 30 Fragen).
 
 ## Neues Fach / Semester hinzufügen
 

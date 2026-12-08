@@ -1,0 +1,237 @@
+import type { ControlQuestion, Pitfall } from '../model';
+
+export const pitfalls: Pitfall[] = [
+  {
+    ch: 'hypothesen',
+    topic: 'Hypothese oder nicht?',
+    a: { label: 'Wissenschaftliche Hypothese', text: 'Allgemeine Wenn-Dann- oder Je-Desto-Aussage über ≥ 2 Variablen, empirisch prüfbar, falsifizierbar: «Vollmond macht aggressiv».' },
+    b: { label: 'Existenzaussage / «kann»-Satz', text: '«Es gibt Kinder, die nie weinen», «Manche …», «Zigaretten **können** zu Herzinfarkt führen» – nicht allgemein, nicht falsifizierbar bzw. kein klarer Konditionalsatz.' },
+    tipp: 'Signalwörter «es gibt», «manche», «kann» → nach den Folien **keine** wissenschaftliche Hypothese (F. 17, 19, 21).',
+  },
+  {
+    ch: 'hypothesen',
+    topic: 'Wo steht das Gleichheitszeichen?',
+    a: { label: 'H1', text: 'Postuliert den Effekt: µ1 ≠ µ2 (ungerichtet) bzw. µ1 > µ2 (gerichtet).' },
+    b: { label: 'H0', text: 'Negiert den Effekt und enthält **immer** die Gleichheit: µ1 = µ2 bzw. µ1 ≤ µ2.' },
+    tipp: 'H0 und H1 schliessen sich aus und decken zusammen **alle** Möglichkeiten ab (F. 31).',
+  },
+  {
+    ch: 'messen',
+    topic: 'Variable vs. Ausprägung',
+    a: { label: 'Variable', text: 'Abstrakter Begriff mit ≥ 2 Ausprägungen: Augenfarbe, Alter, Wettersituation.' },
+    b: { label: 'Ausprägung', text: 'Konkreter Zustand, oft ein Adjektiv: blau, 23 Jahre, «schlechtes Wetter».' },
+    tipp: 'Frage: Kann das Ding verschiedene Werte annehmen? Dann ist es die Variable (F. 41, 43).',
+  },
+  {
+    ch: 'messen',
+    topic: 'Diskret vs. stetig',
+    a: { label: 'Diskret', text: 'Abzählbar viele Ausprägungen: Anzahl Geschwister, Note in Halbnoten (11 Ausprägungen, polytom), Wahlrecht (dichotom).' },
+    b: { label: 'Stetig', text: 'Unendlich viele Werte in jedem Intervall: Zeit, Gewicht – auch wenn nur in Minuten gemessen.' },
+    tipp: 'Entscheidend ist das **Merkmal**, nicht die Messgenauigkeit (F. 56, 60).',
+  },
+  {
+    ch: 'messen',
+    topic: 'Intervall vs. Verhältnis',
+    a: { label: 'Intervall', text: 'Gleiche Abstände, willkürlicher Nullpunkt: °C, IQ. Keine Aussage «doppelt so».' },
+    b: { label: 'Verhältnis', text: 'Natürlicher Nullpunkt (0 = nichts): Länge, Gewicht, Minuten, Anzahl. «Doppelt so» ist sinnvoll.' },
+    tipp: 'Test: Bedeutet 0 «nichts vorhanden»? 0 °C bedeutet nicht «keine Temperatur», IQ 0 nicht «keine Intelligenz» (F. 101, 104).',
+  },
+  {
+    ch: 'messen',
+    topic: 'Reliabilität vs. Validität',
+    a: { label: 'Reliabilität', text: 'Genauigkeit: gleiche Bedingungen → gleicher Wert. Betrifft das **Messen**.' },
+    b: { label: 'Validität (Instrument)', text: 'Misst, was es messen soll. Betrifft das **Operationalisieren**.' },
+    tipp: 'Validität setzt Reliabilität voraus – reliabel heisst aber nicht valide (Fieberthermometer für Intelligenz) (F. 106).',
+  },
+  {
+    ch: 'messen',
+    topic: 'Moderator vs. Mediator',
+    a: { label: 'Moderator', text: 'Von aussen, unabhängig von der UV; verstärkt oder schwächt den Zusammenhang UV → AV (Lärm beim Schlafmittel).' },
+    b: { label: 'Mediator', text: 'Liegt in der Kausalkette UV → Mediator → AV und wird von der UV beeinflusst (nicht prüfungsrelevant).' },
+    tipp: 'Moderator = «wann/für wen wirkt es?», Mediator = «wie wirkt es?» [Ergänzung] (F. 67, 71).',
+  },
+  {
+    ch: 'messen',
+    topic: 'Validität eines Instruments vs. einer Studie',
+    a: { label: 'Validität des Instruments', text: 'Misst der Fragebogen wirklich Prüfungsangst? (F. 106)' },
+    b: { label: 'Interne/externe Validität der Studie', text: 'Ist der Effekt eindeutig auf die UV zurückzuführen? Lässt er sich generalisieren? (F. 131)' },
+    tipp: 'Bei «Validität» immer fragen: von einem **Messinstrument** oder von einem **Studienergebnis**?',
+  },
+  {
+    ch: 'untersuchungsarten',
+    topic: 'Quasi-Experiment vs. korrelative Studie',
+    a: { label: 'Quasi-Experiment', text: 'Die UV wird **gesetzt** (Lernprogramm für Klasse A), aber an bestehenden Gruppen, ohne Randomisierung.' },
+    b: { label: 'Korrelative Studie', text: 'Nichts wird gesetzt; beide Variablen werden nur gemessen bzw. erfragt (TV-Konsum und Aggression).' },
+    tipp: 'Frage 1: Wird die UV von der Forschung variiert? Frage 2: Werden einzelne Personen zufällig zugeteilt?',
+  },
+  {
+    ch: 'untersuchungsarten',
+    topic: 'Interne vs. externe Validität',
+    a: { label: 'Intern', text: 'Gibt es eine bessere Alternativerklärung für den Effekt? (Jahreszeit, Selektion, Versuchsleitung)' },
+    b: { label: 'Extern', text: 'Gilt das Ergebnis auch für andere Personen, Situationen, Zeitpunkte? (nur begabte 6-Jährige, Labor)' },
+    tipp: 'Intern = «stimmt der Schluss **in** dieser Studie?», extern = «gilt er auch **ausserhalb**?» (F. 131, 134).',
+  },
+  {
+    ch: 'stichproben',
+    topic: 'Zufallsauswahl vs. Zufallszuteilung',
+    a: { label: 'Zufallsauswahl', text: 'Wer kommt in die Stichprobe? → Repräsentativität → **externe** Validität.' },
+    b: { label: 'Zufallszuteilung', text: 'Wer kommt in welche Bedingung? → vergleichbare Gruppen → **interne** Validität.' },
+    tipp: 'Zwei unabhängige Schritte – eine Gelegenheitsstichprobe kann randomisiert zugeteilt werden (F. 192).',
+  },
+  {
+    ch: 'stichproben',
+    topic: 'Geschichtet vs. Klumpen vs. Quote',
+    a: { label: 'Geschichtet', text: 'In **jeder** Schicht werden einzelne Personen zufällig gezogen.' },
+    b: { label: 'Klumpen / Quote', text: 'Klumpen: **ganze Gruppen** zufällig ziehen, alle darin untersuchen. Quote: Anteile vorgegeben, aber Auswahl durch Interviewende – **nicht zufällig**.' },
+    tipp: 'Frage: Wird zufällig gezogen? Wenn ja: Personen pro Schicht (geschichtet) oder ganze Gruppen (Klumpen)? (F. 180–185)',
+  },
+  {
+    ch: 'stichproben',
+    topic: 'Gross vs. repräsentativ',
+    a: { label: 'Grosse Stichprobe', text: 'Viele Personen – aber evtl. verzerrt ausgewählt (Literary Digest 1936).' },
+    b: { label: 'Repräsentative Stichprobe', text: 'Zusammensetzung wie die Population – entsteht durch das **Auswahlverfahren**, nicht durch die Grösse.' },
+    tipp: 'Repräsentativität ≠ Stichprobengrösse (F. 173).',
+  },
+  {
+    ch: 'faktoriell',
+    topic: 'Faktoren vs. Gruppen',
+    a: { label: 'Faktoren', text: 'Anzahl **UVn**. 2 × 3 → 2 Faktoren.' },
+    b: { label: 'Gruppen/Bedingungen', text: 'Anzahl Stufen bzw. Zellen. 2 × 3 → 6 Bedingungen. Ein Zwei-Gruppen-Plan ist **einfaktoriell**.' },
+    tipp: 'Zahl der Zahlen = Faktoren, Produkt = Bedingungen (F. 205, 212).',
+  },
+  {
+    ch: 'faktoriell',
+    topic: 'Within-Subjects vs. Messwiederholung',
+    a: { label: 'Within-Subjects', text: 'Dieselbe Person erlebt **verschiedene Bedingungen** (kurze und lange Wörter).' },
+    b: { label: 'Messwiederholung', text: 'Die AV wird unter **derselben Bedingung** mehrmals gemessen (für eine reliablere Messung) – auch im Between-Design möglich.' },
+    tipp: 'Huber nennt beides zusammen; für die Prüfung gilt die Trennung der Folien (F. 217).',
+  },
+  {
+    ch: 'stoervariablen',
+    topic: 'Personengebunden vs. untersuchungsbedingt',
+    a: { label: 'Personengebunden', text: 'Merkmal der **Vpn** (Intelligenz, Motivation) → Randomisierung, Konstanthalten, Parallelisieren.' },
+    b: { label: 'Untersuchungsbedingt', text: 'Rahmenbedingungen der Durchführung (Raum, Vl, Reihenfolge, Sympathie zur Vl) → Ausschalten, Konstanthalten, Registrieren, als UV.' },
+    tipp: 'Randomisierung hilft **nur** gegen personengebundene Störvariablen (F. 232, 241).',
+  },
+  {
+    ch: 'stoervariablen',
+    topic: 'Positionseffekt vs. Carry-over-Effekt',
+    a: { label: 'Positionseffekt', text: 'Ermüdung, Übung – hängt nur von der **Stelle** in der Reihenfolge ab → Ausbalancieren hilft.' },
+    b: { label: 'Carry-over-Effekt', text: 'Bedingung A verändert **inhaltlich** das Erleben von B (oft asymmetrisch) → Ausbalancieren hilft nicht.' },
+    tipp: 'Bei Carry-over: Bedingungen umgestalten oder auf ein Between-Design wechseln (F. 238).',
+  },
+  {
+    ch: 'design',
+    topic: 'Manipulation check vs. Reliabilität der AV',
+    a: { label: 'Manipulation check', text: 'Hat die **UV-Manipulation** gewirkt? (Fühlte sich die Stressgruppe gestresst?)' },
+    b: { label: 'Reliabilität der AV', text: 'Misst das Instrument für die AV genau?' },
+    tipp: 'Manipulation check = Prüfung der UV, nicht der AV (F. 154).',
+  },
+  {
+    ch: 'ethik',
+    topic: 'Vertraulichkeit vs. Datenschutz',
+    a: { label: 'Vertraulichkeit (confidentiality)', text: 'Verschwiegenheit der Forschenden über Informationen der Teilnehmenden.' },
+    b: { label: 'Datenschutz (privacy)', text: 'Selbstbestimmung der Person über ihre Informationen, inkl. Recht auf Nichtwissen.' },
+    tipp: 'Beides führt zur Anonymität bzw. Anonymisierung (F. 268).',
+  },
+];
+
+export const controlQuestions: ControlQuestion[] = [
+  {
+    ch: ['hypothesen'],
+    q: 'Prüfen Sie «Starker Kaffeekonsum kann Schlafprobleme verursachen» an den vier Kriterien. Formulieren Sie die Aussage so um, dass sie eine gerichtete Unterschiedshypothese ist, und geben Sie H0 und H1 an.',
+    answer: [
+      'Empirisch untersuchbar ✓ (Kaffeekonsum und Schlafprobleme sind beobachtbar bzw. messbar); allgemein gültig ✓ (gilt für Personen allgemein).',
+      'Konditionalsatz ✗: «**kann**» beschreibt nur eine Möglichkeit → kein klarer Wenn-Dann-Satz (F. 19). Damit auch nicht falsifizierbar: Bleiben Schlafprobleme aus, widerspricht das «kann» nicht.',
+      'Umformulierung: «**Wenn** Personen viel Kaffee trinken, **dann** haben sie mehr Schlafprobleme als Personen, die wenig Kaffee trinken.» UV = Kaffeekonsum (viel/wenig), AV = Schlafprobleme.',
+      'H1: µviel > µwenig; H0: µviel ≤ µwenig (µ = mittlere Schlafprobleme in der Population).',
+    ],
+  },
+  {
+    ch: ['messen'],
+    q: 'Ein Forscher operationalisiert «Prüfungsangst» über die Herzrate (Schläge pro Minute). Ist die Variable latent oder manifest, welches Skalenniveau hat die Messung, und warum kann die Messung reliabel, aber nicht valide sein?',
+    answer: [
+      'Prüfungsangst ist **latent**; die Herzrate ist der **manifeste** Indikator (F. 54).',
+      'Herzrate in Schlägen/Minute: **Verhältnisskala** (natürlicher Nullpunkt, 0 Schläge = keine Herzaktivität; «doppelt so schnell» ist sinnvoll).',
+      '**Reliabel**: Das Messgerät zeigt unter gleichen Bedingungen den gleichen Wert. **Nicht valide**: Die Herzrate steigt auch bei Bewegung, Kaffee, Freude oder Aufregung – sie misst nicht spezifisch Prüfungsangst (F. 106).',
+      'Validität setzt Reliabilität voraus, aber nicht umgekehrt.',
+    ],
+  },
+  {
+    ch: ['untersuchungsarten', 'design'],
+    q: 'Eine Schule testet ein Lernprogramm: Klasse A erhält es, Klasse B nicht; danach wird die Leistung gemessen. Welche Untersuchungsart liegt vor, welche Gefährdung der internen Validität ist zentral, und wie wäre die externe Validität einzuschätzen?',
+    answer: [
+      '**Quasi-Experiment**: Die UV (Lernprogramm ja/nein) wird gesetzt, aber an bestehenden Klassen ohne Randomisierung (F. 124).',
+      'Zentrale Gefährdung: **Selektionseffekt** – die Klassen können sich schon vorher unterscheiden (Vorwissen, Lehrperson, Motivation) (F. 161). Ohne Pretest ist das nicht prüfbar; Lehrperson/Klassenklima sind zudem mit der UV konfundiert.',
+      'Externe Validität: **relativ hoch**, da natürliche Gruppen in natürlicher Umgebung (F. 137) – aber nur zwei Klassen einer Schule, also eingeschränkt auf ähnliche Schulen.',
+    ],
+  },
+  {
+    ch: ['stichproben', 'untersuchungsarten'],
+    q: 'Erklären Sie anhand eines Beispiels, warum eine Gelegenheitsstichprobe mit randomisierter Zuteilung eine hohe interne, aber eingeschränkte externe Validität hat.',
+    answer: [
+      'Beispiel: 80 Psychologie-Studierende melden sich auf einen Aufruf und werden per Los auf «Musik beim Lernen» vs. «Stille» verteilt.',
+      '**Zufallszuteilung** → Gruppen sind bezüglich personengebundener Störvariablen vergleichbar → Unterschied ist auf die UV zurückzuführen → **hohe interne** Validität.',
+      '**Keine Zufallsauswahl** (Gelegenheitsstichprobe, Selbstselektion, nur Studierende) → nicht repräsentativ → **eingeschränkte externe** Validität (F. 192, 195).',
+    ],
+  },
+  {
+    ch: ['faktoriell', 'stoervariablen'],
+    q: 'Ein 2×3-Within-Subjects-Design: Wie viele Bedingungen, Haupteffekte und Interaktionen gibt es? Welche Störvariablen drohen und wie kontrolliert man sie?',
+    answer: [
+      '2 · 3 = **6 Bedingungen**, **2 Haupteffekte** (A, B), **1 Interaktion** 1. Ordnung (A×B) (F. 212–213).',
+      'Within: Jede Person durchläuft alle 6 Bedingungen → **Positionseffekte** (Übung, Ermüdung) → **Ausbalancieren** der Reihenfolge (F. 237–238).',
+      '**Carry-over-Effekte** (eine Bedingung verändert inhaltlich die nächste) → Ausbalancieren hilft nicht → Pausen, Bedingungen umgestalten oder Between-Design (F. 238).',
+      'Personengebundene Störvariablen sind im Within-Design perfekt parallelisiert (F. 216).',
+    ],
+  },
+  {
+    ch: ['design', 'untersuchungsarten'],
+    q: 'Ein Coach misst die Zufriedenheit von 20 Mitarbeitenden vor und nach einem dreimonatigen Achtsamkeitstraining. Die Zufriedenheit steigt. Darf der Coach schliessen, dass das Training wirkt? Wie verbessern Sie das Design?',
+    answer: [
+      'Nein: **Ein-Gruppen-Pretest-Posttest-Design** (O X O) → geringe interne Validität (F. 158).',
+      'Alternativerklärungen: **externe zeitliche Einflüsse** (Lohnerhöhung, Sommer), **Reifung** (Mitarbeitende gewöhnen sich an neue Aufgaben), **experimentelle Mortalität** (Unzufriedene springen ab), Erwartungseffekte (F. 159).',
+      'Verbesserung: **Kontrollgruppe** (Warteliste oder Schein-Training), **randomisierte Zuteilung**, mind. 30 Personen pro Bedingung, Drop-outs dokumentieren (F. 151, 160–161).',
+    ],
+  },
+  {
+    ch: ['messen', 'hypothesen'],
+    q: 'Formulieren Sie zur Fragestellung «Hängt Social-Media-Nutzung mit Einsamkeit zusammen?» eine gerichtete Zusammenhangshypothese. Operationalisieren Sie beide Variablen und geben Sie das Skalenniveau an.',
+    answer: [
+      'Hypothese: «**Je mehr** Zeit Jugendliche auf Social Media verbringen, **desto** einsamer fühlen sie sich.» (gerichtet, Zusammenhang, Je-Desto).',
+      'Social-Media-Nutzung: Bildschirmzeit der Apps in Minuten pro Tag (aus den Handy-Einstellungen) → **Verhältnisskala**, stetig, manifest.',
+      'Einsamkeit (latent): Summenwert eines bewährten Einsamkeitsfragebogens (z. B. 10 Items, Likert 1–5) → in der Praxis meist als **intervallskaliert** behandelt [Ergänzung]; einzelne Likert-Items sind streng genommen ordinal.',
+      'Korrelative Studie → keine Kausalaussage (Richtung unklar: einsame Personen nutzen evtl. mehr Social Media; Drittvariablen) (F. 127).',
+    ],
+  },
+  {
+    ch: ['stoervariablen', 'design'],
+    q: 'In einer Studie testet Versuchsleiterin A alle Personen der Bedingung «Belohnung» am Morgen, Versuchsleiter B alle Personen der Bedingung «keine Belohnung» am Abend. Was ist das Problem und wie lösen Sie es?',
+    answer: [
+      'Versuchsleitung und Tageszeit **variieren systematisch mit der UV** → **Konfundierung** (F. 244). Ein Unterschied könnte auf die Vl, die Tageszeit oder die Belohnung zurückgehen.',
+      'Das sind **untersuchungsbedingte** Störvariablen → Randomisierung der Personen hilft nicht (F. 232).',
+      'Lösung: **Konstanthalten** (eine Vl, gleiche Tageszeit) oder **ausbalancieren** (beide Vl und beide Tageszeiten in beiden Bedingungen), evtl. Vl als zweite UV aufnehmen; Standardisierung und Blindversuch gegen Erwartungseffekte (F. 232–235).',
+    ],
+  },
+  {
+    ch: ['stichproben'],
+    q: 'Eine Fachhochschule will die Zufriedenheit ihrer 4000 Studierenden erheben. In den kleinen Studiengängen (je ca. 50 Studierende) sollen genug Personen für Aussagen pro Studiengang befragt werden. Welches Stichprobenverfahren empfehlen Sie?',
+    answer: [
+      '**Geschichtete Zufallsstichprobe** mit den Studiengängen als Schichten (F. 180).',
+      '**Disproportional**: In kleinen Studiengängen wird ein grösserer Anteil gezogen, damit genug Personen für Aussagen pro Studiengang vorliegen (wie die Rätoromanen-Überstichprobe, F. 180).',
+      'Für Aussagen über alle Studierenden müssen die Schichten danach gemäss ihrem Anteil gewichtet werden [Ergänzung].',
+      'Voraussetzung: vollständige Liste pro Schicht (Immatrikulationsliste) (F. 181).',
+    ],
+  },
+  {
+    ch: ['ethik'],
+    q: 'Eine Studentin will für ihre Bachelorarbeit Mitschülerinnen ihrer jüngeren Schwester (14 Jahre) zu Essstörungssymptomen befragen. Welche ethischen Punkte muss sie beachten?',
+    answer: [
+      '**Vulnerable** Teilnehmende: Minderjährige und ein sensibles Thema (psychische Beeinträchtigung) (F. 267).',
+      '**Informed consent** der Jugendlichen **und** der Erziehungsberechtigten; verständlich, mit Recht auf Ausstieg ohne Nachteil (F. 265–266).',
+      '**Freiwilligkeit**: kein sozialer Druck über die Schwester bzw. den Freundeskreis (F. 264).',
+      '**Vertraulichkeit/Anonymität**: Bekanntschaft erschwert Anonymität → Datenerhebung anonym gestalten (F. 268).',
+      '**Kein Schaden**: Fragen können belasten → Hilfsangebote nennen, Debriefing; evtl. Humanforschungsgesetz / Ethikkommission prüfen (F. 262, 271–272). SGP-Richtlinien gelten auch für Studierende (F. 274).',
+    ],
+  },
+];

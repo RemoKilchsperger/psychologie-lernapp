@@ -1,0 +1,81 @@
+/* Lernmodul Grundlagen Methoden – baut auf entwicklung.css (ew-*) und persoenlichkeit.css (pk-*) auf, eigene Klassen mit Präfix gm- */
+
+.gm { --gm-l1: #2563eb; --gm-l2: #ea580c; }
+.gm .ew-lb { border-style: dashed; border-color: color-mix(in srgb, #0ea5e9 45%, transparent); background: color-mix(in srgb, #0ea5e9 6%, var(--surface)); }
+
+/* Übungsrahmen */
+.gm-uebung { margin: 16px 0; }
+.gm-intro { margin: -4px 0 12px; font-size: 0.9rem; color: var(--muted); }
+.gm-mt { margin-top: 10px; }
+
+/* Fallaufgaben */
+.gm-case-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.gm-vignette { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ch); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+.gm-vignette p { margin: 4px 0 0; }
+.gm-vignette ul { margin: 6px 0; padding-left: 20px; }
+.gm-q { margin: 8px 0; font-weight: 600; }
+.gm-done-step { margin: 2px 0; color: var(--muted); }
+.gm-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-options.stacked { flex-direction: column; align-items: stretch; }
+.gm-options.stacked .pk-cat { text-align: left; }
+.gm .pk-cat.gm-sel { border-color: var(--ch); background: color-mix(in srgb, var(--ch) 24%, var(--surface)); }
+.gm-feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; border-left: 4px solid; }
+.gm-feedback.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+.gm-feedback.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+
+/* Design-Rechner */
+.gm-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.gm-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; position: relative; }
+.gm-field input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 100%; }
+.gm-field.ok input { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.gm-field.bad input { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--surface)); }
+.gm-sol { position: absolute; right: 10px; bottom: 7px; font-weight: 700; color: var(--ok); }
+
+/* Interaktions-Trainer */
+.gm-inter-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(180px, 1fr); gap: 14px; align-items: center; }
+@media (max-width: 640px) { .gm-inter-grid { grid-template-columns: 1fr; } }
+.gm-chart { width: 100%; max-width: 420px; background: var(--surface); border-radius: 8px; }
+.gm-axis { stroke: var(--muted); stroke-width: 1; }
+.gm-tick { font-size: 9px; fill: var(--muted); }
+.gm-l1 line, .gm-l1 circle { stroke: var(--gm-l1); fill: var(--gm-l1); stroke-width: 2.5; }
+.gm-l2 line, .gm-l2 circle { stroke: var(--gm-l2); fill: var(--gm-l2); stroke-width: 2.5; }
+.gm-l2 line { stroke-dasharray: 6 3; }
+.gm-key { display: inline-block; width: 20px; height: 4px; border-radius: 2px; vertical-align: middle; }
+.gm-key.gm-l1 { background: var(--gm-l1); }
+.gm-key.gm-l2 { background: var(--gm-l2); }
+.gm-cells { margin-top: 8px; border-collapse: collapse; }
+.gm-cells th, .gm-cells td { padding: 3px 8px; border: 1px solid var(--border); text-align: center; }
+.gm-marg { font-weight: 700; color: var(--ch); }
+.gm-yn { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.gm-yn-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gm-yn-row > span:first-child { min-width: 230px; font-size: 0.92rem; }
+.gm .ew-seg button.gm-right { outline: 2px solid var(--ok); outline-offset: -2px; }
+.gm-okmark { color: var(--ok); font-weight: 700; }
+.gm-badmark { color: var(--bad); font-weight: 700; }
+
+/* Randomisierung */
+.gm-sim-groups { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.gm-strip { width: 100%; height: 28px; background: var(--surface); border-radius: 6px; }
+.gm-pt { fill: color-mix(in srgb, var(--ch) 70%, transparent); }
+.gm-mean { stroke: var(--text); stroke-width: 0.6; }
+.gm-sim-table { margin-top: 10px; border-collapse: collapse; }
+.gm-sim-table th, .gm-sim-table td { padding: 3px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+.gm-sim-table th:first-child, .gm-sim-table td:first-child { text-align: left; }
+
+/* Tab «Übungen» */
+.gm-mix {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; font: inherit; cursor: pointer; color: var(--text);
+  padding: 12px 16px; margin: 6px 0 10px; border-radius: 12px; border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+.gm-mix span { font-size: 0.88rem; color: var(--muted); }
+.gm-ub-group { margin-top: 14px; }
+.gm-ub-group .ew-h { display: flex; align-items: center; gap: 8px; }
+.gm-ub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.gm-ub-card {
+  display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; cursor: pointer; color: var(--text);
+  padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ch) 40%, var(--border));
+  background: color-mix(in srgb, var(--ch) 5%, var(--surface));
+}
+.gm-ub-card:hover { border-color: var(--ch); }
+.gm-ub-card .ew-done { align-self: flex-start; }
