@@ -10,6 +10,7 @@ const EntwicklungApp = lazy(() => import('../features/entwicklung/EntwicklungApp
 const GeschichteApp = lazy(() => import('../features/geschichte/GeschichteApp'));
 const PersoenlichkeitApp = lazy(() => import('../features/persoenlichkeit/PersoenlichkeitApp'));
 const KognitivApp = lazy(() => import('../features/kognitiv/KognitivApp'));
+const MethodenApp = lazy(() => import('../features/methoden/MethodenApp'));
 
 type Tab = 'theorie' | 'studien' | 'quiz';
 
@@ -34,7 +35,7 @@ export default function SubjectPage() {
   const key = `${semester.slug}/${subject.slug}`;
 
   if (subject.custom) {
-    const App = { entwicklung: EntwicklungApp, geschichte: GeschichteApp, persoenlichkeit: PersoenlichkeitApp, kognitiv: KognitivApp }[subject.custom];
+    const App = { entwicklung: EntwicklungApp, geschichte: GeschichteApp, persoenlichkeit: PersoenlichkeitApp, kognitiv: KognitivApp, methoden: MethodenApp }[subject.custom];
     return (
       <div className="subject" style={{ '--accent': subject.accent } as CSSProperties}>
         <nav className="crumbs">
