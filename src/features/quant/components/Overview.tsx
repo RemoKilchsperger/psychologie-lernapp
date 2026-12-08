@@ -69,9 +69,10 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
           </li>
           <li>
             <button onClick={() => onTab('pruefung')}>
-              <strong>Prüfung simulieren</strong>
+              <strong>Probeprüfung schreiben</strong>
               <span>
-                {quiz.length} Fragen, davon {nNum} Rechenaufgaben und viele Interpretationsfragen; mit Zeitlimit und Formelsammlung wie im Open-Book-Format.
+                Aufbau wie die echte Probeprüfung: 4 Aufgaben, 33 Punkte, SPSS-Output, Lückentexte und offene Antworten – jedes Mal mit neuen Fällen. Dazu eine
+                Kurzprüfung aus {quiz.length} Einzelfragen (davon {nNum} Rechenaufgaben).
               </span>
             </button>
           </li>
@@ -116,7 +117,7 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
 
       <section>
         <h3 className="ew-h">Formelsammlung</h3>
-        <p className="muted small">Alle Formeln auf einen Blick (erweiterter Spickzettel F. 177). Dieselbe Sammlung kannst du in der Prüfungssimulation aufklappen.</p>
+        <p className="muted small">Alle Formeln auf einen Blick (erweiterter Spickzettel F. 177). Dieselbe Sammlung kannst du in der Probeprüfung aufklappen.</p>
         <Formelsammlung />
       </section>
     </div>

@@ -195,15 +195,25 @@ Prüfung: Gruppenprüfung, open book (11.01.2027) – darum liegt der Schwerpunk
 
 ```
 src/features/quant/
-  QuantApp.tsx               Tabs: Übersicht · Kapitel · Übungen · Karteikarten · Stolperfallen · Kontrollfragen · Quiz · Prüfungssimulation
+  QuantApp.tsx               Tabs: Übersicht · Kapitel · Übungen · Karteikarten · Stolperfallen · Kontrollfragen · Quiz · Probeprüfung
   stats.ts                   Statistikfunktionen (Median, Quartile, s, r, Regression, Partialkorrelation, β, Normalverteilung)
   content/kap1-3.ts, kap4-6.ts  Skalenniveaus · Lagemasse · Streuung · Korrelation · Regression · z-Werte & multiple Regression
   content/quiz.ts            81 Fragen (47 Rechenaufgaben, A-Typ-Interpretationsfragen, Kprim)
   content/generators.ts      13 Aufgabengeneratoren mit Zufallszahlen und Lösungsweg (Tab «Übungen»)
   content/extras.ts          Stolperfallen, Kontrollfragen
   components/Widgets.tsx     16 Rechner/Trainer (eigene Daten eingeben, Streudiagramm mit r live, Regression anpassen …)
-  components/Formelsammlung.tsx  Formelsammlung (Übersicht und aufklappbar in der Prüfungssimulation)
+  components/Formelsammlung.tsx  Formelsammlung (Übersicht und aufklappbar in der Probeprüfung)
+  exam/model.ts              Datenmodell der Probeprüfung (Aufgaben, Teilaufgaben, Lückentext-Segmente, SPSS-Tabellen)
+  exam/generate.ts           erzeugt Probeprüfungen im Aufbau der echten Probeprüfung (4 Aufgaben, 33 P.) mit neuen Fällen/Zahlen
+  exam/scoring.ts            Punkte: MC/Auswahl/Zahl automatisch, offene Antworten per Bewertungsraster (Selbstbewertung)
+  exam/Exhibits.tsx          SPSS-Tabellen, Ergebnistabelle, Streudiagramm
+  exam/ProbeExam.tsx         Tab «Probeprüfung»: Zeitlimit oder ohne, Zwischenstand bleibt bei Reload, Auswertung pro Aufgabe
 ```
+
+Probeprüfung (Vorlage: Probeprüfung QM I, Juni 2026): 1 Interpretation (4 MC, 4 P.) · 2 Korrelationsfall mit
+Streudiagramm und SPSS-Output (8 P.) · 3 Lückentext zu einer Ergebnistabelle (8 P.) · 4 multiple Regression mit
+SPSS-Output: Voraussetzungen, Interpretation, Gleichung, Vorhersage (13 P.). Die Dauer steht nicht in der Vorlage (90 min
+geschätzt). Ergebnisse unter `progress.exams['qm-probe']`; die Kurzprüfung aus dem Fragenpool bleibt unter `?tab=pruefung&mode=kurz`.
 
 Im Text: `(F. 32)` = Folie, `[Ergänzung]` = gelbe Marke, `r_{xy}` → Index.
 

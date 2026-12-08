@@ -8,6 +8,7 @@ import { ChapterView } from './components/ChapterView';
 import { QuizView } from './components/QuizView';
 import { ExamSim } from '../../learn/ExamSim';
 import { deck } from './deck';
+import { ProbeExam } from './exam/ProbeExam';
 import { ControlQuestions, Flashcards, Pitfalls } from './components/Study';
 import { Uebungen } from './components/Uebungen';
 import '../entwicklung/entwicklung.css';
@@ -22,7 +23,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'fallen', label: 'Stolperfallen' },
   { id: 'fragen', label: 'Kontrollfragen' },
   { id: 'quiz', label: 'Quiz' },
-  { id: 'pruefung', label: 'Prüfungssimulation' },
+  { id: 'pruefung', label: 'Probeprüfung' },
 ];
 
 /**
@@ -91,7 +92,17 @@ export default function QuantApp({ progressKey }: { progressKey: string }) {
       {tab === 'fallen' && <Pitfalls />}
       {tab === 'fragen' && <ControlQuestions />}
       {tab === 'quiz' && <QuizView onFullRun={(s) => recordQuiz(progressKey, s)} onExam={() => go('pruefung')} />}
-      {tab === 'pruefung' && <ExamSim deck={deck} onFinish={(s) => recordQuiz(progressKey, s)} />}
+      {tab === 'pruefung' &&
+        (params.get('mode') === 'kurz' ? (
+          <>
+            <button className="ew-link small" onClick={() => go('pruefung')}>
+              ← zur Probeprüfung im Prüfungsformat
+            </button>
+            <ExamSim deck={deck} onFinish={(s) => recordQuiz(progressKey, s)} />
+          </>
+        ) : (
+          <ProbeExam onQuick={() => setParams({ tab: 'pruefung', mode: 'kurz' })} />
+        ))}
     </div>
   );
 }
