@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { srsEntry, useProgress } from '../lib/progress';
-import { chapterMap, isKprim, questionKey, type Deck, type QuizQuestion } from './types';
+import { chapterMap, isA, isKprim, isNum, questionKey, typeLabel, type Deck, type QuizQuestion } from './types';
 import { isDue, shuffle, today } from './srs';
 import { prepareQuestion, QuestionItem, SolutionItem } from './QuestionItems';
 import './learn.css';
 
 type Mode = 'alle' | 'faellig' | 'neu' | 'falsch';
-type Typ = 'beide' | 'a' | 'kprim';
+type Typ = 'beide' | 'a' | 'kprim' | 'num';
 
 /**
  * MC-Quiz (A-Typ und, falls vorhanden, Kprim). Mit `fixedChapter` als kompakter Selbstcheck am
@@ -31,12 +31,14 @@ export function QuizView({
   const [typ, setTyp] = useState<Typ>('beide');
   const [run, setRun] = useState<{ qs: QuizQuestion[]; full: boolean } | null>(null);
   const hasKprim = deck.quiz.some(isKprim);
+  const hasNum = deck.quiz.some(isNum);
   const flag = (q: QuizQuestion) => progress.flags[questionKey(deck, q.id)];
 
   const pool = useMemo(() => {
     let base = deck.quiz.filter((q) => selected.includes(q.ch));
-    if (typ === 'a') base = base.filter((q) => !isKprim(q));
+    if (typ === 'a') base = base.filter(isA);
     if (typ === 'kprim') base = base.filter(isKprim);
+    if (typ === 'num') base = base.filter(isNum);
     if (mode === 'falsch') return base.filter((q) => flag(q) === 'wrong');
     if (mode === 'neu') return base.filter((q) => !flag(q));
     if (mode === 'faellig') {
@@ -81,7 +83,7 @@ export function QuizView({
         <div>
           <h3>Selbstcheck</h3>
           <p className="muted small">
-            {s.total} Fragen{hasKprim ? ' (A-Typ & Kprim)' : ''} · {s.ok} zuletzt richtig · {s.wrong} zuletzt falsch
+            {s.total} Fragen{hasNum ? ' (inkl. Rechenaufgaben)' : hasKprim ? ' (A-Typ & Kprim)' : ''} · {s.ok} zuletzt richtig · {s.wrong} zuletzt falsch
           </p>
         </div>
         <div className="ew-chiprow">
@@ -140,13 +142,14 @@ export function QuizView({
         </button>
       </div>
       <div className="ew-chiprow">
-        {hasKprim && (
+        {(hasKprim || hasNum) && (
           <div className="ew-seg" role="radiogroup" aria-label="Fragetyp">
             {(
               [
-                ['beide', 'A-Typ + Kprim'],
+                ['beide', hasNum ? 'Alle Typen' : 'A-Typ + Kprim'],
                 ['a', 'nur A-Typ'],
-                ['kprim', 'nur Kprim'],
+                ...(hasKprim ? [['kprim', 'nur Kprim']] : []),
+                ...(hasNum ? [['num', 'nur Rechnen']] : []),
               ] as [Typ, string][]
             ).map(([m, l]) => (
               <button key={m} role="radio" aria-checked={typ === m} className={typ === m ? 'on' : ''} onClick={() => setTyp(m)}>
@@ -262,7 +265,7 @@ function Runner({
             {ch.nr} · {ch.short}
           </span>
         )}
-        <span className="ew-chip">{isKprim(q) ? 'Kprim' : 'A-Typ'}</span>
+        <span className="ew-chip">{typeLabel(q)}</span>
         <button className="ew-link" onClick={onExit}>
           Abbrechen
         </button>

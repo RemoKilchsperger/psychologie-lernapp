@@ -62,15 +62,16 @@ einen `block` oder mehrere `parts` (Unterteile mit je eigenem Block) sowie optio
 
 ## Karteikarten, Quiz, Prüfungssimulation und «Heute lernen»
 
-Die Lernumgebungen (Geschichte, Entwicklung, Kognitiv, Persönlichkeit) nutzen gemeinsame Bausteine in `src/learn/`:
+Die Lernumgebungen (Geschichte, Entwicklung, Kognitiv, Persönlichkeit, Quantitative Methoden) nutzen gemeinsame Bausteine in `src/learn/`:
 
 ```
 src/learn/
   types.ts           Deck-Modell (Kapitel, Karten, Fragen, Prüfungsformat)
   srs.ts             Lernkartei (Leitner, 5 Fächer: 1, 3, 7, 16, 35 Tage)
   Flashcards.tsx     Karteikarten mit «Fällig & neu», Tastatur (Leertaste, 1, 2, ←/→)
-  QuizView.tsx       Quiz (A-Typ, Kprim) inkl. Modus «Fällig zur Wiederholung»
-  ExamSim.tsx        Prüfungssimulation mit Zeitlimit und Auswertung pro Kapitel
+  QuizView.tsx       Quiz (A-Typ, Kprim, Rechenaufgaben) inkl. Modus «Fällig zur Wiederholung»
+  ExamSim.tsx        Prüfungssimulation mit Zeitlimit und Auswertung pro Kapitel (optional Hilfsmittel `examAid`
+                     und Mindestanteil Rechenaufgaben `exam.numShare`)
   TodayPage.tsx      «Heute lernen» (#/heute): fällige Karten und Fragen aller Fächer
   decks.ts           Liste aller Decks
 ```
@@ -185,6 +186,26 @@ src/features/kognitiv/
 ```
 
 Im Text: `(F. 32)`, `(LB S. 7)`, `(Notiz)` (= Mitschrift) = Quellenmarke, `[Web]` = blaue Marke (Internetquelle der Notizen), `[Ergänzung]` = gelbe Marke.
+
+## Eigene Lernumgebung: Quantitative Methoden
+
+`custom: 'quant'` im Fach. Quelle: `Quantitative_Methoden_I_Lagemasse_bis_Regression_Zusammenfassung.pdf` (F. 12–178).
+Prüfung: Gruppenprüfung, open book (11.01.2027) – darum liegt der Schwerpunkt auf Anwenden. Neuer Fragetyp
+`kind: 'num'` (Zahl eingeben, Toleranz, Lösungsweg) in `src/learn/types.ts`; er funktioniert in Quiz, Lernkartei und Prüfungssimulation.
+
+```
+src/features/quant/
+  QuantApp.tsx               Tabs: Übersicht · Kapitel · Übungen · Karteikarten · Stolperfallen · Kontrollfragen · Quiz · Prüfungssimulation
+  stats.ts                   Statistikfunktionen (Median, Quartile, s, r, Regression, Partialkorrelation, β, Normalverteilung)
+  content/kap1-3.ts, kap4-6.ts  Skalenniveaus · Lagemasse · Streuung · Korrelation · Regression · z-Werte & multiple Regression
+  content/quiz.ts            81 Fragen (47 Rechenaufgaben, A-Typ-Interpretationsfragen, Kprim)
+  content/generators.ts      13 Aufgabengeneratoren mit Zufallszahlen und Lösungsweg (Tab «Übungen»)
+  content/extras.ts          Stolperfallen, Kontrollfragen
+  components/Widgets.tsx     16 Rechner/Trainer (eigene Daten eingeben, Streudiagramm mit r live, Regression anpassen …)
+  components/Formelsammlung.tsx  Formelsammlung (Übersicht und aufklappbar in der Prüfungssimulation)
+```
+
+Im Text: `(F. 32)` = Folie, `[Ergänzung]` = gelbe Marke, `r_{xy}` → Index.
 
 ## Neues Fach / Semester hinzufügen
 

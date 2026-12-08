@@ -4,11 +4,12 @@ import { deck as entwicklung } from '../features/entwicklung/deck';
 import { deck as geschichte } from '../features/geschichte/deck';
 import { deck as kognitiv } from '../features/kognitiv/deck';
 import { deck as persoenlichkeit } from '../features/persoenlichkeit/deck';
+import { deck as quant } from '../features/quant/deck';
 import { cardKey, questionKey, type Deck, type DeckCard, type QuizQuestion } from './types';
 import { isDue, today } from './srs';
 
 /** Alle Lernmodule mit Karteikarten und Quiz. Neues Modul: deck.ts anlegen und hier eintragen. */
-export const decks: Deck[] = [geschichte, entwicklung, kognitiv, persoenlichkeit];
+export const decks: Deck[] = [geschichte, entwicklung, kognitiv, persoenlichkeit, quant];
 
 export type ReviewItem = { deck: Deck; kind: 'card'; key: string; card: DeckCard } | { deck: Deck; kind: 'question'; key: string; q: QuizQuestion };
 

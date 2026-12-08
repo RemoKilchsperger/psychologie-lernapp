@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useProgress } from '../lib/progress';
-import { chapterMap, isKprim, kprimScore, questionKey, type Deck, type QuizQuestion } from './types';
+import { chapterMap, isKprim, isNum, kprimScore, numCorrect, questionKey, typeLabel, type Deck, type QuizQuestion } from './types';
 import { shuffle } from './srs';
-import { AChoice, KprimRows, prepareQuestion, SolutionItem } from './QuestionItems';
+import { AChoice, KprimRows, NumInput, prepareQuestion, SolutionItem } from './QuestionItems';
 import { formatTime } from './parts';
 import './learn.css';
 
-type Answer = number | null | (boolean | null)[];
+type Answer = number | string | null | (boolean | null)[];
 
 interface Exam {
   qs: QuizQuestion[];
@@ -24,11 +24,18 @@ interface Finished {
 }
 
 function emptyAnswer(q: QuizQuestion): Answer {
-  return isKprim(q) ? q.statements.map(() => null) : null;
+  return isKprim(q) ? q.statements.map(() => null) : isNum(q) ? '' : null;
 }
 
 function isAnswered(a: Answer) {
+  if (typeof a === 'string') return a.trim() !== '';
   return Array.isArray(a) ? a.every((v) => v !== null) : a !== null;
+}
+
+/** Wurde die Frage überhaupt bearbeitet? */
+function isTouched(a: Answer) {
+  if (typeof a === 'string') return a.trim() !== '';
+  return Array.isArray(a) ? a.some((v) => v !== null) : a !== null;
 }
 
 function pointsFor(q: QuizQuestion, a: Answer): number {
@@ -36,6 +43,7 @@ function pointsFor(q: QuizQuestion, a: Answer): number {
     const arr = Array.isArray(a) ? a : [];
     return kprimScore(q.statements.filter((s, i) => arr[i] === s.ok).length);
   }
+  if (isNum(q)) return typeof a === 'string' && numCorrect(q, a) ? 1 : 0;
   return a === q.correct ? 1 : 0;
 }
 
@@ -55,7 +63,7 @@ export function ExamSim({ deck, onFinish }: { deck: Deck; onFinish?: (score: num
     const usedSeconds = Math.min(e.seconds, (Date.now() - e.startedAt) / 1000);
     const score = points.reduce((a, b) => a + b, 0) / e.qs.length;
     // nur bearbeitete Fragen in die Lernkartei: nicht angefasste (z. B. bei früher Abgabe) bleiben unverändert
-    const touched = e.qs.map((q, i) => ({ q, i })).filter(({ i }) => (Array.isArray(e.answers[i]) ? (e.answers[i] as (boolean | null)[]).some((v) => v !== null) : e.answers[i] !== null));
+    const touched = e.qs.map((q, i) => ({ q, i })).filter(({ i }) => isTouched(e.answers[i]));
     reviewMany(touched.map(({ q, i }) => ({ key: questionKey(deck, q.id), ok: points[i] === 1, flag: points[i] === 1 ? 'ok' : 'wrong' })));
     recordExam(deck.id, { at: new Date().toISOString(), score, questions: e.qs.length, seconds: Math.round(usedSeconds) });
     onFinish?.(score);
@@ -96,13 +104,21 @@ function ExamSetup({
   const minutes = Math.max(1, Math.round((deck.exam.minutes * count) / deck.exam.questions));
   const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
+  const nNum = Math.min(Math.round((deck.exam.numShare ?? 0) * count), pool.filter(isNum).length);
+
   const start = () => {
     // Kapitel möglichst gleichmässig abdecken: reihum aus gemischten Kapitel-Stapeln ziehen
-    const byCh = selected.map((id) => shuffle(pool.filter((q) => q.ch === id)));
-    const picked: QuizQuestion[] = [];
-    while (picked.length < count && byCh.some((s) => s.length)) {
-      for (const s of byCh) if (s.length && picked.length < count) picked.push(s.pop()!);
-    }
+    const roundRobin = (from: QuizQuestion[], k: number) => {
+      const byCh = selected.map((id) => shuffle(from.filter((q) => q.ch === id)));
+      const out: QuizQuestion[] = [];
+      while (out.length < k && byCh.some((s) => s.length)) {
+        for (const s of byCh) if (s.length && out.length < k) out.push(s.pop()!);
+      }
+      return out;
+    };
+    // zuerst der gewünschte Anteil Rechenaufgaben, dann der Rest aus allen übrigen Fragen
+    const nums = roundRobin(pool.filter(isNum), nNum);
+    const picked = [...nums, ...roundRobin(pool.filter((q) => !nums.includes(q)), count - nums.length)];
     onStart(shuffle(picked).map(prepareQuestion), minutes);
   };
 
@@ -152,7 +168,7 @@ function ExamSetup({
 
       <div className="ew-quiz-start">
         <span>
-          <strong>{count}</strong> Fragen · <strong>{minutes} Minuten</strong>
+          <strong>{count}</strong> Fragen{nNum > 0 && <> (davon {nNum} Rechenaufgaben)</>} · <strong>{minutes} Minuten</strong>
           {count < n && <span className="muted small"> (nur {pool.length} Fragen in der Auswahl)</span>}
         </span>
         <button className="btn" disabled={!count} onClick={start}>
@@ -247,6 +263,13 @@ function ExamRunner({
         <div style={{ width: `${Math.max(0, (left / exam.seconds) * 100)}%` }} />
       </div>
 
+      {deck.examAid && (
+        <details className="lr-aid">
+          <summary>{deck.examAid.label}</summary>
+          <deck.examAid.Content />
+        </details>
+      )}
+
       <nav className="lr-exam-nav" aria-label="Fragen">
         {exam.qs.map((qq, i) => (
           <button
@@ -290,13 +313,15 @@ function ExamRunner({
                 {ch.short}
               </span>
             )}
-            <span className="ew-chip">{isKprim(q) ? 'Kprim' : 'A-Typ'}</span>
+            <span className="ew-chip">{typeLabel(q)}</span>
             <button className={'ew-link' + (exam.marked[idx] ? ' lr-marked' : '')} onClick={toggleMark}>
               {exam.marked[idx] ? '★ markiert' : '☆ markieren'}
             </button>
           </div>
           <h3 className="ew-q">{q.q}</h3>
-          {isKprim(q) ? (
+          {isNum(q) ? (
+            <NumInput key={q.id} q={q} value={exam.answers[idx] as string} onChange={setAnswer} />
+          ) : isKprim(q) ? (
             <KprimRows key={q.id} q={q} Rich={deck.Rich} value={exam.answers[idx] as (boolean | null)[]} onChange={setAnswer} />
           ) : (
             <AChoice key={q.id} q={q} value={exam.answers[idx] as number | null} onChange={setAnswer} />

@@ -4,7 +4,7 @@ import { srsEntry, useProgress } from '../lib/progress';
 import { decks, dueOverview, type ReviewItem } from './decks';
 import { FlashcardFace } from './Flashcards';
 import { prepareQuestion, QuestionItem } from './QuestionItems';
-import { isKprim } from './types';
+import { typeLabel } from './types';
 import { shuffle } from './srs';
 import '../features/entwicklung/entwicklung.css';
 import './learn.css';
@@ -176,7 +176,7 @@ function Session({ items, onExit }: { items: ReviewItem[]; onExit: () => void })
           <span className="ew-chip" style={{ ['--ch' as string]: item.deck.accent }}>
             {item.deck.title}
           </span>
-          {item.kind === 'question' && <span className="ew-chip">{isKprim(item.q) ? 'Kprim' : 'A-Typ'}</span>}
+          {item.kind === 'question' && <span className="ew-chip">{typeLabel(item.q)}</span>}
           <button className="ew-link" onClick={onExit}>
             Beenden
           </button>

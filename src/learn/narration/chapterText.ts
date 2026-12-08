@@ -44,6 +44,7 @@ export function stripMarkup(s: string) {
     .replace(/\[(?:Web|Ergänzung)\]/g, '')
     .replace(/\*\*/g, '')
     .replace(/(^|[^\p{L}])\*([^*\s][^*]*?)\*(?!\p{L})/gu, '$1$2')
+    .replace(/_\{([^}]*)\}/g, ' $1')
     .replace(/\b([A-Za-z]{1,3})_([A-Za-zäöü]{1,14})\b/g, '$1 $2')
     .replace(/\p{Extended_Pictographic}️?/gu, '')
     // Altersangaben wie 0;6 oder 2;3 (Jahre;Monate)
