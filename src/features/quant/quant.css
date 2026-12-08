@@ -1,0 +1,92 @@
+/* Lernmodul Quantitative Methoden – Präfix qm- (Grundstile aus entwicklung.css / persoenlichkeit.css) */
+
+.qm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 10px 0 4px; }
+.qm-stat { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+.qm-stat-label { font-size: 0.8rem; font-weight: 700; color: var(--ch); }
+.qm-stat-value { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.qm-stat-sub { font-size: 0.78rem; color: var(--muted); }
+
+.qm-datainput { display: grid; gap: 6px; margin-bottom: 10px; }
+.qm-datainput label { display: grid; gap: 4px; }
+.qm-datainput input {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.qm-sorted { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.qm-cell {
+  display: grid; justify-items: center; min-width: 38px; padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); font-variant-numeric: tabular-nums;
+}
+.qm-cell small { font-size: 0.66rem; color: var(--muted); }
+.qm-cell.mid { border-color: var(--ch); background: color-mix(in srgb, var(--ch) 16%, var(--surface)); font-weight: 700; }
+
+.qm-mini-table table { border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; margin: 6px 0; }
+.qm-mini-table th, .qm-mini-table td { border: 1px solid var(--border); padding: 3px 9px; text-align: right; }
+.qm-mini-table th { background: var(--bg); }
+.qm-mini-table tr.qm-sum td { font-weight: 700; background: color-mix(in srgb, var(--ch) 8%, var(--surface)); }
+
+.qm-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.qm-group { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.qm-group label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+.qm-group input { width: 100%; min-width: 0; font: inherit; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+
+.qm-svg { width: 100%; max-width: 460px; display: block; margin: 6px auto; overflow: visible; }
+.qm-svg text { fill: var(--muted); }
+.qm-axis { font-size: 10px; }
+.qm-axisline { stroke: var(--muted); stroke-width: 1; }
+.qm-bar { fill: color-mix(in srgb, var(--ch) 70%, transparent); }
+.qm-meanline { stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.qm-curve { fill: none; stroke: var(--ch); stroke-width: 2; }
+.qm-area { fill: color-mix(in srgb, var(--ch) 30%, transparent); }
+.qm-box { fill: color-mix(in srgb, var(--ch) 22%, transparent); stroke: var(--ch); stroke-width: 1.5; }
+.qm-plot { fill: var(--surface); stroke: var(--border); }
+.qm-scatter { cursor: crosshair; max-width: 380px; touch-action: manipulation; }
+.qm-pt { fill: var(--ch); stroke: var(--surface); stroke-width: 1.5; cursor: pointer; }
+.qm-pt.pos { fill: #16a34a; }
+.qm-pt.neg { fill: #dc2626; }
+.qm-q.pos { fill: color-mix(in srgb, #16a34a 8%, transparent); }
+.qm-q.neg { fill: color-mix(in srgb, #dc2626 8%, transparent); }
+.qm-regline { stroke: var(--text); stroke-width: 2; }
+.qm-resid { stroke: #dc2626; stroke-width: 1.2; stroke-dasharray: 2 2; }
+.qm-band { fill: color-mix(in srgb, var(--ch) 14%, transparent); }
+.qm-pred { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+.qm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+.qm-dot.pos { background: #16a34a; }
+.qm-dot.neg { background: #dc2626; }
+
+.qm-split { display: flex; height: 30px; border-radius: 8px; overflow: hidden; margin: 8px 0; font-size: 0.8rem; font-weight: 600; }
+.qm-split-a { background: var(--ch); color: #fff; display: grid; place-items: center; white-space: nowrap; transition: width 0.15s; }
+.qm-split-b { flex: 1; background: var(--border); display: grid; place-items: center; white-space: nowrap; color: var(--muted); }
+
+.qm-solution { margin: 8px 0 4px; padding-left: 1.4em; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.qm-example .qm-solution { border-top: 1px dashed var(--border); padding-top: 8px; }
+
+.qm-practice {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0;
+  padding: 14px 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--ch) 40%, var(--border));
+  background: color-mix(in srgb, var(--ch) 7%, var(--surface));
+}
+.qm-practice div { display: grid; gap: 2px; }
+
+/* Übungsgenerator */
+.qm-task { border: 1px solid color-mix(in srgb, var(--ch) 35%, var(--border)); border-radius: 12px; padding: 14px 16px; margin-top: 12px; background: var(--surface); }
+.qm-task-prompt { font-size: 1.02rem; margin: 10px 0; }
+.qm-parts { display: grid; gap: 8px; padding-left: 1.4em; margin: 12px 0; }
+.qm-part { padding: 6px 8px; border-radius: 8px; }
+.qm-part.ok { background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.qm-part.bad { background: color-mix(in srgb, var(--bad) 9%, transparent); }
+.qm-part-label { display: block; font-weight: 600; margin-bottom: 4px; }
+.qm-part-input { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qm-sol { color: var(--bad); font-weight: 600; }
+.qm-sol.ok { color: var(--ok); }
+.qm-choices { display: grid; gap: 6px; }
+.qm-choices .option { text-align: left; }
+.qm-steps { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 8px; }
+
+/* Formelsammlung */
+.qm-formeln { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 18px; font-size: 0.9rem; }
+.qm-formeln h4 { margin: 6px 0 4px; color: var(--accent, var(--text)); }
+.qm-formeln dl { margin: 0; display: grid; gap: 4px; }
+.qm-formeln dt { font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+.qm-formeln dd { margin: 0 0 2px; font-variant-numeric: tabular-nums; }

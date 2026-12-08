@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { srsEntry, useProgress } from '../lib/progress';
 import { cardKey, chapterMap, type Deck, type DeckCard } from './types';
 import { dueLabel, isDue, shuffle, status, today, type SrsEntry } from './srs';
@@ -13,11 +13,14 @@ const NEW_PER_ROUND = 15;
 /**
  * Karteikarten eines Lernmoduls mit Lernkartei (Leitner): «Fällig & neu» zeigt die heute fälligen
  * Karten plus einige neue. Tastatur: Leertaste = umdrehen, 1 = nochmals, 2 = gewusst, ←/→ = blättern.
+ * Wischen: Karte nach rechts = gewusst, nach links = nochmals.
  */
 export function Flashcards({ deck }: { deck: Deck }) {
   const { progress, review } = useProgress();
   const chById = useMemo(() => chapterMap(deck), [deck]);
-  const [ch, setCh] = useState<string>('alle');
+  // Gewählte Themen; leer = alle. Mehrere Themen werden zu einem Stapel zusammengelegt.
+  const [chs, setChs] = useState<string[]>([]);
+  const [mix, setMix] = useState(true);
   const [mode, setMode] = useState<Mode>('faellig');
   const [view, setView] = useState<'karten' | 'liste'>('karten');
   const [search, setSearch] = useState('');
@@ -26,7 +29,8 @@ export function Flashcards({ deck }: { deck: Deck }) {
   const [round, setRound] = useState(0);
 
   const entry = (c: DeckCard) => srsEntry(progress, cardKey(deck, c.term));
-  const inChapter = deck.cards.filter((c) => ch === 'alle' || c.ch === ch);
+  const inChapter = deck.cards.filter((c) => chs.length === 0 || chs.includes(c.ch));
+  const order = <T,>(arr: T[]) => (mix ? shuffle(arr) : arr);
 
   // Stapel einmal pro Auswahl berechnen: Bewerten soll ihn nicht sofort umsortieren
   const cards = useMemo(() => {
@@ -35,13 +39,14 @@ export function Flashcards({ deck }: { deck: Deck }) {
       const s = search.trim().toLowerCase();
       return inChapter.filter((c) => !s || c.term.toLowerCase().includes(s) || deck.plain(c.text).toLowerCase().includes(s));
     }
-    if (mode === 'alle') return inChapter;
-    if (mode === 'unsicher') return inChapter.filter((c) => status(entry(c)) !== 'sicher');
+    if (mode === 'alle') return order(inChapter);
+    if (mode === 'unsicher') return order(inChapter.filter((c) => status(entry(c)) !== 'sicher'));
     const due = inChapter.filter((c) => isDue(entry(c), day));
-    const fresh = inChapter.filter((c) => !entry(c)).slice(0, NEW_PER_ROUND);
-    return [...shuffle(due), ...fresh];
+    // Beim Mischen kommen die neuen Karten aus allen gewählten Themen, nicht nur aus dem ersten
+    const fresh = order(inChapter.filter((c) => !entry(c))).slice(0, NEW_PER_ROUND);
+    return mix ? shuffle([...due, ...fresh]) : [...shuffle(due), ...fresh];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck, ch, mode, view, search, round]);
+  }, [deck, chs, mode, view, search, round, mix]);
 
   const counts = useMemo(() => {
     const day = today();
@@ -53,7 +58,7 @@ export function Flashcards({ deck }: { deck: Deck }) {
     }
     return c;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck, ch, progress.srs, progress.flags]);
+  }, [deck, chs, progress.srs, progress.flags]);
 
   const card = cards.length ? cards[Math.min(i, cards.length - 1)] : undefined;
   const finished = mode === 'faellig' && view === 'karten' && i >= cards.length && cards.length > 0;
@@ -102,7 +107,12 @@ export function Flashcards({ deck }: { deck: Deck }) {
         {deck.cards.length} Fachbegriffe · Lernkartei mit 5 Fächern: Gewusste Karten kommen nach 1, 3, 7, 16 und 35 Tagen wieder, nicht gewusste sofort.
       </p>
       <SrsBar counts={counts} />
-      <ChapterFilter chapters={deck.chapters} value={ch} onChange={(v) => restart(() => setCh(v))} />
+      <ChapterFilter chapters={deck.chapters} value={chs} onChange={(v) => restart(() => setChs(v))} />
+      <p className="muted small">
+        {chs.length === 0
+          ? 'Tipp: Mehrere Themen anklicken, um sie zusammen abzufragen.'
+          : `${chs.length} ${chs.length === 1 ? 'Thema' : 'Themen'} gewählt · ${inChapter.length} Karten`}
+      </p>
       <div className="ew-toolbar">
         <div className="ew-seg">
           <button className={view === 'karten' ? 'on' : ''} onClick={() => restart(() => setView('karten'))}>
@@ -125,6 +135,16 @@ export function Flashcards({ deck }: { deck: Deck }) {
                 {l}
               </button>
             ))}
+          </div>
+        ) : null}
+        {view === 'karten' ? (
+          <div className="ew-seg" role="radiogroup" aria-label="Reihenfolge">
+            <button role="radio" aria-checked={mix} className={mix ? 'on' : ''} onClick={() => restart(() => setMix(true))}>
+              Gemischt
+            </button>
+            <button role="radio" aria-checked={!mix} className={!mix ? 'on' : ''} onClick={() => restart(() => setMix(false))}>
+              Nach Thema
+            </button>
           </div>
         ) : (
           <input type="search" className="ew-search" placeholder="Begriff suchen …" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -212,6 +232,7 @@ export function FlashcardFace({
   onNav?: (d: number) => void;
 }) {
   const ch = deck.chapters.find((c) => c.id === card.ch);
+  const swipe = useSwipe(card.term, onRate);
   return (
     <div className="ew-fc-wrap">
       <div className="muted small lr-fc-meta">
@@ -221,7 +242,20 @@ export function FlashcardFace({
           <BoxDots entry={entry} /> {entry ? `Fach ${entry.box} · ${dueLabel(entry)}` : 'neue Karte'}
         </span>
       </div>
-      <button className={'ew-fc' + (flipped ? ' flipped' : '')} style={{ ['--ch' as string]: ch?.color }} onClick={onFlip}>
+      <button
+        className={'ew-fc lr-swipe' + (flipped ? ' flipped' : '') + (swipe.dragging ? ' dragging' : '')}
+        style={{ ['--ch' as string]: ch?.color, transform: swipe.dx ? `translateX(${swipe.dx}px) rotate(${swipe.dx / 25}deg)` : undefined }}
+        onClick={() => {
+          if (!swipe.consumeClick()) onFlip();
+        }}
+        {...swipe.handlers}
+      >
+        <span className="lr-swipe-tag known" style={{ opacity: Math.max(0, Math.min(1, swipe.dx / SWIPE_AT)) }} aria-hidden>
+          Gewusst ✓
+        </span>
+        <span className="lr-swipe-tag again" style={{ opacity: Math.max(0, Math.min(1, -swipe.dx / SWIPE_AT)) }} aria-hidden>
+          ↺ Nochmals
+        </span>
         {!flipped ? (
           <>
             <span className="ew-fc-term">{card.term}</span>
@@ -254,7 +288,84 @@ export function FlashcardFace({
           </button>
         )}
       </div>
-      {!flipped && <p className="muted small">Bewerten geht nach dem Umdrehen.</p>}
+      <p className="muted small">Karte wischen: nach rechts = gewusst, nach links = nochmals.</p>
     </div>
   );
+}
+
+/** Ab so vielen Pixeln seitlich zählt das Wischen als Bewertung */
+const SWIPE_AT = 90;
+
+/**
+ * Wischen einer Karteikarte mit Finger oder Maus: rechts = gewusst, links = nochmals.
+ * Kurzes Tippen dreht die Karte weiterhin um; senkrechtes Wischen scrollt die Seite.
+ */
+function useSwipe(cardId: string, onRate: (ok: boolean) => void) {
+  const [dx, setDx] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const moved = useRef(false);
+  const leaving = useRef(false);
+
+  // Neue Karte: wieder in die Mitte
+  useEffect(() => {
+    setDx(0);
+    setDragging(false);
+    leaving.current = false;
+  }, [cardId]);
+
+  const end = (e: RPointerEvent<HTMLElement>) => {
+    const s = start.current;
+    if (!s || s.id !== e.pointerId) return;
+    start.current = null;
+    setDragging(false);
+    if (Math.abs(dx) >= SWIPE_AT && !leaving.current) {
+      const ok = dx > 0;
+      leaving.current = true;
+      setDx((ok ? 1 : -1) * window.innerWidth);
+      window.setTimeout(() => onRate(ok), 180);
+    } else {
+      setDx(0);
+    }
+  };
+
+  const handlers = {
+    onPointerDown: (e: RPointerEvent<HTMLElement>) => {
+      if (leaving.current || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      moved.current = false;
+    },
+    onPointerMove: (e: RPointerEvent<HTMLElement>) => {
+      const s = start.current;
+      if (!s || s.id !== e.pointerId) return;
+      const x = e.clientX - s.x;
+      const y = e.clientY - s.y;
+      if (!moved.current) {
+        if (Math.abs(x) < 8 || Math.abs(x) < Math.abs(y)) {
+          if (Math.abs(y) > 12) start.current = null; // senkrecht: Seite scrollt
+          return;
+        }
+        moved.current = true;
+        setDragging(true);
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      setDx(x);
+    },
+    onPointerUp: end,
+    onPointerCancel: (e: RPointerEvent<HTMLElement>) => {
+      if (start.current?.id !== e.pointerId) return;
+      start.current = null;
+      setDragging(false);
+      setDx(0);
+    },
+  };
+
+  /** true, wenn der Klick zu einer Wischbewegung gehörte und nicht umdrehen soll */
+  const consumeClick = () => {
+    const m = moved.current;
+    moved.current = false;
+    return m;
+  };
+
+  return { dx, dragging, handlers, consumeClick };
 }

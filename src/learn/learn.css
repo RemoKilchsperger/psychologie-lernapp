@@ -105,3 +105,38 @@
   .lr-history-row { grid-template-columns: 1fr auto; }
   .lr-history-row .ew-mini-bar { grid-column: 1 / -1; order: 3; }
 }
+
+/* Karteikarte wischen: rechts = gewusst, links = nochmals */
+.lr-swipe {
+  position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform 0.2s ease-out;
+}
+.lr-swipe.dragging { transition: none; cursor: grabbing; }
+.ew-fc-wrap:has(.lr-swipe) { overflow-x: clip; }
+.lr-swipe-tag {
+  position: absolute; top: 12px; font-weight: 700; font-size: 0.95rem; padding: 4px 10px; border-radius: 8px;
+  border: 2px solid; pointer-events: none; opacity: 0; background: var(--surface);
+}
+.lr-swipe-tag.known { left: 12px; color: var(--ok); transform: rotate(-8deg); }
+.lr-swipe-tag.again { right: 12px; color: #d97706; transform: rotate(8deg); }
+
+/* Rechenaufgaben */
+.lr-num { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.lr-num-input {
+  width: 11em; max-width: 100%; font: inherit; font-size: 1.1rem; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+}
+.lr-num-input:focus { outline: 2px solid var(--accent, #6366f1); outline-offset: 1px; }
+.lr-num-input.invalid { border-color: var(--bad); }
+.lr-num-unit { color: var(--muted); }
+.lr-numdata { margin: 8px 0; }
+.lr-numdata table { border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.lr-numdata th, .lr-numdata td { border: 1px solid var(--border); padding: 4px 10px; text-align: right; }
+.lr-numdata th { background: var(--bg); font-weight: 600; }
+.lr-numdata td:first-child, .lr-numdata th:first-child { text-align: left; }
+.lr-steps { margin: 8px 0 6px; padding-left: 1.3em; display: grid; gap: 3px; font-variant-numeric: tabular-nums; }
+
+/* Hilfsmittel in der Prüfungssimulation (Open Book) */
+.lr-aid { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; background: var(--bg); }
+.lr-aid summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.lr-aid[open] { max-height: 60vh; overflow: auto; }
