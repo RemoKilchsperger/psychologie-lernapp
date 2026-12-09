@@ -15,6 +15,7 @@ import {
   VierZweige,
   WbFaktoren,
 } from './Widgets2';
+import { ModellMatrix, TraitGeschichte } from './Widgets4';
 import { CattellDaten, Erheiterbarkeit, Facs, Instanzen, KorrelationR, PclR, Phasen, Verstaerkung } from './Widgets3';
 
 export function Widget({ id }: { id: WidgetId }) {
@@ -45,6 +46,10 @@ export function Widget({ id }: { id: WidgetId }) {
       return <PenHierarchie />;
     case 'modellvergleich':
       return <Modellvergleich />;
+    case 'trait-geschichte':
+      return <TraitGeschichte />;
+    case 'modell-matrix':
+      return <ModellMatrix />;
     case 'verwandtschaft':
       return <Verwandtschaft />;
     case 'plomin':

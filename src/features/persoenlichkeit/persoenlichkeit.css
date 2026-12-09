@@ -372,3 +372,65 @@
 .pk-person { font: inherit; color: var(--text); text-align: left; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; }
 .pk-person span { color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 640px) { .pk-links > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Zeitstrahl Eigenschaftstheorien */
+.pk-tl-eras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pk-tl-era {
+  display: grid; gap: 1px; padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; position: relative; min-width: 0;
+  border-top: 4px solid var(--ch); background: color-mix(in srgb, var(--ch) 8%, var(--surface));
+}
+.pk-tl-era span:last-child { color: var(--muted); font-size: 0.72rem; }
+.pk-tl-era-nr { font-size: 0.68rem; font-weight: 700; color: var(--ch); }
+.pk-tl { list-style: none; margin: 0; padding: 0 0 0 4px; position: relative; }
+.pk-tl::before { content: ''; position: absolute; left: 96px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.pk-tl-item { position: relative; }
+.pk-tl-head {
+  font: inherit; color: var(--text); background: none; border: none; cursor: pointer; width: 100%; text-align: left;
+  display: grid; grid-template-columns: 84px 18px minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 6px 4px; border-radius: 8px;
+}
+.pk-tl-head:hover { background: color-mix(in srgb, var(--ch) 7%, transparent); }
+.pk-tl-when { font-size: 0.78rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; padding-right: 4px; }
+.pk-tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ch); justify-self: center; box-shadow: 0 0 0 3px var(--surface); position: relative; z-index: 1; }
+.pk-tl-item.on .pk-tl-dot { transform: scale(1.3); }
+.pk-tl-title { font-size: 0.92rem; min-width: 0; }
+.pk-tl-lane { font-size: 0.68rem; font-weight: 700; color: var(--ch); border: 1px solid color-mix(in srgb, var(--ch) 45%, transparent); border-radius: 99px; padding: 0 7px; white-space: nowrap; }
+.pk-tl-body {
+  margin: 0 0 8px 110px; padding: 10px 14px; border-radius: 10px; font-size: 0.92rem;
+  border-left: 3px solid var(--ch); background: color-mix(in srgb, var(--ch) 6%, var(--bg));
+}
+.pk-tl-body p { margin: 0 0 6px; }
+.pk-tl-body p:last-child { margin: 0; }
+.pk-tl-why { color: var(--text); }
+.pk-tl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.pk-tl-pair .pk-cat { display: grid; gap: 2px; text-align: left; font-weight: 400; }
+.pk-tl-year { font-weight: 700; color: var(--ch); }
+
+/* Modellvergleich-Matrix */
+.pk-mm { border-collapse: separate; border-spacing: 0; font-size: 0.82rem; width: 100%; min-width: 640px; table-layout: fixed; }
+.pk-mm col.pk-mm-c0 { width: 118px; }
+.pk-mm tbody th { white-space: normal !important; }
+.pk-mm th, .pk-mm td { padding: 7px 9px; vertical-align: top; border: none; border-bottom: 1px solid var(--border); text-align: left; }
+.pk-mm thead th { border-bottom: 3px solid var(--ch); background: color-mix(in srgb, var(--ch) 9%, var(--surface)); }
+.pk-mm thead th:first-child { background: none; border-bottom-color: var(--border); }
+.pk-mm tbody th { font-weight: 700; font-size: 0.78rem; white-space: nowrap; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.pk-mm-name { display: block; font-weight: 750; }
+.pk-mm-who { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+.pk-mm .pk-mm-focus { background: color-mix(in srgb, var(--ch) 11%, var(--surface)); }
+.pk-mm .pk-mm-dim { opacity: 0.45; }
+.pk-mm-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; cursor: pointer; }
+.pk-mm-fac { min-width: 560px; }
+.pk-mm-fac td { text-align: center; font-weight: 600; }
+.pk-mm-fac td.pk-mm-none { color: var(--muted); font-weight: 400; }
+.pk-mm-row { cursor: pointer; }
+.pk-mm-row:hover td, .pk-mm-row:hover th { background: color-mix(in srgb, var(--ch, #7c3aed) 5%, var(--surface)); }
+.pk-mm-row.on th, .pk-mm-row.on td { background: color-mix(in srgb, #7c3aed 10%, var(--surface)); }
+
+@media (max-width: 640px) {
+  .pk-tl-eras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-tl::before { left: 66px; }
+  .pk-tl-head { grid-template-columns: 56px 18px minmax(0, 1fr); }
+  .pk-tl-when { font-size: 0.7rem; }
+  .pk-tl-lane { display: none; }
+  .pk-tl-body { margin-left: 22px; }
+  .pk-tl-pair { grid-template-columns: 1fr; }
+}

@@ -63,6 +63,8 @@ export type WidgetId =
   | 'bigfive-facetten'
   | 'pen-hierarchie'
   | 'modellvergleich'
+  | 'trait-geschichte'
+  | 'modell-matrix'
   | 'verwandtschaft'
   | 'plomin'
   | 'heritabilitaet'
