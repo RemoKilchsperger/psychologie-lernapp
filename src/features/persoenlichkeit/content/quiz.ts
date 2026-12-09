@@ -1,10 +1,11 @@
 import type { QuizQuestion } from '../model';
+import { altQuiz } from './quiz-altpruefung';
 
 /**
  * Prüfungsformat (S. 8): 90 min, closed book, MC im A-Typ (eine richtige Antwort) und Kprim
  * (vier Aussagen, je richtig/falsch). Antworten und Reihenfolge werden im Quiz gemischt.
  */
-export const quiz: QuizQuestion[] = [
+const baseQuiz: QuizQuestion[] = [
   /* ───────── 1 Einführung ───────── */
   {
     id: 'e1', ch: 'einfuehrung',
@@ -1468,3 +1469,6 @@ export const quiz: QuizQuestion[] = [
     ],
   },
 ];
+
+/** Bisherige Fragen + Fragen im Stil der Altprüfungen (Marke `oldExam`). */
+export const quiz: QuizQuestion[] = [...baseQuiz, ...altQuiz];

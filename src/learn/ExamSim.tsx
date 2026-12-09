@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useProgress } from '../lib/progress';
-import { chapterMap, isKprim, isNum, kprimScore, numCorrect, questionKey, typeLabel, type Deck, type QuizQuestion } from './types';
+import { chapterMap, isA, isKprim, isNum, isOldExam, kprimScore, numCorrect, questionKey, typeLabel, type Deck, type ExamPreset, type QuizQuestion } from './types';
 import { shuffle } from './srs';
 import { AChoice, KprimRows, NumInput, prepareQuestion, SolutionItem } from './QuestionItems';
 import { formatTime } from './parts';
@@ -45,6 +45,29 @@ function pointsFor(q: QuizQuestion, a: Answer): number {
   }
   if (isNum(q)) return typeof a === 'string' && numCorrect(q, a) ? 1 : 0;
   return a === q.correct ? 1 : 0;
+}
+
+/**
+ * Prüfungsbogen nach dem Vorbild einer Altprüfung: Kapitel gleichmässig abdecken, Fragen im Stil der
+ * Altprüfungen bevorzugen, im Bogen zuerst alle A-Fragen, dann alle Kprim-Fragen, je in Kapitelreihenfolge.
+ */
+export function buildPresetExam(deck: Deck, p: ExamPreset): QuizQuestion[] {
+  const chIds = p.chapters ?? deck.chapters.map((c) => c.id);
+  const order = new Map(deck.chapters.map((c, i) => [c.id, i]));
+  const pick = (ofType: (q: QuizQuestion) => boolean, k: number) => {
+    const pool = deck.quiz.filter((q) => chIds.includes(q.ch) && ofType(q));
+    // pop() nimmt von hinten: Altprüfungs-Fragen ans Ende, damit sie zuerst gezogen werden
+    const stacks = shuffle(chIds).map((id) => {
+      const qs = pool.filter((q) => q.ch === id);
+      return [...shuffle(qs.filter((q) => !isOldExam(q))), ...shuffle(qs.filter(isOldExam))];
+    });
+    const out: QuizQuestion[] = [];
+    while (out.length < k && stacks.some((s) => s.length)) {
+      for (const s of stacks) if (s.length && out.length < k) out.push(s.pop()!);
+    }
+    return out.sort((a, b) => (order.get(a.ch) ?? 0) - (order.get(b.ch) ?? 0));
+  };
+  return [...pick(isA, p.a), ...pick(isKprim, p.kprim)].map(prepareQuestion);
 }
 
 /**
@@ -133,6 +156,30 @@ function ExamSetup({
         <strong>Echte Prüfung:</strong> {deck.exam.info}
         {deck.exam.estimated && ' · Dauer bzw. Anzahl Fragen geschätzt.'}
       </p>
+
+      {!!deck.examPresets?.length && (
+        <>
+          <h3 className="lr-h3">Wie die Altprüfungen</h3>
+          <div className="lr-presets">
+            {deck.examPresets.map((p) => (
+              <div key={p.id} className="lr-preset">
+                <div>
+                  <strong>{p.label}</strong>
+                  <p className="muted small">{p.info}</p>
+                  <span className="small">
+                    <strong>{p.a + p.kprim}</strong> Fragen ({p.a} A-Typ, {p.kprim} Kprim) · <strong>{p.minutes} Minuten</strong>
+                    {p.estimated && <span className="muted"> · Umfang bzw. Dauer geschätzt</span>}
+                  </span>
+                </div>
+                <button className="btn" onClick={() => onStart(buildPresetExam(deck, p), p.minutes)}>
+                  Starten
+                </button>
+              </div>
+            ))}
+          </div>
+          <h3 className="lr-h3">Oder selbst zusammenstellen</h3>
+        </>
+      )}
 
       <h3 className="lr-h3">Kapitel</h3>
       <div className="ew-chiprow">
