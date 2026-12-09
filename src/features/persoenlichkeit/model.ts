@@ -165,6 +165,8 @@ export interface MCQuestion {
   options: string[];
   correct: number;
   why: string;
+  /** im Stil der Altprüfungen geschrieben */
+  oldExam?: boolean;
 }
 
 /** Kprim-Frage: vier Aussagen, jede ist richtig oder falsch */
@@ -174,6 +176,8 @@ export interface KprimQuestion {
   kind: 'kprim';
   q: string;
   statements: { text: string; ok: boolean; why: string }[];
+  /** im Stil der Altprüfungen geschrieben */
+  oldExam?: boolean;
 }
 
 export type QuizQuestion = MCQuestion | KprimQuestion;

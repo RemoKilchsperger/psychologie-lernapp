@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { srsEntry, useProgress } from '../lib/progress';
-import { chapterMap, isA, isKprim, isNum, questionKey, typeLabel, type Deck, type QuizQuestion } from './types';
+import { chapterMap, isA, isKprim, isNum, isOldExam, questionKey, typeLabel, type Deck, type QuizQuestion } from './types';
 import { isDue, shuffle, today } from './srs';
 import { prepareQuestion, QuestionItem, SolutionItem } from './QuestionItems';
 import './learn.css';
@@ -29,6 +29,8 @@ export function QuizView({
   const [selected, setSelected] = useState<string[]>(fixedChapter ? [fixedChapter] : allIds);
   const [mode, setMode] = useState<Mode>('alle');
   const [typ, setTyp] = useState<Typ>('beide');
+  const [onlyOld, setOnlyOld] = useState(false);
+  const hasOld = deck.quiz.some(isOldExam);
   const [run, setRun] = useState<{ qs: QuizQuestion[]; full: boolean } | null>(null);
   const hasKprim = deck.quiz.some(isKprim);
   const hasNum = deck.quiz.some(isNum);
@@ -39,6 +41,7 @@ export function QuizView({
     if (typ === 'a') base = base.filter(isA);
     if (typ === 'kprim') base = base.filter(isKprim);
     if (typ === 'num') base = base.filter(isNum);
+    if (onlyOld) base = base.filter(isOldExam);
     if (mode === 'falsch') return base.filter((q) => flag(q) === 'wrong');
     if (mode === 'neu') return base.filter((q) => !flag(q));
     if (mode === 'faellig') {
@@ -47,13 +50,13 @@ export function QuizView({
     }
     return base;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck, selected, mode, typ, progress.flags, progress.srs]);
+  }, [deck, selected, mode, typ, onlyOld, progress.flags, progress.srs]);
 
   const start = (limit?: number) => {
     const qs = shuffle(pool)
       .slice(0, limit ?? pool.length)
       .map(prepareQuestion);
-    setRun({ qs, full: !fixedChapter && mode === 'alle' && typ === 'beide' && selected.length === allIds.length && !limit });
+    setRun({ qs, full: !fixedChapter && mode === 'alle' && typ === 'beide' && selected.length === allIds.length && !onlyOld && !limit });
   };
 
   if (run) {
@@ -153,6 +156,20 @@ export function QuizView({
               ] as [Typ, string][]
             ).map(([m, l]) => (
               <button key={m} role="radio" aria-checked={typ === m} className={typ === m ? 'on' : ''} onClick={() => setTyp(m)}>
+                {l}
+              </button>
+            ))}
+          </div>
+        )}
+        {hasOld && (
+          <div className="ew-seg" role="radiogroup" aria-label="Fragestil">
+            {(
+              [
+                [false, 'Alle Fragen'],
+                [true, 'Stil Altprüfungen'],
+              ] as [boolean, string][]
+            ).map(([v, l]) => (
+              <button key={l} role="radio" aria-checked={onlyOld === v} className={onlyOld === v ? 'on' : ''} onClick={() => setOnlyOld(v)}>
                 {l}
               </button>
             ))}
@@ -266,6 +283,7 @@ function Runner({
           </span>
         )}
         <span className="ew-chip">{typeLabel(q)}</span>
+        {isOldExam(q) && <span className="ew-chip">Stil Altprüfung</span>}
         <button className="ew-link" onClick={onExit}>
           Abbrechen
         </button>

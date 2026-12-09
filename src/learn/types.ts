@@ -28,6 +28,8 @@ export interface MCQuestion {
   options: string[];
   correct: number;
   why: string;
+  /** im Stil der Altprüfungen geschrieben (eigener Filter im Quiz, bevorzugt im Altprüfungs-Format) */
+  oldExam?: boolean;
 }
 
 /** Kprim-Frage: vier Aussagen, jede ist richtig oder falsch */
@@ -37,6 +39,8 @@ export interface KprimQuestion {
   kind: 'kprim';
   q: string;
   statements: { text: string; ok: boolean; why: string }[];
+  /** im Stil der Altprüfungen geschrieben */
+  oldExam?: boolean;
 }
 
 /** Rechenaufgabe: Zahl eingeben, Toleranz für Rundung, mit Lösungsweg */
@@ -74,6 +78,24 @@ export interface ExamFormat {
   numShare?: number;
 }
 
+/**
+ * Prüfungsformat nach dem Vorbild echter Altprüfungen: feste Anzahl A-Typ- und Kprim-Fragen,
+ * im Bogen wie in der Prüfung zuerst alle A-Fragen, dann alle Kprim-Fragen, je nach Kapitel geordnet.
+ */
+export interface ExamPreset {
+  id: string;
+  label: string;
+  /** Herkunft und Aufbau, z. B. «wie G5 HS18: 18 A + 10 Kprim, 40 min» */
+  info: string;
+  minutes: number;
+  a: number;
+  kprim: number;
+  /** Kapitel-IDs; ohne Angabe alle Kapitel */
+  chapters?: string[];
+  /** true, wenn Dauer oder Umfang geschätzt sind */
+  estimated?: boolean;
+}
+
 export interface Deck {
   /** Präfix der Fortschrittsschlüssel, z. B. 'kog' → "kog:fc:Begriff", "kog:q:frage-id" */
   id: string;
@@ -90,6 +112,8 @@ export interface Deck {
   exam: ExamFormat;
   /** Hilfsmittel während der Prüfungssimulation (z. B. Formelsammlung bei Open-Book-Prüfungen) */
   examAid?: { label: string; Content: ComponentType };
+  /** Prüfungsformate nach dem Vorbild von Altprüfungen */
+  examPresets?: ExamPreset[];
 }
 
 export const cardKey = (deck: Pick<Deck, 'id'>, term: string) => `${deck.id}:fc:${term}`;
@@ -98,6 +122,9 @@ export const questionKey = (deck: Pick<Deck, 'id'>, id: string) => `${deck.id}:q
 export const isKprim = (q: QuizQuestion): q is KprimQuestion => q.kind === 'kprim';
 export const isNum = (q: QuizQuestion): q is NumQuestion => q.kind === 'num';
 export const isA = (q: QuizQuestion): q is MCQuestion => !q.kind || q.kind === 'a';
+
+/** Frage im Stil der Altprüfungen? */
+export const isOldExam = (q: QuizQuestion) => !isNum(q) && !!q.oldExam;
 
 /** Anzeigename des Fragetyps */
 export const typeLabel = (q: QuizQuestion) => (isKprim(q) ? 'Kprim' : isNum(q) ? 'Rechnen' : 'A-Typ');
