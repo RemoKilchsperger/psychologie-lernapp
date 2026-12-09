@@ -15,7 +15,8 @@ export const kap3: Chapter = {
     '**Lexikalische Hypothese:** Relevante Persönlichkeitsunterschiede sind in der Sprache kodiert. (S. 63)',
     '**Fünf-Faktoren-Modell** (Costa & McCrae 1992): O, C, E, A, N mit je **6 Facetten**. (S. 64)',
     '**PEN-Modell** (Eysenck): Extraversion, Neurotizismus, Psychotizismus; hierarchisch, biologisch begründet, **lehnt den lexikalischen Ansatz ab**. (S. 66)',
-    'Die Modelle sind ähnlicher als gedacht: **P ≈ niedrige Verträglichkeit + Gewissenhaftigkeit**; **Offenheit fehlt** bei Eysenck. (S. 69–71)',
+    '**Historisch:** Typenlehren (Galen, Jung) → Dimensionen (Wundt 1903) → zwei Wege zu den **Gesamtsystemen**: lexikalisch (Galton → Allport & Odbert → Cattell → FFM 1992) und Eysencks Extremgruppen-Weg (E/N 1947, P 1952). (S. 21, 58–71)',
+    'Die Modelle sind ähnlicher als gedacht: **P ≈ niedrige Verträglichkeit + Gewissenhaftigkeit**; **Offenheit fehlt** bei Eysenck. Unterschiede entstehen durch **Stichprobe, Variablenauswahl, Faktorenzahl und Rotation**. (S. 69–71)',
   ],
   sections: [
     {
@@ -47,6 +48,114 @@ export const kap3: Chapter = {
         {
           t: 'p',
           text: '**Entwicklung:** Typen sind selten «rein»; präzise Messung zeigt graduelle Unterschiede → Typen zugunsten von **Dimensionen** aufgegeben. Heute «state of the art»: **Gesamtsysteme** mit wenigen Dimensionen (3, 5 oder 6–8?). (S. 58–59)',
+        },
+      ],
+    },
+    {
+      id: 'geschichte',
+      title: 'Historische Einordnung: von den Typen zu den Gesamtsystemen',
+      blocks: [
+        {
+          t: 'p',
+          text: 'Die Eigenschaftstheorien sind das Ergebnis einer langen Entwicklung: Zuerst ordnete man Menschen **Typen** zu, dann beschrieb man sie auf **Dimensionen**, und seit der Mitte des 20. Jahrhunderts fasst man diese Dimensionen in **Gesamtsystemen** zusammen, die die ganze Persönlichkeit mit wenigen Faktoren beschreiben sollen (3, 5 oder 6–8?). (S. 58–59)',
+        },
+        {
+          t: 'table',
+          head: ['Epoche', 'Leitidee', 'Wichtige Namen', 'Methode', 'Was davon blieb'],
+          rows: [
+            [
+              '**1 Typenlehren** (Antike – ca. 1930)',
+              'Menschen gehören zu wenigen, **qualitativ** verschiedenen Klassen («entweder – oder»)',
+              'Hippokrates, Galen, Kant; Kretschmer, Jung',
+              'Beobachtung, Spekulation, Körperbau',
+              'Begriffe wie Melancholiker oder Introvertierte; aber Typen sind selten «rein» (S. 58)',
+            ],
+            [
+              '**2 Dimensionen und Sprache** (1884 / 1903 – 1960er)',
+              'Unterschiede sind **graduell**; relevante Merkmale stecken in der Sprache',
+              'Wundt (1903), Galton (1884), Allport & Odbert (1936), R. Cattell (1940/45)',
+              'Wörterbuch, Ratings, erste **Faktorenanalysen**',
+              'lexikalische Hypothese, Faktorenanalyse als Werkzeug',
+            ],
+            [
+              '**3 Gesamtsysteme** (1947 – 1992)',
+              'Wenige, replizierbare **Superfaktoren** beschreiben die ganze Persönlichkeit',
+              'Eysenck (PEN), Costa & McCrae (FFM)',
+              'Fragebogen (EPQ, NEO-PI-R), hierarchische Modelle',
+              'heute «state of the art» (S. 59)',
+            ],
+            [
+              '**4 Erweiterung und Kritik** (seit ca. 2000)',
+              'Wie universell sind die Faktoren? Fehlt ein Moralfaktor?',
+              'Ashton & Lee (HEXACO) [Ergänzung], Thalmayer & Saucier (2019)',
+              'Kulturvergleich, lexikalische Studien in vielen Sprachen',
+              'Modelle sind **Konstrukte** (F. 62)',
+            ],
+          ],
+          caption: 'Vier Epochen der Eigenschaftstheorien (zusammengestellt aus S. 19–21, 58–71; F. 40–62)',
+        },
+        { t: 'widget', w: 'trait-geschichte' },
+        {
+          t: 'compare',
+          items: [
+            {
+              title: 'Weg 1: lexikalisch (bottom-up)',
+              sub: 'Galton → Allport & Odbert → Cattell → Norman → Goldberg → Costa & McCrae',
+              bullets: [
+                'Start bei der **Sprache**: Was Menschen wichtig ist, hat ein Wort (S. 63)',
+                'Stichprobe: **Normalbevölkerung**, Selbst- und Fremdbeschreibung',
+                'Ergebnis: zuerst **16** (Cattell), dann stabil **5** Faktoren (FFM 1992)',
+                'Stärke: empirisch gut gestützt · Schwäche: **kaum Theorie** (S. 65)',
+              ],
+            },
+            {
+              title: 'Weg 2: Eysenck (top-down)',
+              sub: 'Wundt / Jung / Kretschmer → Eysenck 1947, 1952, 1954',
+              bullets: [
+                'Start bei **Theorie und Extremgruppen**; lehnt den lexikalischen Ansatz ab (S. 66)',
+                'Stichprobe: **700 «neurotische» Soldaten**, später Patient*innen',
+                'Ergebnis: **3** Superfaktoren P, E, N',
+                'Stärke: **biologische Basis**, erklärt Ursachen, sparsam · Schwäche: P-Skala (S. 68)',
+              ],
+            },
+          ],
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Typ vs. Dimension',
+              text: '**Typ** = qualitative Klasse, man gehört dazu oder nicht («Mandarine vs. Apfel»); **Dimension** = quantitatives Kontinuum, alle Menschen haben einen Wert («kleiner vs. grosser Apfel»). Typen wurden aufgegeben, weil präzise Messung **graduelle Unterschiede** zeigt. (S. 58–59, 66–67)',
+            },
+            {
+              term: 'Gesamtsystem der Persönlichkeit',
+              text: 'Modell, das die **ganze** Persönlichkeit mit **wenigen** übergeordneten Dimensionen (Superfaktoren) beschreibt, meist hierarchisch und per Faktorenanalyse gewonnen; z. B. PEN-Modell (3), FFM (5). Heute «state of the art». (S. 59)',
+            },
+            {
+              term: 'Konstitutionstypologie (Kretschmer)',
+              text: 'Annahme, dass **Körperbau** und Charakter zusammenhängen und ein **kontinuierlicher Übergang** von Normalität zu Psychose besteht; Eysenck prüfte diese Annahme 1952 und leitete daraus **Psychotizismus** ab. (S. 66–67) [Ergänzung] Kretschmer (1921): pyknisch, leptosom, athletisch.',
+            },
+            {
+              term: 'HEXACO-Modell',
+              text: 'Big Five + **Moralfaktor** = sechs Faktoren (S. 69, Notiz). [Ergänzung] Ashton & Lee (2004): Honesty-Humility (Ehrlichkeit-Bescheidenheit), Emotionality, eXtraversion, Agreeableness, Conscientiousness, Openness.',
+            },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'merke',
+          title: 'Die Geschichte in drei Sätzen',
+          text: [
+            'Von **Galens Typen** über **Wundts Dimensionen** (1903) zu **Eysencks E × N** (1954): Die vier Temperamente sind heute Quadranten in einem Dimensionsraum. (S. 19–21)',
+            'Jung beschrieb Extraversion/Introversion als **Typen**, Eysenck machte daraus eine **Dimension**. (S. 71)',
+            'Galtons Idee (1884) wird über Allport & Odbert (1936) und Cattell (1940/45) zum **FFM** (1992); Eysenck geht parallel einen eigenen, biologischen Weg.',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'ergaenzung',
+          title: 'Zwischenschritte, die nicht auf den Folien stehen',
+          text: 'Fiske (1949) und Tupes & Christal (1961) fanden in Cattells Variablen nur **fünf** replizierbare Faktoren; Norman (1963) bestätigte sie, Goldberg (1981) nannte sie «Big Five». Genau genommen umfasste das NEO-PI von 1985 schon A und C als Globalskalen; die Facetten für alle fünf Faktoren kamen erst 1992. Für die Prüfung gilt die Folienversion: **NEO 1985 = drei Faktoren**, **NEO-PI-R 1992 = FFM**. (S. 64)',
         },
       ],
     },
@@ -243,7 +352,41 @@ export const kap3: Chapter = {
       id: 'vergleich',
       title: 'Modellvergleich: Gemeinsamkeiten und Unterschiede',
       blocks: [
+        {
+          t: 'p',
+          text: 'Prüfungskern ist der Vergleich **PEN-Modell (Eysenck) vs. Fünf-Faktoren-Modell (Costa & McCrae)**: Wo stimmen sie überein, wo nicht, und **warum** kommen sie zu 3 bzw. 5 Faktoren? Cattell (16) und HEXACO (6) zeigen, dass die Anzahl Faktoren eine Folge methodischer Entscheidungen ist. (S. 69–71; F. 52)',
+        },
+        { t: 'widget', w: 'modell-matrix' },
         { t: 'widget', w: 'modellvergleich' },
+        {
+          t: 'steps',
+          items: [
+            { title: 'Zugang', text: '**Lexikalisch** (Cattell, FFM) vs. **Extremgruppen + Biologie** (Eysenck). (S. 63, 66)' },
+            { title: 'Stichprobe', text: 'Normalbevölkerung vs. **traumatisierte Soldaten** → bei Eysenck fehlt Offenheit. (S. 66, 71)' },
+            { title: 'Variablen', text: 'Welche Wörter/Items werden aufgenommen oder ausgeschlossen (Leistung, Emotion, Interessen, Einstellungen)? (S. 64, 69)' },
+            { title: 'Faktorenzahl', text: 'Wie viele Faktoren extrahiert man? Die Entscheidung ist **subjektiv** → Replizierbarkeit wichtig. (S. 59, 62)' },
+            { title: 'Rotation und Ebene', text: '**Oblique** + viele Primärfaktoren (Cattell: 16) vs. wenige **Superfaktoren** (Eysenck: 3). (S. 59, 62)' },
+            { title: 'Benennung', text: 'Subjektiv: «E ist nicht gleich E», O heisst auch «Culture» oder «Intellect». (S. 59, 69–70)' },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          title: 'Antwortschema: «Vergleichen Sie PEN-Modell und FFM»',
+          text: [
+            '**1 Gemeinsam:** Beide sind hierarchische, faktorenanalytisch gewonnene Gesamtsysteme; **E und N** finden sich in beiden. (S. 69–71)',
+            '**2 Unterschied Inhalt:** P ≈ niedrige **A + C** («willkürliche Vermischung» laut Costa & McCrae); **O fehlt** bei Eysenck. (S. 69, 71)',
+            '**3 Unterschied Herkunft:** FFM lexikalisch und empirisch, Eysenck lehnt den lexikalischen Ansatz ab, arbeitet mit Extremgruppen und biologischer Basis. (S. 64–66)',
+            '**4 Warum:** Stichprobe, Variablenauswahl, Faktorenzahl, Rotation und Benennung. (S. 69; F. 52)',
+            '**5 Bewertung:** PEN sparsam und erklärend, aber P-Skala unreliabel; FFM einflussreich, aber theoriearm. Beide sind **Konstrukte**. (S. 65, 68; F. 62)',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'ergaenzung',
+          title: 'Die Debatte «16, 5 oder 3?»',
+          text: 'Eysenck (1991) stellte die Frage «Dimensions of personality: 16, 5 or 3?» und verteidigte drei Faktoren; 1992 stritten Eysenck und Costa & McCrae in derselben Zeitschrift darüber, ob die fünf Faktoren grundlegend sind. Der Modellvergleich auf den Folien fasst die Argumente dieser Debatte zusammen.',
+        },
         {
           t: 'list',
           items: [
