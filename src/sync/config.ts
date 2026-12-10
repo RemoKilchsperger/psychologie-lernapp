@@ -1,24 +1,22 @@
 /**
- * OneDrive-Synchronisierung des Lernfortschritts.
+ * Dropbox-Synchronisierung des Lernfortschritts.
  *
- * CLIENT_ID = «Anwendungs-ID (Client)» der App-Registrierung im Microsoft Entra Admin Center
- * (https://entra.microsoft.com → App-Registrierungen). Leer = Synchronisierung ausgeblendet.
+ * APP_KEY = «App key» der App in der Dropbox App Console (https://www.dropbox.com/developers/apps).
+ * Leer = Synchronisierung ausgeblendet. Der App-Key ist nicht geheim (kein App-Secret nötig, PKCE).
  *
- * Registrierung:
- * - Unterstützte Kontotypen: «Konten in einem beliebigen Organisationsverzeichnis und persönliche Microsoft-Konten»
- * - Plattform «Single-Page-Anwendung» mit den Umleitungs-URIs
+ * Einrichtung der App:
+ * - «Scoped access», Zugriff «App folder», Name z. B. «Psychologie Lernapp»
+ * - Settings → OAuth 2 → Redirect URIs:
  *     https://remokilchsperger.github.io/psychologie-lernapp/
  *     http://localhost:5173/
- * - API-Berechtigung Microsoft Graph (delegiert): Files.ReadWrite.AppFolder
+ * - Settings → OAuth 2 → «Allow public clients (Implicit Grant & PKCE)»: Allow
+ * - Permissions: files.content.read, files.content.write, account_info.read → Submit
  */
-export const CLIENT_ID = '';
+export const APP_KEY = '';
 
-/** «common» = private und Schul-/Arbeitskonten */
-export const AUTHORITY = 'https://login.microsoftonline.com/common/oauth2/v2.0';
+export const SCOPES = 'account_info.read files.content.read files.content.write';
 
-export const SCOPES = 'openid profile offline_access Files.ReadWrite.AppFolder';
+/** Datei im App-Ordner (Dropbox: Apps/<App-Name>/) */
+export const FILE_PATH = '/lernfortschritt.json';
 
-/** Datei im App-Ordner (OneDrive: Apps/<App-Name>/) */
-export const FILE_NAME = 'lernfortschritt.json';
-
-export const syncConfigured = () => CLIENT_ID !== '';
+export const syncConfigured = () => APP_KEY !== '';

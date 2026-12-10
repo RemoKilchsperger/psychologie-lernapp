@@ -1,12 +1,12 @@
 /**
  * Synchronisierung: beim Start, beim Zurückkehren in die App, wenn wieder Internet da ist
- * und einige Sekunden nach jeder Änderung: OneDrive-Stand holen, zusammenführen, lokal speichern
- * und – falls sich etwas geändert hat – zurück nach OneDrive schreiben.
+ * und einige Sekunden nach jeder Änderung: Dropbox-Stand holen, zusammenführen, lokal speichern
+ * und – falls sich etwas geändert hat – zurück nach Dropbox schreiben.
  */
 import { LoginRequired, getTokens, handleRedirect, logout, startLogin } from './auth';
 import { syncConfigured } from './config';
 import { mergeProgress } from './merge';
-import { download, upload } from './onedrive';
+import { download, upload } from './dropbox';
 import { PROGRESS_EVENT, load, save } from '../lib/progress';
 
 export type SyncState =
@@ -14,11 +14,10 @@ export type SyncState =
   | { kind: 'idle'; account: string; lastSync?: number }
   | { kind: 'syncing'; account: string; lastSync?: number }
   | { kind: 'offline'; account: string; lastSync?: number }
-  | { kind: 'login'; account: string; lastSync?: number } // Anmeldung abgelaufen
+  | { kind: 'login'; account: string; lastSync?: number } // Zugriff entzogen / abgelaufen
   | { kind: 'error'; account: string; lastSync?: number; message: string };
 
 const LAST_KEY = 'psy-sync-last';
-const SILENT_KEY = 'psy-sync-silent-at';
 export const SYNC_EVENT = 'psy-sync-state';
 
 let state: SyncState = { kind: 'off' };
@@ -74,25 +73,13 @@ async function runOnce() {
   } catch (e) {
     if (e instanceof LoginRequired) {
       setState({ kind: 'login', ...base() });
-      trySilentLogin();
     } else if (!navigator.onLine) {
       setState({ kind: 'offline', ...base() });
     } else {
-      console.warn('OneDrive-Synchronisierung', e);
+      console.warn('Dropbox-Synchronisierung', e);
       setState({ kind: 'error', ...base(), message: e instanceof Error ? e.message : String(e) });
     }
   }
-}
-
-/**
- * Anmeldung abgelaufen (Refresh-Token gilt bei Web-Apps 24 h): einmal pro 12 h still neu anmelden.
- * Klappt das nicht, zeigt die App «Neu anmelden».
- */
-function trySilentLogin() {
-  const last = Number(localStorage.getItem(SILENT_KEY)) || 0;
-  if (Date.now() - last < 12 * 3600_000) return;
-  localStorage.setItem(SILENT_KEY, String(Date.now()));
-  void startLogin(true);
 }
 
 function schedule(delay = 4000) {
@@ -101,8 +88,7 @@ function schedule(delay = 4000) {
 }
 
 export function connect() {
-  localStorage.removeItem(SILENT_KEY);
-  void startLogin(false);
+  void startLogin();
 }
 
 export function disconnect() {
@@ -119,10 +105,10 @@ export async function initSync() {
   started = true;
 
   const result = await handleRedirect();
-  if (result === 'ok') localStorage.removeItem(SILENT_KEY);
-  if (!getTokens()) return setState({ kind: 'off' });
-  if (result === 'login_required') setState({ kind: 'login', ...base() });
-  else if (result === 'error') setState({ kind: 'error', ...base(), message: 'Anmeldung fehlgeschlagen' });
+  if (!getTokens()) {
+    return setState(result === 'error' ? { kind: 'error', account: '', message: 'Anmeldung fehlgeschlagen' } : { kind: 'off' });
+  }
+  if (result === 'error') setState({ kind: 'error', ...base(), message: 'Anmeldung fehlgeschlagen' });
 
   window.addEventListener(PROGRESS_EVENT, () => {
     if (!getTokens()) return;
@@ -139,5 +125,5 @@ export async function initSync() {
     }
   });
 
-  if (result !== 'login_required') await syncNow();
+  await syncNow();
 }

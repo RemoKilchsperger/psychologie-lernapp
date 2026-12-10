@@ -60,7 +60,7 @@ export default function Home() {
       <button
         className="btn ghost small"
         onClick={() => {
-          if (confirm('Gesamten Lernfortschritt zurücksetzen? Mit OneDrive verbunden gilt das auch für deine anderen Geräte.')) reset();
+          if (confirm('Gesamten Lernfortschritt zurücksetzen? Mit Dropbox verbunden gilt das auch für deine anderen Geräte.')) reset();
         }}
       >
         Fortschritt zurücksetzen

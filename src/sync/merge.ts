@@ -4,7 +4,7 @@ type Section = 'read' | 'quizBest' | 'flags' | 'srs';
 const SECTIONS: Section[] = ['read', 'quizBest', 'flags', 'srs'];
 
 /**
- * Führt zwei Fortschrittsstände zusammen (dieses Gerät = a, OneDrive = b).
+ * Führt zwei Fortschrittsstände zusammen (dieses Gerät = a, Dropbox = b).
  * Pro Eintrag gewinnt der neuere (Zeitstempel in t); beim besten Quiz-Ergebnis das höhere.
  * Prüfungsergebnisse werden vereinigt. Einträge vor dem letzten Zurücksetzen fallen weg.
  */

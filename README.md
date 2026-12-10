@@ -23,19 +23,19 @@ Internet automatisch geladen.
 - **Android (Chrome):** Menü ⋮ → «App installieren».
 - **iPhone (Safari):** Teilen → «Zum Home-Bildschirm».
 
-Der Lernfortschritt wird pro Gerät und Browser gespeichert. Optional lässt er sich über OneDrive
+Der Lernfortschritt wird pro Gerät und Browser gespeichert. Optional lässt er sich über Dropbox
 zwischen Geräten synchronisieren (siehe unten).
 
-## Fortschritt über OneDrive synchronisieren
+## Fortschritt über Dropbox synchronisieren
 
-Auf der Startseite «Mit OneDrive verbinden». Die App speichert den Fortschritt dann als
-`lernfortschritt.json` im eigenen App-Ordner (`OneDrive/Apps/<App-Name>/`) und hat nur Zugriff auf diesen Ordner.
+Auf der Startseite «Mit Dropbox verbinden». Die App speichert den Fortschritt dann als
+`lernfortschritt.json` im eigenen App-Ordner (`Dropbox/Apps/<App-Name>/`) und hat nur Zugriff auf diesen Ordner.
 Synchronisiert wird beim Start, beim Zurückkehren in die App, nach jeder Änderung (nach ein paar Sekunden)
 und wenn wieder Internet da ist. Pro Karte / Abschnitt gewinnt der neuere Stand, Prüfungsergebnisse werden vereinigt.
-Code: `src/sync/` (Anmeldung per OAuth PKCE ohne Server, Microsoft Graph).
+Code: `src/sync/` (Anmeldung per OAuth PKCE ohne Server, Dropbox-API).
 
-Einrichtung (einmalig): App im Microsoft Entra Admin Center registrieren und die Anwendungs-ID in
-`src/sync/config.ts` (`CLIENT_ID`) eintragen; ohne ID ist die Funktion ausgeblendet. Details stehen in der Datei.
+Einrichtung (einmalig): App in der Dropbox App Console registrieren und den App-Key in
+`src/sync/config.ts` (`APP_KEY`) eintragen; ohne ID ist die Funktion ausgeblendet. Details stehen in der Datei.
 
 ## Struktur
 

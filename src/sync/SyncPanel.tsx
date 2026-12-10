@@ -11,7 +11,7 @@ function time(ms?: number) {
     : d.toLocaleString('de-CH', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
-/** Verbindung zu OneDrive auf der Startseite */
+/** Verbindung zu Dropbox auf der Startseite */
 export default function SyncPanel() {
   const [s, setS] = useState(getSyncState);
   useEffect(() => {
@@ -22,12 +22,12 @@ export default function SyncPanel() {
 
   if (!syncConfigured()) return null;
 
-  if (s.kind === 'off') {
+  if (s.kind === 'off' || (s.kind === 'error' && !s.account)) {
     return (
-      <div className="sync-panel">
-        <span>☁️ Fortschritt auf all deinen Geräten nutzen</span>
+      <div className={'sync-panel' + (s.kind === 'error' ? ' warn' : '')}>
+        <span>☁️ {s.kind === 'error' ? 'Verbinden hat nicht geklappt. Nochmals versuchen?' : 'Fortschritt auf all deinen Geräten nutzen'}</span>
         <button className="btn small" onClick={connect}>
-          Mit OneDrive verbinden
+          Mit Dropbox verbinden
         </button>
       </div>
     );
@@ -39,7 +39,7 @@ export default function SyncPanel() {
       : s.kind === 'offline'
         ? 'Offline, wird später synchronisiert'
         : s.kind === 'login'
-          ? 'Anmeldung abgelaufen'
+          ? 'Verbindung abgelaufen'
           : s.kind === 'error'
             ? `Fehler: ${s.message}`
             : s.lastSync
@@ -49,7 +49,7 @@ export default function SyncPanel() {
   return (
     <div className={'sync-panel' + (s.kind === 'login' || s.kind === 'error' ? ' warn' : '')}>
       <span>
-        ☁️ OneDrive{s.account ? ` (${s.account})` : ''}: {status}
+        ☁️ Dropbox{s.account ? ` (${s.account})` : ''}: {status}
       </span>
       <span className="sync-actions">
         {s.kind === 'login' ? (
@@ -64,7 +64,7 @@ export default function SyncPanel() {
         <button
           className="btn ghost small"
           onClick={() => {
-            if (confirm('OneDrive-Verbindung auf diesem Gerät trennen? Der Fortschritt bleibt auf dem Gerät und in OneDrive.')) disconnect();
+            if (confirm('Dropbox-Verbindung auf diesem Gerät trennen? Der Fortschritt bleibt auf dem Gerät und in Dropbox.')) disconnect();
           }}
         >
           Trennen
