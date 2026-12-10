@@ -18,12 +18,17 @@ import { shuffle } from './srs';
 type RichC = ComponentType<{ text: string }>;
 
 const LETTERS = 'ABCDEFG';
+const KEINE = /^Keine der Antworten/;
 
 /** Antwortoptionen bzw. Kprim-Aussagen mischen, damit die Position nichts verrät */
 export function prepareQuestion(q: QuizQuestion): QuizQuestion {
   if (isNum(q)) return q;
   if (isKprim(q)) return { ...q, statements: shuffle(q.statements) };
-  const opts = shuffle(q.options.map((text, i) => ({ text, ok: i === q.correct })));
+  if (q.fixedOrder) return q;
+  const all = q.options.map((text, i) => ({ text, ok: i === q.correct }));
+  // «Keine der Antworten ist richtig» bleibt wie in der Prüfung an letzter Stelle
+  const last = all.filter((o) => KEINE.test(o.text));
+  const opts = [...shuffle(all.filter((o) => !KEINE.test(o.text))), ...last];
   return { ...q, options: opts.map((o) => o.text), correct: opts.findIndex((o) => o.ok) };
 }
 

@@ -9,6 +9,7 @@
  *   (F. 32), (LB S. 7)    → kleine Quellenmarke (Folie des Kapitels bzw. Anderson-Seite)
  *   [Web]                 → blaue Marke: Ergänzung aus einer Internetquelle der Notizen
  *   [Ergänzung]           → gelbe Marke: steht weder auf den Folien noch in der Zusammenfassung
+ *   (Zus. Levin)          → Ergänzung aus Levins Zusammenfassung bzw. Probeklausur (Vorjahr), nur wo es hier fehlte
  */
 
 export type ChapterId = 'einfuehrung' | 'wahrnehmung' | 'vorstellungen' | 'aufmerksamkeit' | 'gedaechtnis';
@@ -189,6 +190,10 @@ export interface MCQuestion {
   options: string[];
   correct: number;
   why: string;
+  /** im Stil der Probeklausur (Dez. 2023, Zus. Levin) geschrieben */
+  oldExam?: boolean;
+  /** Optionen nicht mischen (z. B. «Antworten A–C sind richtig») */
+  fixedOrder?: boolean;
 }
 
 /** Kprim-Frage: vier Aussagen, jede ist richtig oder falsch */
