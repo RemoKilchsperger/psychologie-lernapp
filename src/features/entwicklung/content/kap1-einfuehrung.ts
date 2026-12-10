@@ -212,6 +212,25 @@ export const kap1: Chapter = {
           title: 'Moodle: «Erläuterungen zu Stabilität»',
           text: 'Die Moodle-Einheit zur Stabilität ist prüfungsrelevant. Kernidee: Stabilität meint meist die **Stabilität der Rangpositionen** (Korrelation derselben Personen über zwei Zeitpunkte) – sie lässt sich nur im **Längsschnitt** berechnen. (F. 17; LB S. 58)',
         },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Absolute Stabilität',
+              text: 'Übereinstimmung des **Gruppenmittelwerts** über die Zeit (die Ausprägung bleibt gleich hoch). (Zus. Levin; Moodle «Was ist Stabilität»)',
+            },
+            {
+              term: 'Differentielle Stabilität',
+              text: 'Übereinstimmung der **Rangpositionen** über die Zeit, nachgewiesen über die **Korrelation** zweier Messzeitpunkte; nur im Längsschnitt messbar. Der Lohaus behandelt nur diese Form. Intelligenz ist differentiell stabiler als viele Merkmale des Sozialverhaltens – darauf beruhen Prognosen. (Zus. Levin; LB S. 58)',
+            },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Absolute und differentielle Stabilität sind unabhängig',
+          text: 'Steigen alle Kinder **gleich stark** an, bleibt die Rangfolge erhalten → differentielle Stabilität **hoch**, absolute Stabilität **tief** (der Mittelwert hat sich verändert). (Zus. Levin)',
+        },
       ],
     },
     {

@@ -40,7 +40,7 @@ const TONE_LABEL: Record<string, string> = {
 /** Markup der Rich-Komponenten entfernen: **fett**, *kursiv*, Quellenmarken, [Web], [Ergänzung], Indizes */
 export function stripMarkup(s: string) {
   return s
-    .replace(/\((?:[A-ZÄÖÜ][a-zäöü]+\.\s)?(?:F\.\s?\d|Fol\.|LB\s?S\.|LB\sKap\.|Notiz|VL(?=[);])|B\d|Leitfrage|S\.\s?\d)[^)]*\)/g, '')
+    .replace(/\((?:[A-ZÄÖÜ][a-zäöü]+\.\s)?(?:F\.\s?\d|Fol\.|LB\s?S\.|LB\sKap\.|Notiz|VL(?=[);])|B\d|Leitfrage|Zus\.|S\.\s?\d)[^)]*\)/g, '')
     .replace(/\[(?:Web|Ergänzung)\]/g, '')
     .replace(/\*\*/g, '')
     .replace(/(^|[^\p{L}])\*([^*\s][^*]*?)\*(?!\p{L})/gu, '$1$2')

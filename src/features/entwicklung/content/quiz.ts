@@ -1,7 +1,7 @@
-import type { MCQuestion } from '../model';
+import type { QuizQuestion } from '../model';
 
-/** MC-Fragen zur Prüfungsvorbereitung. Optionen werden im Quiz gemischt. */
-export const quiz: MCQuestion[] = [
+/** MC-Fragen (A-Typ und Kprim) zur Prüfungsvorbereitung. Optionen werden im Quiz gemischt. */
+export const quiz: QuizQuestion[] = [
   // ── 1 Grundbegriffe & Methoden ─────────────────────────────
   {
     id: 'e-def',
@@ -2276,4 +2276,245 @@ export const quiz: MCQuestion[] = [
     why: 'Der Anstieg geht v. a. auf männliche, einheimische Jugendliche zurück. Lösung: konzertierte Aktion von Schule, Elternhaus und Jugendsozialarbeit.',
   },
 
+  // ── Ergänzungen aus Levins Zusammenfassung: A-Typ ───────────────────
+  {
+    id: 'lv-stab-a',
+    ch: 'einfuehrung',
+    q: 'Alle Kinder einer Klasse vergrössern ihren Wortschatz innerhalb eines Jahres gleich stark. Was gilt für die Stabilität des Wortschatzes?',
+    options: [
+      'Differentielle Stabilität hoch, absolute Stabilität tief',
+      'Absolute Stabilität hoch, differentielle Stabilität tief',
+      'Beide Formen der Stabilität sind hoch',
+      'Beide Formen der Stabilität sind tief',
+      'Stabilität lässt sich nur im Querschnitt beurteilen',
+    ],
+    correct: 0,
+    why: 'Die Rangfolge bleibt gleich (Korrelation hoch → differentielle Stabilität hoch), der Mittelwert steigt (absolute Stabilität tief). Beide Formen sind unabhängig. (Zus. Levin)',
+  },
+  {
+    id: 'lv-ei-paradigma',
+    ch: 'lernen',
+    q: 'Bilder erscheinen abwechselnd links und rechts. Nach einigen Durchgängen blickt ein Säugling schon vor dem nächsten Bild auf die richtige Seite. Welche Methode und welche Lernform liegen vor?',
+    options: [
+      'Erwartungs-Induktions-Paradigma – Assoziationslernen',
+      'Erwartungs-Enttäuschungs-Paradigma – intuitives physikalisches Wissen',
+      'Präferenzparadigma – Diskrimination',
+      'Paradigma der verzögerten Nachahmung – Gedächtnis',
+      'Mobile-Experiment – Kontingenzlernen',
+    ],
+    correct: 0,
+    why: 'Der antizipierende Blick zeigt, dass der Säugling den Zusammenhang zwischen Reizen erkannt hat (Assoziationslernen). Beim Kontingenzlernen geht es um das eigene Verhalten und seine Folge. (Zus. Levin)',
+  },
+  {
+    id: 'lv-orientierung',
+    ch: 'lernen',
+    q: 'Was gilt laut FAQ der Dozentin für Dishabituation und Orientierungsreaktion?',
+    options: [
+      'Die Orientierungsreaktion zeigt an, dass Dishabituation stattgefunden hat',
+      'Beide Begriffe sind gleichbedeutend',
+      'Die Orientierungsreaktion ist die Abnahme der Reaktion bei wiederholtem Reiz',
+      'Dishabituation zeigt an, dass eine Orientierungsreaktion stattgefunden hat',
+      'Die Orientierungsreaktion zeigt sich an steigender Herzrate',
+    ],
+    correct: 0,
+    why: 'Dishabituation = erneute Reaktionszunahme bei einem neuen Reiz. Die Orientierungsreaktion (längeres Hinschauen, sinkende Herzrate) ist der Indikator dafür. (Zus. Levin)',
+  },
+  {
+    id: 'lv-sprachfolge',
+    ch: 'sprache',
+    q: 'Welche Reihenfolge der frühen Sprachproduktion ist richtig?',
+    options: [
+      'Gurren → Plappern → holophrasische Phase → Vokabelspurt → telegrafische Sprache',
+      'Plappern → Gurren → holophrasische Phase → telegrafische Sprache → Vokabelspurt',
+      'Gurren → holophrasische Phase → Plappern → Vokabelspurt → telegrafische Sprache',
+      'Plappern → holophrasische Phase → Gurren → Vokabelspurt → telegrafische Sprache',
+      'Gurren → Plappern → telegrafische Sprache → holophrasische Phase → Vokabelspurt',
+    ],
+    correct: 0,
+    why: 'Gurren ab ca. 2 Monaten, Plappern ab ca. 6 Monaten, erste Wörter um 12 Monate (Einwortsätze), Vokabelspurt in der 2. Hälfte des 2. Lebensjahrs, Zwei- und Mehrwortsätze (telegrafisch) ab ca. 18–24 Monaten. Altersangaben werden nicht direkt abgefragt, die Reihenfolge schon. (Zus. Levin)',
+  },
+  {
+    id: 'lv-imaginaer',
+    ch: 'jugend',
+    q: 'Eine 14-Jährige ist überzeugt, dass morgen die ganze Klasse ihren Pickel bemerken und darüber reden wird. Welches Konzept beschreibt das am besten?',
+    options: [
+      'Imaginäres Publikum (Jugendegozentrismus nach Elkind)',
+      'Egozentrismus der präoperationalen Stufe (Piaget)',
+      'Feindseliger Attributionsfehler',
+      'Reflexive Prädikatenselbstzuweisung',
+      'Rollendiffusion',
+    ],
+    correct: 0,
+    why: 'Jugendliche denken formal-operational, überschätzen aber, wie sehr andere auf sie achten (imaginäres Publikum) und wie einzigartig ihr Erleben ist → Überdramatisierung. (Zus. Levin)',
+  },
+
+  // ── Ergänzungen aus Levins Zusammenfassung: Kprim wie in der Prüfung ──
+  {
+    id: 'lv-kp-stabilitaet',
+    ch: 'einfuehrung',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zur Stabilität (richtig oder falsch).',
+    statements: [
+      { text: 'Differentielle Stabilität wird über die Korrelation derselben Personen zwischen zwei Messzeitpunkten erfasst.', ok: true, why: 'Rangpositionen bleiben gleich → Korrelation. (Zus. Levin)' },
+      { text: 'Steigen alle Kinder gleich stark an, ist die absolute Stabilität hoch.', ok: false, why: 'Der Mittelwert ändert sich → absolute Stabilität **tief**; die differentielle ist hoch. (Zus. Levin)' },
+      { text: 'Absolute und differentielle Stabilität sind voneinander unabhängig.', ok: true, why: 'Die eine kann hoch sein, während die andere tief ist. (Zus. Levin)' },
+      { text: 'Differentielle Stabilität lässt sich auch im Querschnitt berechnen.', ok: false, why: 'Es braucht dieselben Personen zu zwei Zeitpunkten → nur im **Längsschnitt**. (LB S. 58)' },
+    ],
+  },
+  {
+    id: 'lv-kp-designs',
+    ch: 'einfuehrung',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu Methoden und Anlage-Umwelt (richtig oder falsch).',
+    statements: [
+      { text: 'Im Querschnitt sind Alter und Kohorte konfundiert.', ok: true, why: 'Verschiedene Altersgruppen = verschiedene Geburtsjahrgänge. (LB S. 55)' },
+      { text: 'Im Längsschnitt sind Alter und Kohorte konfundiert.', ok: false, why: 'Im Längsschnitt sind Alter und **Testzeitpunkt** konfundiert (dazu Testungseffekte). (LB S. 57)' },
+      { text: 'Eine Erblichkeitsschätzung von .50 bedeutet, dass die Intelligenz einer einzelnen Person zur Hälfte genetisch bedingt ist.', ok: false, why: 'Erblichkeit bezieht sich auf die **Variation in einer Population**, Rückschlüsse auf den Einzelfall sind nicht möglich. (Zus. Levin)' },
+      { text: 'Der IQ von Adoptivkindern gleicht sich mit dem Alter eher dem der leiblichen Eltern an.', ok: true, why: 'Aktive und evozierende Anlage-Umwelt-Korrelationen werden mit wachsender Unabhängigkeit wichtiger. (LB S. 73)' },
+    ],
+  },
+  {
+    id: 'lv-kp-faq-lernen',
+    ch: 'lernen',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu Begriffen des Lernens (richtig oder falsch).',
+    statements: [
+      { text: 'Dishabituation und Orientierungsreaktion bezeichnen dasselbe.', ok: false, why: 'Die Orientierungsreaktion **zeigt an**, dass Dishabituation stattfand. (Zus. Levin, FAQ)' },
+      { text: 'Operantes Konditionieren wird auch instrumentelles Lernen genannt.', ok: true, why: 'Es beruht auf Kontingenzlernen. (Zus. Levin, FAQ)' },
+      { text: 'Kontingenzlernen setzt kausales Denken voraus.', ok: false, why: 'Es reicht, einen Zusammenhang (z. B. gleichzeitiges Auftreten) zu erkennen. (Zus. Levin, FAQ)' },
+      { text: 'Beobachtungslernen, Nachahmung und Modelllernen werden gleichbedeutend verwendet.', ok: true, why: 'So in der FAQ zur Prüfung. (Zus. Levin, FAQ)' },
+    ],
+  },
+  {
+    id: 'lv-kp-saeugling-lernen',
+    ch: 'lernen',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zum frühen Lernen (richtig oder falsch).',
+    statements: [
+      { text: 'Ein antizipierender Blick im Erwartungs-Induktions-Paradigma zeigt, dass ein Säugling eine Regel in einer Reizfolge erkannt hat.', ok: true, why: 'Methode für Assoziationslernen. (Zus. Levin)' },
+      { text: 'Assoziationslernen betrifft den Zusammenhang zwischen eigenem Verhalten und dessen Konsequenz.', ok: false, why: 'Das ist **Kontingenzlernen**. Assoziationslernen = Zusammenhang zwischen Reizen. (Zus. Levin)' },
+      { text: 'Habituation lässt sich schon bei Föten im letzten Schwangerschaftsdrittel nachweisen.', ok: true, why: 'Ab ca. 28 Wochen. (Zus. Levin)' },
+      { text: 'Direkt nach der Habituation bevorzugen Säuglinge eher den vertrauten Reiz.', ok: false, why: 'Direkt danach das **Neue** (Kurzzeitgedächtnis), nach längerer Pause das Vertraute (Langzeitgedächtnis). (Fol. 20)' },
+    ],
+  },
+  {
+    id: 'lv-kp-verstaerkung',
+    ch: 'lernen',
+    kind: 'kprim',
+    q: 'Ein Kind quengelt im Supermarkt, die Mutter gibt ihm einen Schokoriegel, das Quengeln hört auf. Beurteilen Sie die Aussagen (richtig oder falsch).',
+    statements: [
+      { text: 'Für das Kind ist das eine positive Verstärkung des Quengelns.', ok: true, why: 'Angenehmes kommt dazu → Quengeln wird häufiger. (Zus. Levin)' },
+      { text: 'Für die Mutter ist das Aufhören des Quengelns eine negative Verstärkung.', ok: true, why: 'Unangenehmes fällt weg → ihr Nachgeben wird häufiger. (Zus. Levin)' },
+      { text: 'Negative Verstärkung senkt die Auftretenswahrscheinlichkeit eines Verhaltens.', ok: false, why: 'Verstärkung **erhöht** immer; «negativ» heisst nur «etwas fällt weg». (Fol. 21)' },
+      { text: 'Gibt die Mutter nur ab und zu nach, wird das Quengeln schneller gelöscht als bei jedem Nachgeben.', ok: false, why: 'Intermittierende Verstärkung macht Verhalten **löschungsresistenter**. (Fol. 21)' },
+    ],
+  },
+  {
+    id: 'lv-kp-wahrnehmung',
+    ch: 'motorik',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zur frühen Wahrnehmung (richtig oder falsch).',
+    statements: [
+      { text: 'Zeigt ein Säugling keine Präferenz zwischen zwei Reizen, ist bewiesen, dass er sie nicht unterscheiden kann.', ok: false, why: 'Präferenz ≠ Diskrimination: Unterscheiden ist auch ohne Bevorzugung möglich. (Zus. Levin)' },
+      { text: 'Mit 9 Monaten unterscheiden Säuglinge Affengesichter schlechter als mit 6 Monaten.', ok: true, why: 'Perzeptuelle Einengung auf Vertrautes. (LB Kap. 7)' },
+      { text: 'Neugeborene bevorzugen die Stimme der Mutter, nicht aber jene des Vaters.', ok: true, why: 'Vermutlich wegen vorgeburtlicher Hörerfahrung. (LB Kap. 7)' },
+      { text: 'Die visuelle Klippe zeigt, dass Höhenangst angeboren ist.', ok: false, why: 'Tiefe wird früh wahrgenommen, die **Angst** entsteht mit der Fortbewegungserfahrung. (LB Kap. 7)' },
+    ],
+  },
+  {
+    id: 'lv-kp-piaget',
+    ch: 'piaget',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu Piaget (richtig oder falsch).',
+    statements: [
+      { text: 'Bei der Assimilation wird ein bestehendes Schema verändert.', ok: false, why: 'Assimilation = **einordnen** ins bestehende Schema; verändert wird es bei der Akkommodation.' },
+      { text: 'Ein präoperationales Kind meint, eine auseinandergezogene Knopfreihe enthalte mehr Knöpfe.', ok: true, why: 'Fehlende Invarianz durch Zentrierung auf eine Dimension (Länge). (Zus. Levin)' },
+      { text: 'Im Pendelversuch variieren formal-operationale Jugendliche die Faktoren systematisch einzeln.', ok: true, why: 'Länge, Gewicht und Anstosskraft werden getrennt geprüft.' },
+      { text: 'Mit Blickzeitmethoden zeigt sich Objektpermanenz später als von Piaget angenommen.', ok: false, why: '**Früher** – Piaget hat Säuglinge mit handlungsbasierten Aufgaben unterschätzt (Karottenversuch).' },
+    ],
+  },
+  {
+    id: 'lv-kp-kognition2',
+    ch: 'kognition2',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu Kognition und Intelligenz (richtig oder falsch).',
+    statements: [
+      { text: 'Im Smarties-Versuch sagen 3-Jährige meist, ein anderes Kind würde Bleistifte in der Schachtel vermuten.', ok: true, why: 'Sie gehen vom eigenen Wissensstand aus; 5-Jährige sagen «Smarties».' },
+      { text: 'Die Kategorisierung entwickelt sich von der Basisebene zur globalen Ebene.', ok: false, why: 'Umgekehrt: von **global** (ontologisch/übergeordnet) zur Basisebene.' },
+      { text: 'Fluide Intelligenz ist stark bildungsabhängig und bleibt im Alter stabil.', ok: false, why: 'Das beschreibt die **kristalline** Intelligenz; die fluide sinkt im Alter.' },
+      { text: 'Förderprogramme wie Head Start zeigen oft nur kurzfristige IQ-Effekte, aber langfristige Effekte auf Sozialverhalten und Schulabschluss.', ok: true, why: 'So im Handout Kognition 2.' },
+    ],
+  },
+  {
+    id: 'lv-kp-bindung',
+    ch: 'bindung',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zur Bindung (richtig oder falsch).',
+    statements: [
+      { text: 'Unsicher-vermeidend gebundene Kinder sind bei der Trennung physiologisch kaum gestresst.', ok: false, why: 'Sie zeigen wenig Bindungsverhalten, haben aber **erhöhtes Kortisol**.' },
+      { text: 'In der Studie von van den Boom (1994) erlaubt die zufällige Zuteilung einen Kausalschluss.', ok: true, why: 'Experiment mit Kontrollgruppe: Feinfühligkeit verursacht sichere Bindung.' },
+      { text: 'Bowlbys Monotropieannahme ist empirisch gut bestätigt.', ok: false, why: 'Kinder haben **multiple Bindungen**; die Annahme ist nicht bestätigt.' },
+      { text: 'Bonding bezeichnet die Bindung der Bezugsperson an das Kind.', ok: true, why: 'Bindung = Kind → Bezugsperson; Bonding = Bezugsperson → Kind. (LB Kap. 8.1.2)' },
+    ],
+  },
+  {
+    id: 'lv-kp-emotionen',
+    ch: 'emotionen',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zur Emotionsentwicklung (richtig oder falsch).',
+    statements: [
+      { text: 'Endogenes Lächeln tritt in den ersten Lebenswochen auch im Schlaf auf.', ok: true, why: 'Es ist noch nicht sozial; soziales Lächeln ab der 6.–10. Woche.' },
+      { text: 'Die Emotionsregulation entwickelt sich von intrapsychisch zu interpsychisch.', ok: false, why: 'Umgekehrt: von **inter**psychisch (mit Hilfe anderer) zu **intra**psychisch (selbstständig).' },
+      { text: 'Selbstreferenzielle Emotionen wie Scham setzen objektives Selbstbewusstsein voraus.', ok: true, why: 'Dazu ein Bewusstsein für Regeln und Normen → erst ab dem Kleinkindalter.' },
+      { text: 'Ein schwieriges Temperament führt zwangsläufig zu späteren Verhaltensproblemen.', ok: false, why: 'Die Zusammenhänge sind klein; entscheidend ist die **Passung** zur Umwelt.' },
+    ],
+  },
+  {
+    id: 'lv-kp-selbst',
+    ch: 'selbst',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu Selbst und Identität (richtig oder falsch).',
+    statements: [
+      { text: 'Der Selbstwert ist ein Teil des Selbstkonzepts.', ok: false, why: 'Selbstkonzept (kognitiv) und Selbstwert (affektiv) bilden **zusammen** das Selbst. (Zus. Levin)' },
+      { text: 'Die übernommene Identität ist durch Verpflichtung ohne vorangehende Krise gekennzeichnet.', ok: true, why: 'Werte der Eltern ohne Exploration übernommen (Foreclosure).' },
+      { text: 'Anders als Erikson nimmt Marcia keinen festen prototypischen Verlauf durch die Stadien an.', ok: true, why: 'Jugendliche können zwischen den Stadien wechseln. (Zus. Levin)' },
+      { text: 'Im globalen Selbstkonzept schätzen sich Jungen deutlich positiver ein als Mädchen.', ok: false, why: 'Im **globalen** Selbstkonzept gibt es keinen Geschlechtsunterschied, im **mathematischen** schätzen sich Jungen positiver ein. (Zus. Levin)' },
+    ],
+  },
+  {
+    id: 'lv-kp-sozial',
+    ch: 'sozial',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu sozialen Beziehungen (richtig oder falsch).',
+    statements: [
+      { text: 'Autoritative und autoritäre Eltern unterscheiden sich vor allem in der Menge der Lenkung.', ok: false, why: 'Der Unterschied ist **qualitativ**: autoritativ = angemessene, erklärte Regeln; autoritär = Regeln nach eigenen Interessen, harte Strafen. (VL)' },
+      { text: 'Die wichtigste Informationsquelle für elterliches Monitoring ist die Mitteilungsbereitschaft der Jugendlichen.', ok: true, why: 'Nicht Kontrolle oder aktives Nachfragen. (VL)' },
+      { text: 'Ignorierte Kinder erhalten wenige positive und viele negative Nennungen.', ok: false, why: 'Ignoriert = **wenige / wenige**; wenige / viele = abgelehnt.' },
+      { text: 'Für Scheidungskinder schützt die Qualität und Kontinuität der Beziehung zum getrennt lebenden Elternteil mehr als die blosse Häufigkeit der Kontakte.', ok: true, why: '(Zus. Levin)' },
+    ],
+  },
+  {
+    id: 'lv-kp-jugend',
+    ch: 'jugend',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zum Jugendalter (richtig oder falsch).',
+    statements: [
+      { text: 'Das «imaginäre Publikum» beschreibt das Gefühl Jugendlicher, ständig von allen beobachtet und bewertet zu werden.', ok: true, why: 'Jugendegozentrismus nach Elkind. (Zus. Levin)' },
+      { text: 'In der Pubertät wird Melatonin früher ausgeschüttet, deshalb werden Jugendliche abends früher müde.', ok: false, why: 'Die Ausschüttung beginnt **später** → Verschiebung zum Abendtyp.' },
+      { text: 'Ein früher Pubertätseintritt ist vor allem für Mädchen ungünstig.', ok: true, why: 'Bei Jungen ist eher ein später Eintritt ungünstig.' },
+      { text: 'Der präfrontale Kortex reift in der Jugend vor dem limbischen System.', ok: false, why: 'Umgekehrt: Das limbische System reift früh, der präfrontale Kortex zuletzt → Reifungsungleichgewicht.' },
+    ],
+  },
+  {
+    id: 'lv-kp-abweichungen',
+    ch: 'abweichungen',
+    kind: 'kprim',
+    q: 'Beurteilen Sie die folgenden Aussagen zu problematischen Entwicklungen (richtig oder falsch).',
+    statements: [
+      { text: 'Delinquentes Verhalten ist immer auch aggressiv.', ok: false, why: 'Drogenbesitz ist delinquent, aber nicht aggressiv.' },
+      { text: 'Der jugendbegrenzte Pfad (adolescence-limited) ist häufig und hat eine gute Prognose, wenn kein Strafregister entsteht.', ok: true, why: 'Moffitt (1993).' },
+      { text: 'Vollendete Suizide sind im Jugendalter bei Mädchen häufiger als bei Jungen.', ok: false, why: 'Vollendete Suizide häufiger bei **Jungen**, Suizidversuche häufiger bei Mädchen.' },
+      { text: 'Bei Kindern zeigt sich Depression eher in körperlichen Beschwerden und Verhalten als in den klassischen Erwachsenensymptomen.', ok: true, why: 'Z. B. Bauchweh, Weinen, Gereiztheit.' },
+    ],
+  },
 ];

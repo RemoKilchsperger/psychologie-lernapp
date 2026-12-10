@@ -240,6 +240,12 @@ export const kap10: Chapter = {
           ],
         },
         {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Widerspruch im Lohaus: Wann ist der Tiefpunkt?',
+          text: 'Kap. 17.2.2 (Jugendalter) beschreibt den Selbstwert **kurvilinear** mit Tiefpunkt bei ca. **12–13 Jahren**, Kap. 13.3 ein Absinken bis in die **späte Jugend**. Beide Kapitel sind prüfungsrelevant. Sicher ist: Absinken von der Kindheit in die Jugend, Mädchen stärker betroffen. Wird nach dem Zeitpunkt gefragt, auf den Kontext achten (Thema Selbst → eher 13.3). (Zus. Levin)',
+        },
+        {
           t: 'study',
           title: 'Vier Verlaufsgruppen des Selbstwerts',
           source: 'Zimmerman et al., 1997',

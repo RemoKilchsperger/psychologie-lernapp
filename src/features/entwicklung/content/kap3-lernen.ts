@@ -58,6 +58,22 @@ export const kap3: Chapter = {
           tone: 'notiz',
           text: 'Kinder bevorzugen meist das Neue; mit zeitlicher Verzögerung wird das Vertraute präferiert. (Fol. 20; Notiz)',
         },
+        {
+          t: 'p',
+          text: '**Schon pränatal:** Habituation ist bei Föten ab ca. **28 Wochen** nachweisbar. Wer **schneller habituiert**, zeigt später im Mittel **höhere intellektuelle Leistungen**. (Zus. Levin)',
+        },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          title: 'FAQ zur Prüfung: Begriffe beim Lernen',
+          text: [
+            '**Dishabituation ≠ Orientierungsreaktion:** Die Orientierungsreaktion (längeres Hinschauen, sinkende Herzrate) **zeigt an**, dass Dishabituation stattgefunden hat.',
+            '**Operantes Konditionieren = instrumentelles Lernen**; es beruht auf Kontingenzlernen.',
+            '**Beobachtungslernen = Nachahmung = Modelllernen.**',
+            '**Kontingenz ≠ Kausalität:** Für Kontingenzlernen reicht es, einen Zusammenhang (z. B. gleichzeitiges Auftreten) zu erkennen – kausales Denken ist nicht nötig.',
+            'Massgebend sind die Definitionen im Lohaus Kap. 9.1. (Zus. Levin)',
+          ],
+        },
       ],
     },
     {
@@ -92,6 +108,14 @@ export const kap3: Chapter = {
             {
               term: 'Kontingenzlernen',
               text: 'Säuglinge lernen in Minuten den Zusammenhang zwischen Strampeln und einem Mobile; frühes Kontingenzlernen korreliert mit Intelligenz im Kindergartenalter. (Fol. 21)',
+            },
+            {
+              term: 'Assoziationslernen',
+              text: 'Säuglinge erkennen **Zusammenhänge zwischen Reizen** (umweltbasierte Kontingenz), z. B. auf welcher Bildschirmseite der nächste Reiz erscheint. Abgrenzung: Kontingenzlernen = Zusammenhang zwischen **eigenem Verhalten** und Konsequenz. (Zus. Levin; LB Kap. 9.1)',
+            },
+            {
+              term: 'Erwartungs-Induktions-Paradigma',
+              text: 'Methode für Assoziationslernen: Reize erscheinen in einer **regelhaften Folge** (links – rechts – links …). Blickt der Säugling **vor** dem nächsten Reiz an die richtige Stelle (antizipierender Blick), hat er die Regel erkannt. Nicht verwechseln mit dem Erwartungs-**Enttäuschungs**-Paradigma (unmögliches Ereignis wird länger angeschaut). (Zus. Levin; LB Kap. 3.4)',
             },
           ],
         },

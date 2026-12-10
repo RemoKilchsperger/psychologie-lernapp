@@ -134,6 +134,15 @@ export const kap12: Chapter = {
           takeaway: 'In emotionalen Situationen «gewinnt» das limbische System → **Risikoverhalten**, emotionaler Reaktionsstil. (F. 15; LB S. 315)',
         },
         { t: 'widget', w: 'casey' },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Jugendegozentrismus (Elkind)',
+              text: 'Kognitive Besonderheit der Jugend trotz formal-operationalem Denken: **imaginäres Publikum** (das Gefühl, alle schauen auf einen und bewerten einen) und der Glaube an die eigene **Einzigartigkeit** → Überdramatisierung. Nicht verwechseln mit dem Egozentrismus präoperationaler Kinder (Piaget). (Zus. Levin; LB Kap. 17.2)',
+            },
+          ],
+        },
       ],
     },
     {
