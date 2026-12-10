@@ -453,6 +453,7 @@ export const leitfragen: Leitfrage[] = [
       'Athener Philosoph (**470–399 v.d.Z.**), «der sprechende Philosoph» (keine Schriften).',
       'Einsicht ins eigene **Nichtwissen** ist der Ausgangspunkt der Erkenntnis.',
       '**Mäeutik** («Hebammenkunst»): Durch Fragen wird Nichtwissen in Wissen verwandelt – kann **kognitive Dissonanz** auslösen.',
+      'Zwei Schritte: **Elenktik** (Überführung des Nichtwissens) → **Protreptik** (Hinführung zur eigenen Einsicht); dazu die **sokratische Ironie**. (Zus. Levin)',
     ],
   },
 
@@ -479,6 +480,7 @@ export const leitfragen: Leitfrage[] = [
     a: [
       'Weiterentwicklung griechischer und römischer Philosophie, **frei von christlichen Einschränkungen**; Bagdad unter al-Ma’mun: Rationalismus, Toleranz.',
       'Für Europa: **Bewahrung und Weitergabe antiken Wissens**.',
+      '**Haus der Weisheit** in Bagdad: Übersetzung ins Arabische, Kommentare und Weiterentwicklung; **Averroes** kommentierte Aristoteles (→ Scholastik), **Alhazen** erneuerte die Optik experimentell. Über lateinische Übersetzungen kam das Wissen nach Europa zurück. (Zus. Levin)',
     ],
   },
   {
@@ -596,6 +598,7 @@ export const leitfragen: Leitfrage[] = [
       '**Induktion:** vom Einzelnen aufs Allgemeine.',
       'Hermann lebt im Wasser, Hermann ist ein Fisch … → Alle Fische leben im Wasser.',
       'Jeder Schwan, den ich gesehen habe, war weiss → Alle Schwäne sind weiss.',
+      'Systematisch nach **Mill**: Übereinstimmung (Panik in Lift, Kino, Flugzeug → Enge als Ursache), Unterschied (Experimental- vs. Kontrollgruppe), gleichzeitige Änderungen (Kovariation). (Zus. Levin)',
       'Problem: Zeit & Vollständigkeit (Induktionsproblem).',
     ],
   },

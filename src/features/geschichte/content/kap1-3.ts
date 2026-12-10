@@ -262,6 +262,8 @@ export const kap2: Chapter = {
             'Hinterliess **keine eigenen Schriften** – überliefert durch **Platon** (und Xenophon); die Philosophen vor ihm heissen **Vorsokratiker**. (B2/F. 39; LB S. 31, 39)',
             '**«Ich weiss, dass ich nichts weiss.»** → Einsicht in die Grenzen des eigenen Wissens als Ausgangspunkt des **Fragens statt Belehrens**.',
             '**Sokratischer Dialog – Mäeutik** («Hebammenkunst» [Ergänzung]): Durch Fragen wird **Nichtwissen in Wissen** verwandelt; Fragen decken **Widersprüche** auf und können **kognitive Dissonanz** auslösen (moderner Begriff: Festinger, 1957) → Umdenken. (B2/F. 39)',
+            'Ablauf der Mäeutik in zwei Schritten: **Elenktik** («Kunst der Überführung»: das Gegenüber wird durch Nachfragen seines Nichtwissens überführt) → **Protreptik** («Kunst der Hinwendung»: weiteres Fragen führt zur eigenen Einsicht). Sokrates gab dabei vor, selbst nichts zu wissen (**sokratische Ironie**) – «Nur die Erkenntnis, die von innen kommt, ist wahre Einsicht.» (Zus. Levin)',
+            'Philosophierte öffentlich auf dem **Marktplatz** mit Menschen aller Schichten; wurde wegen **Gottlosigkeit und Verführung der Jugend** angeklagt und starb durch den **Schierlingsbecher** (Gift). (Zus. Levin)',
           ],
         },
       ],
@@ -300,7 +302,7 @@ export const kap2: Chapter = {
           dates: '384–322 v.d.Z.',
           tag: 'monistisch · Erfahrung',
           items: [
-            '**Schüler Platons** und Lehrer an dessen Akademie (Notiz), eigene Schule (**Peripatetiker**) **335 v. Chr.** (LB S. 39). **Erster Systematiker:** Gedanken systematisch entwickelt; **Logik & Analytik** (Widerspruchsfreiheit: ein Satz ist entweder wahr oder falsch).',
+            '**Schüler Platons** und Lehrer an dessen Akademie (Notiz), eigene Schule (**Lykeion**, «Peripatetiker» = Philosophieren im Gehen) **335 v. Chr.** (LB S. 39); zuvor Lehrer des jungen **Alexander des Grossen** (Zus. Levin). **Erster Systematiker:** Gedanken systematisch entwickelt; **Logik & Analytik** (Widerspruchsfreiheit: ein Satz ist entweder wahr oder falsch).',
             'Betonte den **Einfluss der Umwelt**: «Nichts sei im Bewusstsein, was nicht zuvor in den Sinnen gewesen ist.» (B2/F. 35)',
             '**Seele als Zweckursache / Zielgerichtetheit** (**Entelechie**, griech. telos = Ziel): Seele ist die Form/Gestalt des Körpers, die ihn auf seine Ziele ausrichtet → Parallele zur **Aktualisierungs-/Selbstverwirklichungstendenz** der Humanistischen Psychologie. (B2/F. 34; LB S. 43 f.)',
             '**Leib-Seele:** Seele kann ohne Körper nicht bestehen (monistisch). **Sehkraft-Analogie:** «Wäre das Auge ein Lebewesen, so wäre die Sehkraft seine Seele.» (B2/F. 34; LB S. 44)',
@@ -352,7 +354,7 @@ export const kap2: Chapter = {
           items: [
             {
               term: 'Säftelehre (Humoralpathologie)',
-              text: 'Früher Vertreter **Hippokrates von Kos** (460–370 v.d.Z.; LB: 460–380) – Körper enthält **Blut, Schleim, gelbe und schwarze Galle** → Gesundheit/Krankheit. (B2/F. 38; LB S. 32)',
+              text: 'Früher Vertreter **Hippokrates von Kos** (460–370 v.d.Z.; LB: 460–380) – Körper enthält **Blut, Schleim, gelbe und schwarze Galle** → Gesundheit/Krankheit. (B2/F. 38; LB S. 32) Gesund = **Eukrasie** (ausgewogene Mischung), krank = **Dyskrasie** (schlechte Mischung); Krankheit wird **rational** aus Beobachtung erklärt statt als göttlich – Abkehr von der Tempelmedizin des Heilgottes Asklepios. (Zus. Levin)',
             },
             {
               term: 'Temperamentenlehre (Galen)',
@@ -415,6 +417,14 @@ export const kap2: Chapter = {
             {
               term: 'Mäeutik',
               text: '**Sokrates:** «Hebammenkunst» – durch gezieltes **Fragen** Wissen selbst «zur Welt bringen» lassen; deckt Widersprüche auf (kognitive Dissonanz). (B2/F. 39)',
+            },
+            {
+              term: 'Elenktik und Protreptik',
+              text: 'Die zwei Schritte der **sokratischen Mäeutik**: **Elenktik** = Überführung – durch Nachfragen erkennt das Gegenüber sein **Nichtwissen**; **Protreptik** = Hinwendung – weiteres Fragen führt es zur **eigenen Einsicht**. (Zus. Levin)',
+            },
+            {
+              term: 'Eukrasie / Dyskrasie',
+              text: '**Säftelehre (Hippokrates):** **Eukrasie** = ausgewogene Mischung der vier Säfte = Gesundheit; **Dyskrasie** = gestörte Mischung = Krankheit. Behandlung soll das Gleichgewicht wiederherstellen (Aderlass, Brech- und Abführmittel, Diät). (Zus. Levin)',
             },
             {
               term: 'Ataraxie / Apathie',
@@ -517,6 +527,29 @@ export const kap3: Chapter = {
             'Weiterentwicklung griechischer und römischer Philosophie, **weg von den Einschränkungen christlicher Lehren**.',
             'Unter **Kalif al-Ma’mun** (Regierungszeit 813–833 [Ergänzung]): **Bagdad** als Zentrum, Rationalismus der Mu’tazila, **Toleranz** gegenüber Religionen/Kulturen; Verschmelzung mit griechischem Rationalismus → humanistische Bewegung, wie sie erst im 15. Jh. in Italien wiederkehrt (Al-Khalili, 2011).',
             'Bedeutung für Europa: Während die Kirche antike Philosophie einschränkte, wurden griechische Werke in der islamischen Welt **übersetzt, bewahrt und weiterentwickelt** – und gelangten später wieder nach Europa. (B3/F. 51–52)',
+            'Al-Ma’mun liess im **«Haus der Weisheit»** (*bait al-hikma*, Bagdad; Bibliothek und Akademie zugleich) Schriften aus aller Welt ins **Arabische** übersetzen. Arabisch wurde zur Sprache der Wissenschaft; es forschten Muslime, Juden, Christen und Perser gemeinsam. Wissen wurde auch in **Madrasas** (Lehrstätten mit eigener Bibliothek: Recht, griechische Naturphilosophie, Mathematik, Astronomie) weitergegeben. (Zus. Levin)',
+            'Die Übersetzer **kommentierten, systematisierten und interpretierten** das antike Erbe. Über **lateinische Übersetzungen** dieser arabischen Texte (v. a. aus Spanien) kam Aristoteles im Hochmittelalter zurück nach Europa – und wurde zur Grundlage der **Scholastik** (Thomas von Aquin). (Zus. Levin)',
+          ],
+        },
+        {
+          t: 'compare',
+          items: [
+            {
+              title: 'Alhazen (Ibn al-Haitham)',
+              sub: '965–1039 · «Erneuerer der Optik»',
+              bullets: [
+                '**Experimentelles Vorgehen:** Mit Rohr, Formeln und geometrischen Skizzen zeigte er, dass sich **Licht geradlinig** ausbreitet und wir Gegenstände sehen, weil sie Licht **aussenden oder reflektieren** (statt «tastender» Sehstrahlen aus dem Auge).',
+                'Beschrieb das **Auge** (Linse, Glaskörper) und die **Camera obscura** (Bild steht auf dem Kopf); sein Wissen führte zum **Lesestein** (Lupe). (Zus. Levin)',
+              ],
+            },
+            {
+              title: 'Averroes (Ibn Rushd)',
+              sub: '1126–1198 · Córdoba (Spanien)',
+              bullets: [
+                'Versah die Werke des **Aristoteles mit Kommentaren** – prägte damit das Denken der späten **Scholastiker**.',
+                'Trennte **Religion** («für das Volk») und **Philosophie** («für die Gelehrten»); der Koran fordere zum Nachdenken auf. Wurde des Frevels angeklagt, seine Philosophie abgelehnt. (Zus. Levin)',
+              ],
+            },
           ],
         },
       ],
@@ -598,6 +631,22 @@ export const kap3: Chapter = {
             {
               term: 'Islamic golden age',
               text: 'Blütezeit des Islams (u. a. 9. Jh., Bagdad, **Kalif al-Ma’mun**, rationalistische **Mu’tazila** – freier Wille): griechische Philosophie wird übersetzt, bewahrt, weiterentwickelt und später an Europa weitergegeben. (B3/F. 51–52; Al-Khalili, 2011)',
+            },
+            {
+              term: 'Haus der Weisheit (bait al-hikma)',
+              text: 'Bibliothek und Akademie in **Bagdad**, unter Kalif **al-Ma’mun** (813–833) ausgebaut: Schriften aus aller Welt (v. a. griechische) wurden ins **Arabische übersetzt**, kommentiert und weiterentwickelt → Beginn des goldenen Zeitalters der Wissenschaft im Islam. (Zus. Levin)',
+            },
+            {
+              term: 'Averroes (Ibn Rushd)',
+              text: '1126–1198, Córdoba: **Aristoteles-Kommentator**; trennte Religion («für das Volk») und Philosophie («für die Gelehrten»). Über lateinische Übersetzungen prägte er die späte **Scholastik**. (Zus. Levin)',
+            },
+            {
+              term: 'Alhazen (Ibn al-Haitham)',
+              text: '965–1039, «Erneuerer der **Optik**»: experimentell gezeigt, dass Licht sich geradlinig ausbreitet und Gegenstände Licht aussenden/reflektieren; beschrieb Auge und **Camera obscura** → Grundlage des **Lesesteins**. (Zus. Levin)',
+            },
+            {
+              term: 'Patristik',
+              text: 'Lehre der **Kirchenväter** (bis ca. 8. Jh., z. B. **Augustinus**): Auslegung des Glaubens auf Basis der Bibel; antike Philosophie als heidnisch abgewertet, aber passende Stellen (v. a. **Platon**) übernommen. Danach folgt die **Scholastik** (11.–14. Jh.). (Zus. Levin)',
             },
             {
               term: 'Humanismus',

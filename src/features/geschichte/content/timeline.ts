@@ -125,7 +125,11 @@ export const items: TimelineItem[] = [
   },
   {
     id: 'islam', lane: 'seele', row: 3, label: 'Islam. Blütezeit (9. Jh.)', from: 820, date: 'v. a. 9. Jh.; al-Ma’mun regierte 813–833 [Ergänzung]', star: true, ch: 'mittelalter',
-    text: '«Islamic golden age»: Weiterentwicklung griechischer/römischer Philosophie; **Bagdad** unter al-Ma’mun, Toleranz, Rationalismus. Bewahrung und Weitergabe antiken Wissens an Europa.',
+    text: '«Islamic golden age»: Weiterentwicklung griechischer/römischer Philosophie; **Bagdad** unter al-Ma’mun, Toleranz, Rationalismus. Bewahrung und Weitergabe antiken Wissens an Europa. Im **Haus der Weisheit** wurden Schriften ins Arabische übersetzt und kommentiert (Zus. Levin).',
+  },
+  {
+    id: 'alhazen-averroes', lane: 'seele', row: 5, label: 'Alhazen · Averroes', from: 965, to: 1198, date: 'Alhazen 965–1039 · Averroes 1126–1198', ch: 'mittelalter',
+    text: '**Alhazen** (Ibn al-Haitham): experimentelle Optik, Camera obscura → Lesestein. **Averroes** (Ibn Rushd): Aristoteles-Kommentare → Grundlage der späten Scholastik in Europa. (Zus. Levin)',
   },
   {
     id: 'bacon', lane: 'seele', row: 3, label: 'Bacon (Empirismus)', from: 1561, to: 1626, date: '1561–1626', ch: 'neuzeit',
