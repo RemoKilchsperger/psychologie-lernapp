@@ -7,6 +7,7 @@
  *   (B3/F. 54), (LB S. 83), (Notiz), (Leitfrage) → kleine Quellenmarke
  *   Folienangaben: Blöcke 1–9 nach durchgehender Nummerierung, Blöcke 10–12 innerhalb des Foliensatzes.
  *   [Ergänzung]                                → Marke «Ergänzung» (weder Folie noch Lehrbuch)
+ *   (Zus. Levin)                               → aus den Zusammenfassungen früherer Jahrgänge (Ordner «Levin»), nicht aus den aktuellen Folien
  */
 
 export type ChapterId = 'grundlagen' | 'antike' | 'mittelalter' | 'neuzeit' | 'psychognostik' | 'wissenschaft' | 'schulen' | 'psychiatrie' | 'tiefen' | 'jung' | 'ns' | 'lernen';

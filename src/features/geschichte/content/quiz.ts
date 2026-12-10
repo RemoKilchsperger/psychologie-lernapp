@@ -164,6 +164,30 @@ export const quiz: QuizQuestion[] = [
     ],
   },
 
+  {
+    id: 'a9', ch: 'antike',
+    q: 'In welche zwei Schritte gliedert sich die sokratische Mäeutik?',
+    options: [
+      'Elenktik (Überführung des Nichtwissens) → Protreptik (Hinführung zur eigenen Einsicht)',
+      'Deduktion (Theorie) → Induktion (Beobachtung)',
+      'Ataraxie (Seelenruhe) → Apathie (Freiheit von Leidenschaften)',
+      'Verschmelzung → Komplikation',
+    ],
+    correct: 0,
+    why: 'Erst wird das Gegenüber durch Nachfragen seines Nichtwissens überführt (Elenktik), dann durch weiteres Fragen zur Erkenntnis geführt (Protreptik). Sokrates gab dabei vor, selbst nichts zu wissen (sokratische Ironie). (Zus. Levin)',
+  },
+  {
+    id: 'a10', ch: 'antike',
+    q: 'Was bedeutet «Dyskrasie» in der hippokratischen Säftelehre?',
+    options: [
+      'Eine gestörte Mischung der Körpersäfte – Ursache von Krankheit',
+      'Die ausgewogene Mischung der Säfte – Zeichen von Gesundheit',
+      'Die Heilung im Tempelschlaf des Asklepios',
+      'Das Überwiegen des Bluts beim Sanguiniker',
+    ],
+    correct: 0,
+    why: 'Dyskrasie = schlechte Mischung (krank), Eukrasie = ausgewogene Mischung (gesund). Krankheit wird rational erklärt, nicht als göttlich. (Zus. Levin)',
+  },
   /* ───────── 3 Mittelalter ───────── */
   {
     id: 'm1', ch: 'mittelalter',
@@ -235,6 +259,40 @@ export const quiz: QuizQuestion[] = [
     ],
   },
 
+  {
+    id: 'm8', ch: 'mittelalter',
+    q: 'Was war das «Haus der Weisheit» (bait al-hikma)?',
+    options: [
+      'Bibliothek und Akademie in Bagdad, in der unter al-Ma’mun Schriften ins Arabische übersetzt wurden',
+      'Die erste Universität Europas in Bologna',
+      'Das Kloster Hildegard von Bingens',
+      'Platons Akademie in Athen',
+    ],
+    correct: 0,
+    why: 'Unter Kalif al-Ma’mun (813–833) wurden dort v. a. griechische Werke übersetzt, kommentiert und weiterentwickelt. (Zus. Levin)',
+  },
+  {
+    id: 'm9', ch: 'mittelalter',
+    q: 'Wofür ist Averroes (Ibn Rushd) für die Psychologiegeschichte bedeutsam?',
+    options: [
+      'Er kommentierte die Werke des Aristoteles und prägte so die späte Scholastik.',
+      'Er erneuerte die Optik und beschrieb die Camera obscura.',
+      'Er schrieb «Über den Gottesstaat».',
+      'Er begründete die Lehre von den vier Temperamenten.',
+    ],
+    correct: 0,
+    why: 'Averroes (1126–1198, Córdoba) = Aristoteles-Kommentator; Religion «für das Volk», Philosophie «für die Gelehrten». Die Optik ist Alhazen, der Gottesstaat Augustinus, die Temperamente Galen. (Zus. Levin)',
+  },
+  {
+    id: 'mk3', ch: 'mittelalter', kind: 'kprim',
+    q: 'Blütezeit des Islams – richtig oder falsch?',
+    statements: [
+      { text: 'Alhazen (Ibn al-Haitham) zeigte experimentell, dass sich Licht geradlinig ausbreitet.', ok: true, why: '«Erneuerer der Optik»; Auge, Camera obscura → Lesestein. (Zus. Levin)' },
+      { text: 'Arabisch war die gemeinsame Sprache der Wissenschaft, an der auch Juden, Christen und Perser forschten.', ok: true, why: 'Haus der Weisheit in Bagdad. (Zus. Levin)' },
+      { text: 'Aristoteles gelangte vor allem über Klöster in Irland zurück nach Europa.', ok: false, why: 'Über lateinische Übersetzungen arabischer Texte und Kommentare (v. a. aus Spanien). (Zus. Levin)' },
+      { text: 'Averroes verlangte, die Philosophie ganz dem Koran unterzuordnen.', ok: false, why: 'Er trennte Religion («für das Volk») und Philosophie («für die Gelehrten») und wurde deswegen des Frevels angeklagt. (Zus. Levin)' },
+    ],
+  },
   /* ───────── 4 Frühe Neuzeit ───────── */
   {
     id: 'n1', ch: 'neuzeit',
@@ -313,6 +371,32 @@ export const quiz: QuizQuestion[] = [
     ],
   },
 
+  {
+    id: 'n9', ch: 'neuzeit',
+    q: 'Eine Patientin hat Panikattacken im Lift, im vollen Kino und in der Flugzeugtoilette. Man schliesst: Die Enge ist die Ursache. Welche induktive Methode nach Mill ist das?',
+    options: ['Methode der Übereinstimmung', 'Methode des Unterschieds', 'Methode der gleichzeitigen Änderungen', 'Falsifikation'],
+    correct: 0,
+    why: 'Alle Fälle haben einen Umstand gemeinsam → dieser gilt als Ursache. Unterschied = Experimental- vs. Kontrollgruppe; gleichzeitige Änderungen = Kovariation (UV/AV). (Zus. Levin)',
+  },
+  {
+    id: 'n10', ch: 'neuzeit',
+    q: 'Welche Methode nach Mill entspricht der Logik von Experimental- und Kontrollgruppe?',
+    options: ['Methode des Unterschieds', 'Methode der Übereinstimmung', 'Methode der gleichzeitigen Änderungen', 'Deduktion'],
+    correct: 0,
+    why: 'Situationen mit und ohne Phänomen unterscheiden sich nur in einem Umstand → dieser ist (Teil der) Ursache. (Zus. Levin)',
+  },
+  {
+    id: 'n11', ch: 'neuzeit',
+    q: 'Aus welchen zwei Quellen stammen nach John Locke alle Ideen?',
+    options: [
+      'Sensation (äussere Wahrnehmung) und Reflection (innere Selbstbeobachtung)',
+      'Angeborene Ideen und göttliche Erleuchtung',
+      'Deduktion und Falsifikation',
+      'Res cogitans und res extensa',
+    ],
+    correct: 0,
+    why: 'Tabula rasa: keine angeborenen Ideen; Stufen Sinneserfahrung → Abstraktion → Wörter → Sätze. (Zus. Levin)',
+  },
   /* ───────── 5 Psychognostik ───────── */
   {
     id: 'p1', ch: 'psychognostik',

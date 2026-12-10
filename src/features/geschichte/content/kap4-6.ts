@@ -88,6 +88,20 @@ export const kap4: Chapter = {
             },
           ],
         },
+        {
+          t: 'p',
+          text: '**Locke: Von der Erfahrung zum Wissen in 4 Stufen** – (1) Sinneserfahrung erzeugt einzelne Ideen → (2) durch **Abstraktion** verallgemeinert → (3) mit **Wörtern** benannt → (4) zu **Sätzen** verbunden, was Diskurs und Erörterung ermöglicht. Quellen der Ideen: **sensation** (Wahrnehmung äusserer Dinge) und **reflection** (innere Selbstbeobachtung). (Zus. Levin)',
+        },
+        {
+          t: 'table',
+          head: ['Induktive Methode nach J. S. Mill', 'Regel', 'Beispiel → induktiver Schluss'],
+          rows: [
+            ['**Übereinstimmung**', 'Haben alle Fälle eines Phänomens **einen Umstand gemeinsam**, ist dieser die Ursache.', 'Panikattacken im Lift, im vollen Kino, in der Flugzeugtoilette → die **Enge** löst sie aus (Klaustrophobie).'],
+            ['**Unterschied**', 'Unterscheiden sich Situationen mit und ohne Phänomen nur in **einem Umstand**, ist dieser (Teil der) Ursache – Logik von **Experimental- vs. Kontrollgruppe**.', 'Kinder, die Gewaltsendungen sehen, spielen aggressiver als Kinder ohne → Gewaltsendungen machen aggressiv.'],
+            ['**Gleichzeitige Änderungen**', 'Verändern sich zwei Phänomene **gemeinsam** (Kovariation), besteht eine Kausalbeziehung – Logik von **UV und AV**.', 'CO₂-Gehalt und Temperatur steigen gemeinsam → CO₂ verursacht die Erwärmung.'],
+          ],
+          caption: 'Typische Beispiele für induktives Erkennen – mit dem Induktionsproblem: Korrelationen können fehlgedeutet werden, und nie sind alle Fälle beobachtet. (Zus. Levin)',
+        },
       ],
     },
     {
@@ -177,6 +191,14 @@ export const kap4: Chapter = {
             {
               term: 'Assoziationsprinzipien (Hume)',
               text: 'Ideen verbinden sich durch **Ähnlichkeit**, **raum-zeitliche Nähe** und **Verursachung**; Kausalität ist nur eine Idee im Geist. Grundlage späterer Lerntheorien. (B4/F. 77–78)',
+            },
+            {
+              term: 'Induktive Methoden nach Mill',
+              text: '**John Stuart Mill:** (1) **Übereinstimmung** – gemeinsamer Umstand aller Fälle = Ursache; (2) **Unterschied** – einziger Unterschied zwischen Fällen mit/ohne Phänomen = Ursache (Experimental- vs. Kontrollgruppe); (3) **gleichzeitige Änderungen** – Kovariation deutet auf Kausalität (UV/AV). Alle unterliegen dem **Induktionsproblem**. (Zus. Levin)',
+            },
+            {
+              term: 'Sensation und Reflection (Locke)',
+              text: '**John Locke:** Alle Ideen stammen aus Erfahrung – aus **sensation** (Wahrnehmung äusserer Dinge) oder **reflection** (innere Selbstbeobachtung). Stufen: Sinneserfahrung → Abstraktion → Wörter → Sätze. (Zus. Levin)',
             },
             {
               term: 'Gelegenheits- vs. planmässige Beobachtung',

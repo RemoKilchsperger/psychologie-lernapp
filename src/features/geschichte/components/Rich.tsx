@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 
-const TOKEN = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\((?:B\d|LB S\.|Notiz|Leitfrage)[^)]*\)|\[Ergänzung\])/g;
+const TOKEN = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\((?:B\d|LB S\.|Notiz|Leitfrage|Zus\.)[^)]*\)|\[Ergänzung\])/g;
 
 /**
  * Rendert **fett** als Fachbegriff, *kursiv*, Quellen wie (B3/F. 54) oder (LB S. 83) als kleine Marke
@@ -20,7 +20,7 @@ export function Rich({ text }: { text: string }) {
               Ergänzung
             </span>
           );
-        if (/^\((B\d|LB S\.|Notiz|Leitfrage)/.test(p))
+        if (/^\((B\d|LB S\.|Notiz|Leitfrage|Zus\.)/.test(p))
           return (
             <span key={i} className="ew-src" title="Quelle">
               {p.slice(1, -1)}

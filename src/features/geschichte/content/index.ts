@@ -19,7 +19,7 @@ export const EXAM_INFO = {
   date: '21.01.27',
   format: 'MC (A-Typ & Kprim, ca. 28 Fragen), 60 Min., closed book',
   sources:
-    'Foliensätze + Leitfragen Blöcke 1–11, ergänzt mit Schönpflug (2024), Geschichte und Systematik der Psychologie, 4. Aufl. Zitierweise: (B3/F. 54) = Block 3, Folie 54 · (LB S. 83) = Lehrbuchseite · ab Block 10 zählen die Folien pro Foliensatz, z. B. (B10/F. 4) · «Ergänzung» = weder Folie noch Lehrbuch, nur zum Verständnis. Bei Widersprüchen gilt die Folie.',
+    'Foliensätze + Leitfragen Blöcke 1–11, ergänzt mit Schönpflug (2024), Geschichte und Systematik der Psychologie, 4. Aufl. Zitierweise: (B3/F. 54) = Block 3, Folie 54 · (LB S. 83) = Lehrbuchseite · ab Block 10 zählen die Folien pro Foliensatz, z. B. (B10/F. 4) · «Ergänzung» = weder Folie noch Lehrbuch, nur zum Verständnis · (Zus. Levin) = aus Zusammenfassungen früherer Jahrgänge, ergänzt nur, wo es eine Leitfrage stützt. Bei Widersprüchen gilt die Folie.',
   kern: [
     '**Kontext:** Psychologie und ihre Geschichte immer im Kontext ihrer Zeit sowie der jeweiligen Menschenbilder und Paradigmen betrachten. (B1/F. 21)',
     '**«Lange Vergangenheit, kurze Geschichte»** (Ebbinghaus 1908): als eigenständige Wissenschaft erst ab 1879 (Wundt, Leipzig). (B1/F. 10, 20)',
