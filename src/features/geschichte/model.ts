@@ -120,6 +120,10 @@ export interface MCQuestion {
   options: string[];
   correct: number;
   why: string;
+  /** im Stil der Probeprüfung geschrieben (Filter «Stil Altprüfungen», bevorzugt in der Simulation) */
+  oldExam?: boolean;
+  /** Abbildung zur Frage */
+  img?: { src: string; alt: string };
 }
 
 /** Kprim-Frage: vier Aussagen, jede ist richtig oder falsch */
@@ -129,6 +133,8 @@ export interface KprimQuestion {
   kind: 'kprim';
   q: string;
   statements: { text: string; ok: boolean; why: string }[];
+  oldExam?: boolean;
+  img?: { src: string; alt: string };
 }
 
 export type QuizQuestion = MCQuestion | KprimQuestion;

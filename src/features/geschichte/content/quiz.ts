@@ -53,10 +53,10 @@ export const quiz: QuizQuestion[] = [
   },
   {
     id: 'g6', ch: 'grundlagen',
-    q: 'Welche Epoche nach Schmitthüsen & Krampen umfasst die Zeit 200 v.d.Z. bis 1600?',
+    q: 'In welcher Epoche nach Schmitthüsen & Krampen werden antike Erkenntnisse mit der christlichen Dogmenlehre verbunden?',
     options: ['Rückkehr zur Religion', 'Beginn des wissenschaftlichen Denkens', 'Ausdifferenzierung der Wissenschaften', 'Religion & Mythologie'],
     correct: 0,
-    why: 'Epoche 3: antike Erkenntnisse + christliche Dogmenlehre. (B1/F. 20)',
+    why: 'Epoche 3 «Rückkehr zur Religion»: antike Erkenntnisse + christliche Dogmenlehre. (B1/F. 20)',
   },
   {
     id: 'g7', ch: 'grundlagen',
@@ -243,7 +243,7 @@ export const quiz: QuizQuestion[] = [
     q: 'Mittelalter und Humanismus – richtig oder falsch?',
     statements: [
       { text: 'Das Christentum entwickelte laut Pongratz eine von Grund auf neue Seelenlehre.', ok: false, why: 'Es übernahm platonisches und aristotelisches Gedankengut und formte es um. (B3/F. 47)' },
-      { text: 'Die erste Universität wurde 1088 in Bologna gegründet.', ok: true, why: 'Weitere: 1365 Wien, 1460 Basel. (B3/F. 46)' },
+      { text: 'Die ersten Universitäten standen unter kirchlicher Aufsicht.', ok: true, why: 'Z. B. Bologna, Wien, Basel – je vier Fakultäten. (B3/F. 46)' },
       { text: 'Hildegard von Bingens Erkenntnisquelle waren Visionen.', ok: true, why: 'Bekannt v. a. für Heilkunde. (B3/F. 50)' },
       { text: 'Mit Humanismus und Reformation wurde die Psychologie zur «freien Kunst».', ok: true, why: 'Dogmatik und Zentralgewalt der Kirche angefochten. (B3/F. 56)' },
     ],
@@ -356,7 +356,7 @@ export const quiz: QuizQuestion[] = [
     statements: [
       { text: 'Bacon unterschied Gelegenheitsbeobachtung und planmässige Beobachtung.', ok: true, why: 'Planmässig = systematische Beobachtung, Experiment. (B4/F. 72–73)' },
       { text: 'Laut Empirismus gibt es eine vorgegebene Ordnung in der Körperwelt.', ok: false, why: 'Erfahrung ist stückhaft; keine vorgegebene Ordnung. (B4/F. 76)' },
-      { text: 'Descartes lebte laut Folie von 1596 bis 1650.', ok: true, why: 'LB: 1596–1649 – Folienvariante gilt.' },
+      { text: 'Descartes gilt als Hauptvertreter des Rationalismus.', ok: true, why: 'Erkenntnis durch den Verstand, deduktiv. (B4/F. 67)' },
       { text: 'Heute werden Induktion und Deduktion in der Wissenschaft kombiniert.', ok: true, why: 'Kreislauf von Theorie und Empirie. (B4/F. 80)' },
     ],
   },
@@ -526,10 +526,10 @@ export const quiz: QuizQuestion[] = [
     id: 'wk1', ch: 'wissenschaft', kind: 'kprim',
     q: 'Wundt und die USA – richtig oder falsch?',
     statements: [
-      { text: 'Wundt war ab 1874 Professor in Zürich.', ok: true, why: '1874 Zürich → 1875 Leipzig → 1879 Institut → 1883 Phil. Studien. (B6/F. 19)' },
-      { text: 'G. Stanley Hall gründete 1883 das erste experimentalpsychologische Labor der USA.', ok: true, why: 'An der Johns Hopkins University. (B6/F. 23)' },
+      { text: 'Wundt war vor Leipzig Professor in Zürich.', ok: true, why: '1874 Zürich → 1875 Leipzig → 1879 Institut → 1883 Phil. Studien. (B6/F. 19)' },
+      { text: 'G. Stanley Hall gründete das erste experimentalpsychologische Labor der USA.', ok: true, why: 'An der Johns Hopkins University. (B6/F. 23)' },
       { text: 'William James gilt als «Vater der amerikanischen Psychologie».', ok: true, why: '1890 «The Principles of Psychology».' },
-      { text: 'Das Harvard-Labor von James (1875) diente v. a. strengen Experimenten.', ok: false, why: 'V. a. Demonstrationen für den Unterricht, weniger experimentell. (B6/F. 23)' },
+      { text: 'Das Harvard-Labor von James diente v. a. strengen Experimenten.', ok: false, why: 'V. a. Demonstrationen für den Unterricht, weniger experimentell. (B6/F. 23)' },
     ],
   },
   {
@@ -539,7 +539,7 @@ export const quiz: QuizQuestion[] = [
       { text: 'Wundt wollte das Bewusstsein in Elemente zerlegen (Elementenpsychologie).', ok: true, why: '«Welches sind die Elemente des Bewusstseins?» (B6/F. 22)' },
       { text: 'Die Völkerpsychologie arbeitete vor allem mit Laborexperimenten.', ok: false, why: 'Sie erschliesst höhere Prozesse über Sprache, Mythen, Sitten. (B6/F. 22)' },
       { text: 'Wundt mass Emotionen über Puls, Atmung und Blutdruck.', ok: true, why: 'Physiologische Begleiterscheinungen. (B6/F. 21)' },
-      { text: 'Laut Lehrbuch gab es 1879 zunächst nur ein Versuchszimmer, das formelle Institut folgte 1883.', ok: true, why: 'Für die Prüfung gilt trotzdem 1879 als Gründungsjahr. (LB S. 226 f.)' },
+      { text: 'Als Gründungsjahr der Psychologie als Wissenschaft gilt 1879.', ok: true, why: 'Erstes Labor eigens für psychologische Experimente (Leipzig). (B6/F. 20)' },
     ],
   },
 
@@ -679,10 +679,10 @@ export const quiz: QuizQuestion[] = [
     id: 'psk1', ch: 'psychiatrie', kind: 'kprim',
     q: 'Psychiatriegeschichte – richtig oder falsch?',
     statements: [
-      { text: 'Das Hospital St. Mary of Bethlehem («Bedlam») hatte 1403 neun Plätze für Unzurechnungsfähige.', ok: true, why: '(LB S. 153)' },
-      { text: 'Zwangssterilisationen gab es ab etwa den 1880er Jahren.', ok: true, why: 'Eugen Bleuler, Burghölzli 1909. (B8/F. 59)' },
-      { text: 'Die Lobotomie wurde 1938 eingeführt.', ok: false, why: 'Lobotomie 1935, EKT 1938.' },
-      { text: 'Die universitäre Forschung 1870–1890 war eng mit der Anstaltspraxis verbunden.', ok: false, why: 'Fast ganz von der Anstaltspraxis abgekoppelt. (B8/F. 59)' },
+      { text: 'Im Hospital St. Mary of Bethlehem («Bedlam») gab es schon im Spätmittelalter Plätze für Unzurechnungsfähige.', ok: true, why: '(LB S. 153)' },
+      { text: 'Zwangssterilisationen gab es schon lange vor dem Nationalsozialismus.', ok: true, why: 'Eugen Bleuler, Burghölzli 1909. (B8/F. 59)' },
+      { text: 'Die Lobotomie war eine medikamentöse Behandlung.', ok: false, why: 'Operative Zerstörung von Hirngewebe. (B8/F. 61)' },
+      { text: 'Die universitäre Forschung im späten 19. Jh. war eng mit der Anstaltspraxis verbunden.', ok: false, why: 'Fast ganz von der Anstaltspraxis abgekoppelt. (B8/F. 59)' },
     ],
   },
   {
@@ -770,10 +770,10 @@ export const quiz: QuizQuestion[] = [
     id: 'tk1', ch: 'tiefen', kind: 'kprim',
     q: 'Freud – richtig oder falsch?',
     statements: [
-      { text: '1902 gründete Freud die Psychologische Mittwoch-Gesellschaft.', ok: true, why: '→ 1908 Wiener, 1910 Internationale Psychoanalytische Vereinigung.' },
-      { text: 'Den Todestrieb stellte Freud dem Sexualtrieb 1920 gegenüber.', ok: true, why: '(B9/F. 80)' },
+      { text: 'Aus der Psychologischen Mittwoch-Gesellschaft gingen die Wiener und die Internationale Psychoanalytische Vereinigung hervor.', ok: true, why: '(B9/F. 80)' },
+      { text: 'Später stellte Freud dem Sexualtrieb den Todestrieb gegenüber.', ok: true, why: '(B9/F. 80)' },
       { text: 'Charcot erprobte an der Salpêtrière Hypnose bei Hysterie.', ok: true, why: '(B9/F. 75)' },
-      { text: 'Der Briefwechsel «Warum Krieg?» fand 1932 zwischen Freud und Adler statt.', ok: false, why: 'Zwischen Einstein und Freud. (B9/F. 81)' },
+      { text: 'Der Briefwechsel «Warum Krieg?» fand zwischen Freud und Adler statt.', ok: false, why: 'Zwischen Einstein und Freud. (B9/F. 81)' },
     ],
   },
   {
@@ -781,7 +781,7 @@ export const quiz: QuizQuestion[] = [
     q: 'Adler und Hysterie – richtig oder falsch?',
     statements: [
       { text: 'Überkompensation kann zu neurotischen Symptomen führen.', ok: true, why: '(B9/F. 84)' },
-      { text: 'Adler war 1910 Präsident der Wiener Vereinigung für Psychoanalyse.', ok: true, why: '(B9/F. 83)' },
+      { text: 'Adler war zeitweise Präsident der Wiener Vereinigung für Psychoanalyse.', ok: true, why: '(B9/F. 83)' },
       { text: 'Adlers Menschenbild: Der Mensch ist von Natur aus böse.', ok: false, why: '«Der Mensch ist von Natur aus nicht böse … er kann sich ändern.»' },
       { text: 'Freud erklärte Hysterie mit Konversion, Janet mit Dissoziation.', ok: true, why: '(B9/F. 76)' },
     ],
@@ -910,9 +910,9 @@ export const quiz: QuizQuestion[] = [
     q: 'C. G. Jung – richtig oder falsch?',
     statements: [
       { text: 'Jung arbeitete unter Bleuler am Burghölzli und untersuchte Komplexe mit Wortassoziationsexperimenten.', ok: true, why: '(B10/F. 3)' },
-      { text: 'Jung war 1910 erster Präsident der Internationalen Psychoanalytischen Vereinigung.', ok: true, why: '(B10/F. 3)' },
+      { text: 'Jung war erster Präsident der Internationalen Psychoanalytischen Vereinigung.', ok: true, why: '(B10/F. 3)' },
       { text: 'Libido bedeutet bei Jung ausschliesslich sexuelle Energie.', ok: false, why: 'Bei Jung allgemeine Lebenskraft; sexuell = Freud.' },
-      { text: 'Jung brach 1911 mit Freud, im selben Jahr wie Adler.', ok: false, why: 'Adler 1911, Jung 1912.' },
+      { text: 'Jung brach mit Freud, weil er die Libido als rein sexuelle Energie verstand.', ok: false, why: 'Umgekehrt: Für Jung ist die Libido allgemeine Lebenskraft. (B10/F. 3)' },
     ],
   },
   {
@@ -948,10 +948,10 @@ export const quiz: QuizQuestion[] = [
   },
   {
     id: 'ns3', ch: 'ns',
-    q: 'Was geschah 1941?',
-    options: ['Die Diplom-Prüfungsordnung trat in Kraft – Psychologie wurde eigener Studiengang.', 'Das Göring-Institut wurde gegründet.', 'Die Psychoanalyse wurde verboten.', 'Der 13. Kongress der DGfP fand statt.'],
+    q: 'Wodurch wurde die Psychologie im Nationalsozialismus zu einem eigenen Studiengang?',
+    options: ['Durch die erste Diplom-Prüfungsordnung für Psychologie.', 'Durch die Gründung des Göring-Instituts.', 'Durch das Verbot der Psychoanalyse.', 'Durch den 13. Kongress der DGfP in Leipzig.'],
     correct: 0,
-    why: 'Göring-Institut 1936; Verbot der Psychoanalyse und 13. Kongress 1933. (B11/F. 3)',
+    why: 'Professionalisierung gerade in dieser Zeit (Wehrmachtspsychologie). Göring-Institut = Psychotherapie unter NS-Kontrolle. (B11/F. 3)',
   },
   {
     id: 'ns4', ch: 'ns',
@@ -1013,7 +1013,7 @@ export const quiz: QuizQuestion[] = [
     q: 'Psychologie im Nationalsozialismus – richtig oder falsch?',
     statements: [
       { text: 'Die Psychoanalyse wurde als «jüdische Wissenschaft» verboten.', ok: true, why: '(B11/F. 3; LB S. 422)' },
-      { text: 'Die Deutsche Gesellschaft für Psychologie protestierte 1933 öffentlich gegen die Entlassungen.', ok: false, why: 'Sie protestierte nicht und schloss jüdische Mitglieder aus.' },
+      { text: 'Die Deutsche Gesellschaft für Psychologie protestierte öffentlich gegen die Entlassungen.', ok: false, why: 'Sie protestierte nicht und schloss jüdische Mitglieder aus.' },
       { text: 'Die Wehrmacht war der grösste Arbeitgeber für Psychologen.', ok: true, why: '(B11/F. 5)' },
       { text: '«Das Studium der Psychologie schützt nicht vor Unmenschlichkeit.»', ok: true, why: 'Fazit im Lehrbuch. (LB S. 357 f.)' },
     ],
@@ -1135,7 +1135,7 @@ export const quiz: QuizQuestion[] = [
       { text: 'Sie verfasste ihre Dissertation im Umfeld der Würzburger Schule.', ok: true, why: '«Über Gedankenentstehung». (B12/F. 15)' },
       { text: 'Sie arbeitete mit Tagebüchern Jugendlicher, Briefen und Gedichten.', ok: true, why: 'Geisteswissenschaftliche Ausrichtung (Dilthey). (B12/F. 16–17)' },
       { text: 'Nach ihren Lebenslaufkurven erreichen alle Bereiche ihren Gipfel zur gleichen Zeit.', ok: false, why: 'Die Dimensionen verlaufen unterschiedlich (Vitalität: Gipfel im 3. Jahrzehnt). (LB S. 375 f.)' },
-      { text: 'Sie war 1962 an der Gründung der Humanistischen Psychologie beteiligt.', ok: true, why: '(B12/F. 17)' },
+      { text: 'Sie war an der Gründung der Humanistischen Psychologie beteiligt.', ok: true, why: '(B12/F. 17)' },
     ],
   },
 ];
