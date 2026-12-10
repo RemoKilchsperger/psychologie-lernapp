@@ -32,6 +32,14 @@ export interface MCQuestion {
   oldExam?: boolean;
   /** Optionen nicht mischen, z. B. bei «Antworten A–C sind richtig» */
   fixedOrder?: boolean;
+  /** Abbildung zur Frage (z. B. «Für was steht diese Abbildung?») */
+  img?: QuestionImage;
+}
+
+/** Abbildung, die zur Frage gezeigt wird */
+export interface QuestionImage {
+  src: string;
+  alt: string;
 }
 
 /** Kprim-Frage: vier Aussagen, jede ist richtig oder falsch */
@@ -43,6 +51,7 @@ export interface KprimQuestion {
   statements: { text: string; ok: boolean; why: string }[];
   /** im Stil der Altprüfungen geschrieben */
   oldExam?: boolean;
+  img?: QuestionImage;
 }
 
 /** Rechenaufgabe: Zahl eingeben, Toleranz für Rundung, mit Lösungsweg */

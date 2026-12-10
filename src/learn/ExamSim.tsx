@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useProgress } from '../lib/progress';
 import { chapterMap, isA, isKprim, isNum, isOldExam, kprimScore, numCorrect, questionKey, typeLabel, type Deck, type ExamPreset, type QuizQuestion } from './types';
 import { shuffle } from './srs';
-import { AChoice, KprimRows, NumInput, prepareQuestion, SolutionItem } from './QuestionItems';
+import { AChoice, KprimRows, NumInput, prepareQuestion, QuestionImg, SolutionItem } from './QuestionItems';
 import { formatTime } from './parts';
 import './learn.css';
 
@@ -366,6 +366,7 @@ function ExamRunner({
             </button>
           </div>
           <h3 className="ew-q">{q.q}</h3>
+          <QuestionImg q={q} />
           {isNum(q) ? (
             <NumInput key={q.id} q={q} value={exam.answers[idx] as string} onChange={setAnswer} />
           ) : isKprim(q) ? (

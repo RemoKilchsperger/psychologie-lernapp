@@ -145,3 +145,7 @@
 .lr-aid { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; background: var(--bg); }
 .lr-aid summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .lr-aid[open] { max-height: 60vh; overflow: auto; }
+
+/* Abbildung zu einer Frage */
+.lr-qimg { margin: 6px 0 12px; }
+.lr-qimg img { max-width: min(100%, 320px); max-height: 260px; border-radius: 8px; border: 1px solid var(--border); background: #fff; }

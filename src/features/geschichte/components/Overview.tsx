@@ -1,11 +1,14 @@
 import type { ChapterId } from '../model';
 import { EXAM_INFO, chapters, glossary } from '../content';
 import { leitfragen } from '../content/extras';
-import { quiz } from '../content/quiz';
+import { quiz as baseQuiz } from '../content/quiz';
+import { probeQuiz } from '../content/quiz-probe';
 import { useProgress } from '../../../lib/progress';
 import { qFlag } from './QuizView';
 import { fcFlag, lfFlag } from './Study';
 import { Rich } from './Rich';
+
+const quiz = [...baseQuiz, ...probeQuiz];
 
 export type Tab = 'start' | 'zeitstrahl' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
 

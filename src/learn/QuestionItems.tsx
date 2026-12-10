@@ -32,13 +32,28 @@ export function prepareQuestion(q: QuizQuestion): QuizQuestion {
   return { ...q, options: opts.map((o) => o.text), correct: opts.findIndex((o) => o.ok) };
 }
 
+/** Abbildung zur Frage, falls vorhanden (z. B. «Für was steht diese Abbildung?») */
+export function QuestionImg({ q }: { q: QuizQuestion }) {
+  if (isNum(q) || !q.img) return null;
+  return (
+    <figure className="lr-qimg">
+      <img src={q.img.src} alt={q.img.alt} loading="lazy" />
+    </figure>
+  );
+}
+
 /** Frage mit sofortiger Rückmeldung (Quiz, «Heute lernen») */
 export function QuestionItem({ q, Rich, answered, onSubmit }: { q: QuizQuestion; Rich: RichC; answered: boolean; onSubmit: (pts: number) => void }) {
   if (isNum(q)) return <NumItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />;
-  return isKprim(q) ? (
-    <KprimItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />
-  ) : (
-    <AItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />
+  return (
+    <>
+      <QuestionImg q={q} />
+      {isKprim(q) ? (
+        <KprimItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />
+      ) : (
+        <AItem key={q.id} q={q} Rich={Rich} answered={answered} onSubmit={onSubmit} />
+      )}
+    </>
   );
 }
 
