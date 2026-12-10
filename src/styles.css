@@ -187,3 +187,12 @@ th { background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .dim-scale input { grid-column: 1 / -1; grid-row: 1; }
   .timeline-track { grid-auto-columns: 110px; }
 }
+
+/* OneDrive-Synchronisierung (Startseite) */
+.sync-panel {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin: 24px 0 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px;
+  font-size: 0.9rem;
+}
+.sync-panel.warn { border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+.sync-panel .sync-actions { display: flex; gap: 6px; flex-wrap: wrap; }

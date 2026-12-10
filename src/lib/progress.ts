@@ -24,14 +24,22 @@ export interface Progress {
   srs: Record<string, SrsEntry>;
   /** Prüfungssimulationen pro Lernmodul: "kog" -> Ergebnisse, neueste zuletzt */
   exams: Record<string, ExamResult[]>;
+  /**
+   * Zeitpunkt der letzten Änderung pro Eintrag (ms), z. B. "srs:kog:fc:Begriff".
+   * Damit gewinnt beim Synchronisieren zwischen Geräten pro Karte der neuere Stand.
+   */
+  t: Record<string, number>;
+  /** Zeitpunkt des letzten «Fortschritt zurücksetzen» (ms); ältere Einträge gelten als gelöscht */
+  resetAt?: number;
 }
 
-const empty = (): Progress => ({ read: {}, quizBest: {}, flags: {}, srs: {}, exams: {} });
+export const empty = (): Progress => ({ read: {}, quizBest: {}, flags: {}, srs: {}, exams: {}, t: {} });
 
 const KEY = 'psy-lernapp-progress-v1';
-const EVENT = 'psy-progress-change';
+export const PROGRESS_EVENT = 'psy-progress-change';
+const EVENT = PROGRESS_EVENT;
 
-function load(): Progress {
+export function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) return { ...empty(), ...JSON.parse(raw) };
@@ -41,7 +49,8 @@ function load(): Progress {
   return empty();
 }
 
-function save(p: Progress) {
+/** Speichert den Fortschritt lokal und benachrichtigt alle Ansichten (auch die Synchronisierung). */
+export function save(p: Progress) {
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
   } catch {
@@ -66,12 +75,14 @@ export function useProgress() {
   const toggleRead = useCallback((key: string) => {
     const p = load();
     p.read[key] = !p.read[key];
+    p.t[`read:${key}`] = Date.now();
     save(p);
   }, []);
 
   const recordQuiz = useCallback((key: string, score: number) => {
     const p = load();
     p.quizBest[key] = Math.max(p.quizBest[key] ?? 0, score);
+    p.t[`quizBest:${key}`] = Date.now();
     save(p);
   }, []);
 
@@ -79,6 +90,7 @@ export function useProgress() {
     const p = load();
     if (value === null) delete p.flags[key];
     else p.flags[key] = value;
+    p.t[`flags:${key}`] = Date.now();
     save(p);
   }, []);
 
@@ -90,6 +102,7 @@ export function useProgress() {
     const p = load();
     p.srs[key] = nextEntry(p.srs[key] ?? legacyEntry(p.flags[key]), ok);
     p.flags[key] = flag;
+    p.t[`srs:${key}`] = p.t[`flags:${key}`] = Date.now();
     save(p);
   }, []);
 
@@ -99,6 +112,7 @@ export function useProgress() {
     for (const { key, ok, flag } of items) {
       p.srs[key] = nextEntry(p.srs[key] ?? legacyEntry(p.flags[key]), ok);
       p.flags[key] = flag;
+      p.t[`srs:${key}`] = p.t[`flags:${key}`] = Date.now();
     }
     save(p);
   }, []);
@@ -109,7 +123,7 @@ export function useProgress() {
     save(p);
   }, []);
 
-  const reset = useCallback(() => save(empty()), []);
+  const reset = useCallback(() => save({ ...empty(), resetAt: Date.now() }), []);
 
   return { progress, toggleRead, recordQuiz, setFlag, review, reviewMany, recordExam, reset };
 }

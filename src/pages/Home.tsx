@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { semesters } from '../content';
 import { useProgress } from '../lib/progress';
 import { Suspense, lazy, type CSSProperties } from 'react';
+import SyncPanel from '../sync/SyncPanel';
 
 const TodayCard = lazy(() => import('../learn/TodayCard'));
 
@@ -54,10 +55,12 @@ export default function Home() {
         </section>
       ))}
 
+      <SyncPanel />
+
       <button
         className="btn ghost small"
         onClick={() => {
-          if (confirm('Gesamten Lernfortschritt zurücksetzen?')) reset();
+          if (confirm('Gesamten Lernfortschritt zurücksetzen? Mit Dropbox verbunden gilt das auch für deine anderen Geräte.')) reset();
         }}
       >
         Fortschritt zurücksetzen
