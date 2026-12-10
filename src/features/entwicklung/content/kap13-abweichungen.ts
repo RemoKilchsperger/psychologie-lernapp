@@ -212,6 +212,7 @@ export const kap13: Chapter = {
                 'Kriminalitäts-Alters-Kurve: Gipfel **16–20 J.**; weniger als 10 % der Männer begehen über 50 % der Taten.',
                 'Dunedin-Studie: Nur die **persistente** Gruppe zeigt weniger graue Substanz und niedrigere polygene Scores für Bildungserfolg – hatte aber auch schlechte Kindheiten.',
                 '**Keine Vorbestimmung:** Mit warmer, konsequenter Erziehung entwickeln sich auch verletzliche Kinder gut (Anlage × Umwelt).',
+                'Moffitts frühere Annahme, Jugendliche ganz ohne Delinquenz seien Aussenseiter, hat sich **nicht bestätigt**. (Zus. Levin)',
                 'Politik: Jugendliche **vor dem Strafregister bewahren** (Diversion); mehr in Prävention und Rehabilitation investieren.',
               ],
             },

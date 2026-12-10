@@ -14,7 +14,18 @@ export const deck: Deck = {
   quiz,
   Rich,
   plain,
-  exam: { minutes: 60, questions: 30, info: EXAM_INFO.format, estimated: true },
+  exam: { minutes: 120, questions: 60, info: EXAM_INFO.format },
+  examPresets: [
+    {
+      id: 'g4-1',
+      label: 'Wie die Prüfung G4-1 (HS26)',
+      info: 'E-Exam: ca. 60 MC-Fragen in 120 Minuten, closed book (Hinweise zur Prüfung G4_HS26, laut Zusammenfassung Levin). Zuerst A-Typ, dann Kprim (4/4 richtig = 1 Punkt, 3/4 = ½ Punkt). Das Verhältnis A-Typ zu Kprim ist geschätzt.',
+      minutes: 120,
+      a: 48,
+      kprim: 12,
+      estimated: true,
+    },
+  ],
 };
 
 /** Fortschrittsschlüssel (kompatibel mit den bisherigen Markierungen) */

@@ -139,6 +139,7 @@ export const kap9: Chapter = {
         {
           t: 'steps',
           items: [
+            { title: 'Gurren (ab ca. 2 Monaten)', text: 'Erste vokalähnliche Laute, noch ohne Silbenstruktur. (Zus. Levin)' },
             { title: 'Plappern (ca. 6–10 Monate)', text: 'Silben und Silbenfolgen; Lautgebung und Rhythmus nähern sich der Umgebungssprache an (De Boysson-Bardies et al., 1984: Erwachsene erkannten französisches Plappern 8-Monatiger überzufällig).' },
             { title: 'Holophrasische Phase (Ende 1./Beginn 2. Lj.)', text: 'Ein einzelnes Wort steht für eine umfassende Mitteilung («Milch!» = Wunsch oder «Milch verschüttet»).' },
             { title: 'Vokabelspurt (2. Hälfte 2. Lj.)', text: 'Rascher Wortschatzzuwachs; mit 20 Monaten im Mittel ca. 170 aktive Wörter, grosse individuelle Unterschiede; später ca. 9 neue Wörter pro Tag.' },

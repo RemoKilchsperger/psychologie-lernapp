@@ -147,6 +147,13 @@ export const pitfalls: Pitfall[] = [
     tipp: 'Querschnitt = verschiedene Kohorten; Längsschnitt = verschiedene Zeitpunkte.',
   },
   {
+    ch: 'einfuehrung',
+    topic: 'Welche Stabilität?',
+    a: { label: 'Absolut', text: 'Der **Mittelwert** bleibt über die Zeit gleich.' },
+    b: { label: 'Differentiell', text: 'Die **Rangpositionen** bleiben gleich (Korrelation zweier Messzeitpunkte).' },
+    tipp: 'Alle steigen gleich stark an → differentiell hoch, absolut tief. (Zus. Levin)',
+  },
+  {
     ch: 'physisch',
     topic: 'Pränatale Schäden',
     a: { label: 'Embryonalstadium', text: '3.–8. Woche → **strukturelle** Schäden (Fehlbildungen).' },
@@ -173,6 +180,20 @@ export const pitfalls: Pitfall[] = [
     a: { label: 'Präferenz für Neues', text: 'Test direkt nach der Habituation → **Kurzzeitgedächtnis**.' },
     b: { label: 'Präferenz für Vertrautes', text: 'Spätere Testphase → **Langzeitgedächtnis**.' },
     tipp: 'Nach einer Weile wirkt das Bekannte wieder attraktiv.',
+  },
+  {
+    ch: 'lernen',
+    topic: 'Dishabituation ≠ Orientierungsreaktion',
+    a: { label: 'Dishabituation', text: 'Die Reaktion **nimmt wieder zu**, weil ein neuer Reiz erkannt wurde.' },
+    b: { label: 'Orientierungsreaktion', text: 'Der **Indikator**, der das anzeigt: längeres Hinschauen, sinkende Herzrate.' },
+    tipp: 'Laut FAQ der Dozentin nicht gleichsetzen. (Zus. Levin)',
+  },
+  {
+    ch: 'lernen',
+    topic: 'Assoziation oder Kontingenz?',
+    a: { label: 'Assoziationslernen', text: 'Zusammenhang **Reiz – Reiz** (Erwartungs-Induktions-Paradigma: antizipierender Blick).' },
+    b: { label: 'Kontingenzlernen', text: 'Zusammenhang **eigenes Verhalten – Konsequenz** (Mobile-Experiment); Grundlage des operanten Konditionierens.' },
+    tipp: 'Erwartungs-**Induktion** = Regel erkennen; Erwartungs-**Enttäuschung** = unmögliches Ereignis länger anschauen. (Zus. Levin)',
   },
   {
     ch: 'piaget',

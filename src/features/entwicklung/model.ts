@@ -7,6 +7,7 @@
  *   **fett**          → hervorgehobener Fachbegriff
  *   (Fol. 3), (F. 3), (LB S. 55), (VL), (Notiz) → werden als kleine Quellen-Marke dargestellt
  *   (Fol. n = Handout-Folie Kap. 1–6; F. n = Folie des jeweiligen Foliensatzes)
+ *   (Zus. Levin) → Ergänzung aus Levins Zusammenfassung (Semesterprüfung Januar 2027)
  */
 
 export type ChapterId =
@@ -135,8 +136,20 @@ export interface ControlQuestion {
 export interface MCQuestion {
   id: string;
   ch: ChapterId;
+  kind?: 'a';
   q: string;
   options: string[];
   correct: number;
   why: string;
 }
+
+/** Kprim-Frage wie in der Prüfung G4-1: vier Aussagen, jede richtig oder falsch (4/4 = 1 Punkt, 3/4 = ½ Punkt). */
+export interface KprimQuestion {
+  id: string;
+  ch: ChapterId;
+  kind: 'kprim';
+  q: string;
+  statements: { text: string; ok: boolean; why: string }[];
+}
+
+export type QuizQuestion = MCQuestion | KprimQuestion;

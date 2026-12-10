@@ -20,7 +20,8 @@ const subject: Subject = {
   accent: '#f59e0b',
   custom: 'entwicklung',
   sections: chapters.map((c) => ({ id: c.id, title: `${c.nr} · ${c.short}` })),
-  quiz: quiz.map((q) => ({ id: q.id, question: q.q, options: q.options, correct: q.correct, explanation: q.why })),
+  // nur A-Typ-Fragen (die Standardansicht kennt kein Kprim); die eigene Lernumgebung nutzt alle
+  quiz: quiz.flatMap((q) => (q.kind === 'kprim' ? [] : [{ id: q.id, question: q.q, options: q.options, correct: q.correct, explanation: q.why }])),
 };
 
 export default subject;
