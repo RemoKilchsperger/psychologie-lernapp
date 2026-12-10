@@ -409,6 +409,26 @@ export const kap4: Chapter = {
             },
           ],
         },
+        {
+          t: 'compare',
+          items: [
+            {
+              title: 'Merkmalssuche = präattentiv',
+              sub: 'Zus. Levin',
+              bullets: ['ohne Aufmerksamkeit, **parallel**, Pop-out, flache Kurve', 'dient zur Untersuchung der **bottom-up-Aufmerksamkeit** (reizgesteuert: das Ziel «springt heraus»)'],
+            },
+            {
+              title: 'Verbindungssuche = attentiv',
+              sub: 'Zus. Levin',
+              bullets: ['mit Aufmerksamkeit, **seriell**, kein Pop-out, steile Kurve', 'dient zur Untersuchung der **top-down-Aufmerksamkeit** (zielgesteuert: man muss wissen, welche Merkmalsverbindung man sucht)'],
+            },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          text: 'So in der Probeklausur (Dez. 2023) gefragt: «Im Kontext der visuellen Suche kann die **Verbindungssuche** zur Untersuchung der **top-down**-Aufmerksamkeit, die **Pop-out-Suche** zur Untersuchung der **bottom-up**-Aufmerksamkeit genutzt werden.» (Zus. Levin)',
+        },
         { t: 'figure', fig: 'merkmale' },
         {
           t: 'study',

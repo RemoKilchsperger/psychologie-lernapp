@@ -91,6 +91,13 @@ export const keyNumbers: KeyNumber[] = [
   { ch: 'gedaechtnis', value: '11 / 7 / 13 %', text: 'Glenberg et al. (1977): freies Erinnern nach 2 / 6 / 18 s Wiederholen', src: 'F. 19' },
   { ch: 'gedaechtnis', value: '75 % vs. 57 %', text: 'Kapur et al. (1994): tief vs. flach bei gleicher Betrachtungszeit', src: 'LB S. 121' },
   { ch: 'gedaechtnis', value: '10 / 14 / 29 %', text: 'Craik & Tulving (1975): Aussehen / Klang / Bedeutung bei 1 Darbietung (Bedeutung 2×: ≈ 68 %)', src: 'F. 27' },
+  { ch: 'gedaechtnis', value: '≈ 4 Items · 900 ms', text: 'Luck & Vogel (1997): KZG-Grenze bei der Change Detection; 900 ms Pause = sicher nicht mehr sensorisch', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '1,5–2 s', text: 'Spanne der phonologischen Schleife: was in dieser Zeit artikuliert werden kann', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '≈ 3 %', text: 'Baddeley & Hitch: Fehlerrate der Denkaufgabe, egal ob 1 oder 8 Ziffern behalten', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '≈ 20 %', text: 'Loftus, Miller & Burns (1978): richtige Dia-Wahl nach irreführender Frage', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '≈ ¼', text: 'Loftus & Pickrell (1995): «erinnern» die erfundene Episode (im Einkaufszentrum verloren)', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '21 von 30', text: 'Shaw & Porter (2015): halten eine eingepflanzte Straftat für wahr', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '≈ 16 %', text: 'Braun, Ellis & Loftus (2002): «trafen» Bugs Bunny im Disneyland', src: 'Zus. Levin' },
 ];
 
 export const pitfalls: Pitfall[] = [
@@ -479,6 +486,27 @@ export const pitfalls: Pitfall[] = [
     b: { label: 'Falsch', text: 'Wegen **längerer** Verarbeitungszeit – Kapur et al.: gleiche Betrachtungszeit, trotzdem 75 vs. 57 %.' },
     tipp: 'Craik & Tulving: Aussehen < Klang < Bedeutung.',
   },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Proaktiv vs. retroaktiv',
+    a: { label: 'Proaktiv (vorwärts)', text: '**Altes** stört **Neues** – Wickens: Früchte 1–4 stören, Wechsel zu Berufen befreit. (Zus. Levin)' },
+    b: { label: 'Retroaktiv (rückwärts)', text: '**Neues** stört **Altes** – Jenkins & Dallenbach: wach < Schlaf; Loftus: nachträgliche Falschinfo. (Zus. Levin)' },
+    tipp: 'Frage dich: Was wird abgerufen? Wird das Alte abgerufen und stört das Neue → retroaktiv.',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Enkodierungsspezifität vs. zustandsabhängig',
+    a: { label: 'Enkodierungsspezifität', text: '**äusserer** Kontext (Land / unter Wasser; Godden & Baddeley). (Zus. Levin)' },
+    b: { label: 'Zustandsabhängig', text: '**innerer** Zustand (Stimmung; Eich & Metcalfe). (Zus. Levin)' },
+    tipp: 'Beide: Passung von Lern- und Abrufsituation hilft.',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'KZG vs. Arbeitsgedächtnis',
+    a: { label: 'KZG (Atkinson & Shiffrin)', text: '**ein** Speicher, Information nur **halten**.' },
+    b: { label: 'Arbeitsgedächtnis (Baddeley & Hitch)', text: '**drei** Komponenten, Information **halten und bearbeiten**. (Zus. Levin)' },
+    tipp: 'Telefonnummer behalten = KZG; Telefonnummer rückwärts aufsagen = Arbeitsgedächtnis.',
+  },
 ];
 
 export const controlQuestions: ControlQuestion[] = [
@@ -856,5 +884,62 @@ export const controlQuestions: ControlQuestion[] = [
       'Beide schliessen aus einem **linearen Anstieg der RT** auf einen geistigen Prozess: pro Ziffer ein Vergleich (38 ms) bzw. pro Grad Drehung ein Stück Rotation.',
       'Beide nutzen die **Reaktionszeit als Fenster** zu geistigen Prozessen (Tradition seit Donders).',
     ],
+  },
+  /* ── Leitfragen zum Gedächtnis aus Levins Zusammenfassung (nur, was oben noch fehlte) ── */
+  {
+    ch: ['gedaechtnis'],
+    q: 'Warum setzen Luck & Vogel (1997) die Verzögerung auf 900 ms? (Leitfrage, Zus. Levin)',
+    answer: ['Damit die Information sicher **nicht mehr im sensorischen Gedächtnis** (≈ 500 ms) ist: Gemessen wird so die Kapazität des **KZG** (≈ 4 Items). (Zus. Levin)'],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Nenne zwei Unterschiede zwischen Kurzzeit- und Arbeitsgedächtnis. (Leitfrage, Zus. Levin)',
+    answer: [
+      'KZG **hält** Information nur kurz; das Arbeitsgedächtnis **hält und bearbeitet** sie (z. B. Nummer rückwärts aufsagen).',
+      'KZG = **ein** Speicher; Arbeitsgedächtnis = **drei Komponenten** (phonologische Schleife, visuell-räumlicher Notizblock, zentrale Exekutive) → mehr Kapazität durch Aufteilung. (Zus. Levin)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Du musst dir 7 Wörter merken und gleichzeitig in einer vorgelesenen Geschichte auf das Wort «Blume» reagieren. Geht das? (Leitfrage, Zus. Levin)',
+    answer: [
+      'Kaum, wenn beides über die **phonologische Schleife** läuft (Wörter subvokal wiederholen + zuhören).',
+      'Besser, wenn man die Wörter **bildlich umcodiert** und im **visuell-räumlichen Notizblock** hält. (Zus. Levin)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Hans lernt zuerst französische, dann englische Wörter und schreibt danach den Französischtest. Welche Interferenz wirkt? (Leitfrage, Zus. Levin)',
+    answer: ['**Retroaktive Interferenz:** Das später Gelernte (Englisch) stört den Abruf des früher Gelernten (Französisch). (Zus. Levin)'],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Was ist der Unterschied zwischen Enkodierungsspezifität und zustandsabhängigem Lernen? (Leitfrage, Zus. Levin)',
+    answer: [
+      '**Enkodierungsspezifität:** Abruf besser, wenn der **äussere Kontext** beim Lernen und Abrufen gleich ist (Godden & Baddeley: Land/unter Wasser).',
+      '**Zustandsabhängiges Lernen:** Abruf besser, wenn der **innere Zustand** (Stimmung) gleich ist (Eich & Metcalfe). (Zus. Levin)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Welche Experimente zeigen, dass Vergessen im LZG nicht nur Zerfall, sondern auch Interferenz ist – und wie kann man Interferenz reduzieren? (Leitfrage, Zus. Levin)',
+    answer: [
+      '**Jenkins & Dallenbach (1924):** Nach Schlaf wird bei gleicher Zeit mehr erinnert als nach Wachsein → weniger retroaktive Interferenz.',
+      '**Bradshaw & Anderson (1982):** Unverbundene Zusatzinfos verschlechtern, zusammenhängende (redundante) verbessern das Behalten.',
+      'Reduzieren: vor dem Schlafen lernen, wenige unähnliche Themen pro Tag, Neues mit relevantem Wissen verknüpfen. (Zus. Levin)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Was haben Neisser & Harsch (1992) bei Blitzlichterinnerungen anders gemacht als Brown & Kulik (1977), und was kam heraus? (Leitfrage, Zus. Levin)',
+    answer: [
+      'Sie erhoben eine **Baseline** (Fragebogen am Tag nach dem Challenger-Unglück: Ort, Tätigkeit, Quelle) und fragten später **erneut** ab.',
+      'Viele Erinnerungen hatten sich verändert, etwa ¼ war ganz falsch – bei **hohem Vertrauen**. (Zus. Levin)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Warum geht es im Experiment von Loftus, Miller & Burns (1978) um retroaktive Interferenz? (Leitfrage, Zus. Levin)',
+    answer: ['Das **ursprüngliche Ereignis** (Dia mit Stoppschild) wird durch die **später** gegebene irreführende Information (Vorfahrt-Schild in der Frage) überlagert – Neues stört Altes. (Zus. Levin)'],
   },
 ];

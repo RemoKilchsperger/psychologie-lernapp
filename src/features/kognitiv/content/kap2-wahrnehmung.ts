@@ -58,7 +58,7 @@ export const kap2: Chapter = {
       blocks: [
         {
           t: 'p',
-          text: '**Bildentwerfend:** Hornhaut, Pupille, Augenkammern, Linse, Glaskörper; **bildaufnehmend:** Netzhaut. (F. 13); (LB S. 28)',
+          text: '**Bildentwerfend:** Hornhaut, Pupille, Augenkammern, Linse, Glaskörper; **bildaufnehmend:** Netzhaut. (F. 13); (LB S. 28) Kamera-Vergleich: der optische Apparat entspricht dem **Objektiv**, die **Netzhaut** dem **Film**. (Zus. Levin, Probeklausur)',
         },
         {
           t: 'table',
@@ -222,6 +222,12 @@ export const kap2: Chapter = {
               ],
             },
           ],
+        },
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          title: 'Grenze der Geon-Theorie (Probeklausur)',
+          text: 'Biedermans Theorie erklärt gut, dass wir **viele** Objekte und Objekte aus **verschiedenen Blickwinkeln** und in **verschiedenen Grössen** erkennen (Geone sind blickwinkelunabhängig). **Schwer** tut sie sich mit dem **Unterscheiden verschiedener Objekte innerhalb derselben Kategorie** (z. B. zwei Hunderassen, zwei Gesichter): Diese bestehen aus **denselben Geonen in derselben Anordnung**. (Zus. Levin, Probeklausur)',
         },
         {
           t: 'steps',

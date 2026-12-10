@@ -1,10 +1,11 @@
 import type { QuizQuestion } from '../model';
+import { quizLevin } from './quiz-levin';
 
 /**
  * Prüfungsformat: MC, 2 h; Typ A (1 aus 5; 1/0 Punkte) und Kprim (4 Aussagen richtig/falsch; 1, ½ oder 0 Punkte).
  * Die richtige Antwort steht im Code immer an erster Stelle – im Quiz werden Optionen und Reihenfolge gemischt.
  */
-export const quiz: QuizQuestion[] = [
+const quizBase: QuizQuestion[] = [
   /* ═════════ 1 Einführung ═════════ */
   {
     id: 'e1', ch: 'einfuehrung',
@@ -2390,3 +2391,6 @@ export const quiz: QuizQuestion[] = [
     ],
   },
 ];
+
+/** Alle Fragen: eigene Fragen + Probeklausur 2023 und Fragen in deren Stil (content/quiz-levin.ts) */
+export const quiz: QuizQuestion[] = [...quizBase, ...quizLevin];

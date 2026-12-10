@@ -8,7 +8,7 @@ export const kap5: Chapter = {
   id: 'gedaechtnis',
   nr: 5,
   short: 'Gedächtnis',
-  title: 'Gedächtnis (Teil 1)',
+  title: 'Gedächtnis (Teil 1 + Ergänzungen)',
   pages: 'Gedächtnis S. 1–5',
   lit: 'Foliensatz «Gedächtnis» F. 1–27; Lehrbuch Anderson (2013) Kap. 6–7',
   color: '#059669',
@@ -21,6 +21,7 @@ export const kap5: Chapter = {
     '**Serielle Positionskurve:** **Primacy** (LZG) und **Recency** (KZG); **verzögerter Abruf** löscht nur Recency → spricht für **getrennte Speicher**. (F. 16–17)',
     '**«Reines» Wiederholen** hinterlässt Spuren (**Ersparnis**, Ebbinghaus), verbessert das **freie Erinnern** aber kaum (**Glenberg et al., 1977**). (F. 18–19)',
     '**Verarbeitungstiefe:** **Bedeutungsbezogene** Verarbeitung → besseres Gedächtnis als Verarbeitung nach **Erscheinung** (Craik & Lockhart, 1972; **Craik & Tulving, 1975**). (F. 20–27)',
+    'Ergänzt aus dem Vorjahr: **Arbeitsgedächtnis** (Baddeley & Hitch), **Passung** von Lernen und Abruf, **Vergessen** durch Interferenz, **Blitzlichterinnerungen** und **Falschinformation** (Loftus). (Zus. Levin)',
   ],
   sections: [
     {
@@ -378,6 +379,322 @@ export const kap5: Chapter = {
           t: 'callout',
           tone: 'achtung',
           text: 'Tiefe Verarbeitung wirkt **nicht** über längere Verarbeitungszeit, sondern über **Bedeutung** (Kapur et al.: gleiche Betrachtungszeit).',
+        },
+      ],
+    },
+    /* ═════════ Ergänzungen aus Levins Zusammenfassung (Gedächtnis Teil 2–3 des Vorjahres) ═════════ */
+    {
+      id: 'levin-hinweis',
+      title: 'Gedächtnis Teil 2–3: Ergänzung aus Levins Zusammenfassung',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'pruefung',
+          title: 'Warum dieser Teil hier steht',
+          text: [
+            'Eure Unterlagen reichen bisher bis **Gedächtnis Teil 1**. Prüfungsrelevant ist aber auch das Lehrbuch **Anderson Kap. 6–7** (Enkodierung, Behalten, Abruf). Die folgenden Abschnitte stammen aus **Levins Zusammenfassung des Vorjahres** und stützen sich auf dessen **Leitfragen zum Gedächtnis** (Zus. Levin).',
+            'Sobald eure Folien zu Gedächtnis Teil 2/3 da sind: mit ihnen abgleichen – bei Abweichungen gilt die Folie.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'arbeitsgedaechtnis',
+      title: 'KZG-Kapazität und Arbeitsgedächtnis',
+      blocks: [
+        {
+          t: 'study',
+          title: 'Change-Detection-Aufgabe',
+          source: 'Luck & Vogel (1997) (Zus. Levin)',
+          method:
+            'Tafel 1 mit **farbigen Quadraten (100 ms)** → **Pause 900 ms** → Tafel 2 (2000 ms): Ist sie **identisch** mit Tafel 1? Die Pause von **900 ms** garantiert, dass die Information **nicht mehr im sensorischen Gedächtnis** (≈ 500 ms), sondern im **KZG** ist.',
+          result: 'Leistung bis **ca. 4 Items** nahezu perfekt, darüber **bricht sie ein**.',
+          takeaway: 'Die KZG-Kapazität liegt eher bei **ca. 4 Einheiten** – klar unter Millers 7 ± 2.',
+        },
+        {
+          t: 'list',
+          title: 'Kritik am einheitlichen KZG (Zus. Levin)',
+          items: [
+            '**Reines Wiederholen** reicht nicht, damit Information ins LZG gelangt (Glenberg et al., 1977; Verarbeitungstiefe).',
+            'Information gelangt auch **ohne KZG** ins LZG (Patienten mit gestörtem KZG, aber intaktem LZG).',
+            'Das KZG **hält** nur – das **Arbeitsgedächtnis** kann Information zusätzlich **manipulieren** (z. B. Telefonnummer rückwärts aufsagen).',
+          ],
+        },
+        {
+          t: 'study',
+          title: 'Doppelaufgabe: Ziffern behalten und logisch denken',
+          source: 'Baddeley & Hitch (1974) (Zus. Levin)',
+          method:
+            'Gleichzeitig **1–8 Ziffern behalten** und eine **einfache logische Denkaufgabe** lösen, z. B. «B geht nicht A voraus» – passt «AB»? (→ richtig).',
+          result: 'Fehlerrate bleibt bei ca. **3 %**, die Lösungszeit steigt **kaum** – auch wenn der Ziffernspeicher voll ist.',
+          takeaway: 'Ein einziger, voller KZG-Speicher müsste das Denken blockieren → es gibt **mehrere Komponenten**: das **Arbeitsgedächtnis**.',
+        },
+        {
+          t: 'compare',
+          items: [
+            {
+              title: 'Phonologische Schleife',
+              sub: 'verbal',
+              bullets: [
+                '**Phonologischer Speicher** («inneres Ohr»): hält Gehörtes.',
+                '**Artikulatorischer Kontrollprozess** («innere Stimme»): **subvokales Wiederholen**.',
+                'Hält, was in ca. **1,5–2 s** artikuliert werden kann.',
+              ],
+            },
+            {
+              title: 'Visuell-räumlicher Notizblock',
+              sub: 'visuell und räumlich',
+              bullets: ['Hält Bilder und räumliche Anordnungen.', 'Verbales kann man hierhin **umcodieren** (Wort → Bild).'],
+            },
+            {
+              title: 'Zentrale Exekutive',
+              sub: '≈ Aufmerksamkeit, steuert beide Hilfssysteme',
+              bullets: [
+                '**Inhibition** (Hemmung, z. B. Stroop)',
+                '**Shifting** (Wechsel zwischen Aufgaben)',
+                '**Updating** (z. B. Zwischenergebnisse bei 35 · 7 = 30 · 7 + 5 · 7)',
+              ],
+            },
+          ],
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Arbeitsgedächtnis (Baddeley & Hitch)',
+              text: 'Weiterentwicklung des KZG: **3-Komponenten-System** aus **phonologischer Schleife**, **visuell-räumlichem Notizblock** und **zentraler Exekutive**. Hält Information **und verarbeitet** sie. (Zus. Levin)',
+            },
+            {
+              term: 'Phonologische Schleife',
+              text: 'Verbale Komponente des Arbeitsgedächtnisses: **phonologischer Speicher** («inneres Ohr») + **artikulatorischer Kontrollprozess** («innere Stimme», subvokales Wiederholen); Spanne ≈ was in **1,5–2 s** gesprochen werden kann. (Zus. Levin)',
+            },
+            {
+              term: 'Wortlängeneffekt',
+              text: '**Kurze** Wörter werden besser behalten als lange, weil in **ca. 2 s** mehr davon subvokal wiederholt werden können. Verschwindet bei **artikulatorischer Suppression**. (Zus. Levin)',
+            },
+            {
+              term: 'Effekt der phonologischen Ähnlichkeit',
+              text: '**Ähnlich klingende** Wörter werden **schlechter** behalten als unähnliche – sie sind in der phonologischen Schleife schwer auseinanderzuhalten. (Zus. Levin)',
+            },
+            {
+              term: 'Artikulatorische Suppression',
+              text: 'Das innere Wiederholen wird blockiert, indem man **laut etwas anderes wiederholt** (z. B. «the, the, the»). Folge: **Wortlängeneffekt fällt weg**. (Zus. Levin)',
+            },
+            {
+              term: 'Zentrale Exekutive',
+              text: 'Aufmerksamkeitskomponente des Arbeitsgedächtnisses mit den Funktionen **Inhibition, Shifting, Updating**. (Zus. Levin)',
+            },
+          ],
+        },
+        {
+          t: 'study',
+          title: 'Popcorn-Studie: Kauen gegen Werbung',
+          source: 'Topolinski, Lindner & Freudenberg (2014) (Zus. Levin)',
+          method:
+            'Kinobesuch mit Werbung für unbekannte Marken. **Essgruppe:** Popcorn bzw. Kaugummi; **Kontrollgruppe:** nur ein Zuckerwürfel. Danach Geld für Produkte bzw. Spenden – je zur Hälfte aus der Werbung.',
+          result: 'Bei der **Kontrollgruppe** wirkte die Werbung (beworbene Marken bevorzugt), bei der **Essgruppe nicht**. Levins Notizen nennen ein Verhältnis von **59 : 37 %**.',
+          takeaway: 'Kauen nutzt dieselben Muskeln wie das **subvokale Wiederholen** → die **phonologische Schleife** wird gestört, Markennamen werden schlechter eingeprägt → Werbung wirkt weniger.',
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          text: [
+            'Levins Notizen ordnen die 59 % der **Essgruppe** zu – das widerspricht der eigenen Erklärung. In der Originalstudie wirkt die Werbung bei der **Kontrollgruppe** (kein Kauen), bei Kauenden **nicht**. Merke dir die Richtung, nicht die Zahl. [Ergänzung]',
+            '**KZG vs. Arbeitsgedächtnis:** KZG = Information **kurz halten** (ein Speicher). Arbeitsgedächtnis = **halten und bearbeiten**, **drei Komponenten**, mehr Kapazität durch die Aufteilung.',
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'beispiel',
+          title: 'Leitfrage: 7 Wörter merken und auf «Blume» reagieren?',
+          text: 'Klappt **schlecht**, wenn beides über die **phonologische Schleife** läuft (Wörter wiederholen + Geschichte hören). Codiert man die Wörter **bildlich** um (visuell-räumlicher Notizblock), geht es besser. (Zus. Levin)',
+        },
+      ],
+    },
+    {
+      id: 'passung',
+      title: 'Passung von Enkodierung und Abruf',
+      blocks: [
+        {
+          t: 'study',
+          title: 'Lernen an Land oder unter Wasser',
+          source: 'Godden & Baddeley (1975) (Zus. Levin)',
+          method: 'Taucher lernen Wortlisten **an Land** oder **unter Wasser** und rufen sie in **demselben** oder im **anderen** Kontext ab.',
+          result: 'Bessere Leistung, wenn **Lern- und Abrufkontext übereinstimmen**.',
+          takeaway: '**Enkodierungsspezifität:** Der Kontext wird mit eingespeichert und dient beim Abruf als Hinweisreiz. Tipp: immer im selben Kontext lernen und abrufen – oder den Kontext oft wechseln, damit der Abruf kontextunabhängig wird.',
+        },
+        {
+          t: 'study',
+          title: 'Stimmung beim Lernen und beim Abruf',
+          source: 'Eich & Metcalfe (1989) (Zus. Levin)',
+          method: 'Lernen und Abruf in **guter** oder **schlechter** Stimmung.',
+          result: 'Bessere Leistung, wenn die **Stimmung beim Lernen und beim Abruf gleich** ist.',
+          takeaway: '**Zustandsabhängiges Lernen:** Auch der **innere (emotionale) Zustand** wirkt als Abrufhinweis.',
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Enkodierungsspezifität',
+              text: 'Abruf ist besser, wenn der **äussere (physische) Kontext** beim Abruf dem beim Lernen entspricht (Godden & Baddeley: Land/unter Wasser). (Zus. Levin)',
+            },
+            {
+              term: 'Zustandsabhängiges Lernen',
+              text: 'Abruf ist besser, wenn der **innere Zustand** (Stimmung, Gefühl) beim Abruf dem beim Lernen entspricht (Eich & Metcalfe). (Zus. Levin)',
+            },
+            {
+              term: 'Enkodierung',
+              text: '**Einspeicherung** mentaler Inhalte ins LZG für den späteren Abruf. Tiefe (semantische) Enkodierung → gutes Gedächtnis; zwei Codes (Wort + Bild) sind besser als einer. (Zus. Levin)',
+            },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          text: '**Enkodierungsspezifität = äusserer Kontext** (Ort, Umgebung), **zustandsabhängig = innerer Zustand** (Stimmung). Beide sagen: Passung von Lernen und Abruf hilft.',
+        },
+      ],
+    },
+    {
+      id: 'vergessen',
+      title: 'Vergessen: Zerfall und Interferenz',
+      blocks: [
+        {
+          t: 'study',
+          title: 'Vergessenskurve',
+          source: 'Ebbinghaus (1885) (Zus. Levin)',
+          method: 'Listen sinnloser Silben bis zur fehlerfreien Wiedergabe lernen; nach unterschiedlichen Pausen messen, wie viel **Ersparnis** beim Wiederlernen bleibt.',
+          result: 'Einem **starken anfänglichen Verlust** (in den ersten Stunden) folgt eine **allmähliche, flache Abnahme**; ein Rest bleibt über Tage stabil.',
+          takeaway: 'Vergessen verläuft **nicht gleichmässig**, sondern **negativ beschleunigt**: am Anfang steil, dann flach.',
+        },
+        {
+          t: 'compare',
+          items: [
+            {
+              title: 'Proaktive Interferenz',
+              sub: 'früher Gelerntes stört Neues',
+              bullets: ['Altes Wissen hemmt den **Abruf neuer** Information.', 'Beispiel: Alte Telefonnummer «drängt sich vor» die neue.'],
+            },
+            {
+              title: 'Retroaktive Interferenz',
+              sub: 'später Gelerntes stört Altes',
+              bullets: ['Neues Wissen hemmt den **Abruf alter** Information.', 'Beispiel: Erst Französisch-, dann Englischwörter lernen → Französischtest leidet.'],
+            },
+          ],
+        },
+        {
+          t: 'study',
+          title: 'Schlafen oder wach bleiben',
+          source: 'Jenkins & Dallenbach (1924) (Zus. Levin)',
+          method: 'Sinnlose Silben lernen, danach **schlafen** oder **wach bleiben**; Abruf nach gleicher Zeit.',
+          result: 'Nach **Schlaf** werden **mehr** Silben erinnert.',
+          takeaway: 'Im Wachzustand kommt neue Information hinzu → **retroaktive Interferenz**. Vergessen ist also **nicht nur Zerfall** (die Zeit war gleich lang). Tipp: vor dem Schlafen lernen.',
+        },
+        {
+          t: 'study',
+          title: 'Befreiung von proaktiver Interferenz',
+          source: 'Wickens (1972) (Zus. Levin)',
+          method: 'Je **drei Wörter** hören, dann rückwärts zählen (in 7er-Schritten), dann abrufen. Durchgang **1–4: Früchte**, Durchgang **5: Berufe**.',
+          result: 'Leistung **sinkt** von Durchgang zu Durchgang (Früchte vermischen sich) und **steigt** beim Kategorienwechsel (Berufe) wieder an.',
+          takeaway: 'Ähnliches Material stört sich gegenseitig (**proaktive Interferenz**); ein **Themenwechsel** hebt sie auf. Tipp: nicht zu viele ähnliche Themen hintereinander lernen.',
+        },
+        {
+          t: 'study',
+          title: 'Interferenz und Redundanz',
+          source: 'Bradshaw & Anderson (1982) (Zus. Levin)',
+          method:
+            'Einen Satz über eine berühmte Person behalten. **A:** nur der Satz. **B:** zusätzliche Fakten **ohne Bezug** zum Satz. **C:** zusätzliche Fakten, die den Satz **begründen** (redundant).',
+          result: '**C** erinnert am besten, **B** am schlechtesten, A dazwischen.',
+          takeaway: 'Unverbundene Zusatzinfos **interferieren**, zusammenhängende (redundante) Infos **schützen** vor dem Vergessen. Beleg, dass Vergessen im LZG auch **Interferenz** ist, nicht nur Zerfall.',
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Vergessenskurve (Ebbinghaus)',
+              text: '**Starker anfänglicher Verlust**, danach **allmähliche Abnahme**; ein Teil bleibt lange erhalten. (Zus. Levin)',
+            },
+            {
+              term: 'Proaktive Interferenz',
+              text: '**Früher** Gelerntes stört den Abruf von **neu** Gelerntem. Nachweis: Wickens (Früchte → Berufe). (Zus. Levin)',
+            },
+            {
+              term: 'Retroaktive Interferenz',
+              text: '**Später** Gelerntes stört den Abruf von **früher** Gelerntem. Nachweis: Jenkins & Dallenbach (Schlaf vs. wach). (Zus. Levin)',
+            },
+            {
+              term: 'Redundanz (Bradshaw & Anderson)',
+              text: 'Zusätzliche, **zusammenhängende** Information schützt vor Vergessen; **unverbundene** Zusatzinformation interferiert. (Zus. Levin)',
+            },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'merke',
+          title: 'Interferenz reduzieren (Leitfrage)',
+          text: 'Vor dem **Schlafen** lernen · pro Tag **wenige, unähnliche** Themen · Neues mit **bekanntem, relevantem Wissen verknüpfen** (Redundanz). (Zus. Levin)',
+        },
+      ],
+    },
+    {
+      id: 'alltag',
+      title: 'Alltagsgedächtnis: Blitzlichterinnerungen',
+      blocks: [
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Blitzlichterinnerung (flashbulb memory)',
+              text: 'Detailreiche, **lebhafte** Erinnerung an die **Umstände**, unter denen man von einem **unerwarteten, emotional bewegenden** Ereignis erfuhr (Kennedy, Challenger, 9/11): **Ort, Tätigkeit, Quelle**, eigene Gefühle. Fühlt sich sehr sicher an, ist aber **nicht genauer**. (Zus. Levin)',
+            },
+          ],
+        },
+        {
+          t: 'table',
+          head: ['Studie', 'Methode', 'Befund'],
+          rows: [
+            ['**Brown & Kulik (1977)**', 'Befragung **Jahre später** nach den Umständen', 'Lebhafte Erinnerungen – aber **keine Baseline**, Richtigkeit nicht prüfbar'],
+            ['**Neisser & Harsch (1992)**', '**Wiederholter Abruf:** Fragebogen **am Tag nach** dem Challenger-Unglück (= **Baseline**), später erneut', 'Etwa **¼** erinnert nichts mehr korrekt; viele mit fast falscher Erinnerung sind **sehr sicher**'],
+            ['**Talarico & Rubin (2003)**', 'Blitzlicht- vs. Alltagserinnerung (9/11) über die Zeit', 'Beide verblassen **gleich**; nur das **Vertrauen** bleibt bei Blitzlichterinnerungen hoch'],
+          ],
+          caption: 'Blitzlichterinnerungen (Zus. Levin)',
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          text: 'Neisser & Harsch änderten die Methode: **Baseline direkt nach dem Ereignis** + späterer erneuter Abruf. Brown & Kulik fehlte genau diese Baseline.',
+        },
+      ],
+    },
+    {
+      id: 'falschinformation',
+      title: 'Falschinformationseffekt',
+      blocks: [
+        {
+          t: 'table',
+          head: ['Studie', 'Vorgehen', 'Befund'],
+          rows: [
+            ['**Loftus, Miller & Burns (1978)**', 'Dias eines Unfalls mit **Stopp-** oder **Vorfahrt-gewähren-Schild**; danach Frage mit **konsistenter**, **irreführender** oder **keiner** Info; Wiedererkennung', 'Irreführende Frage → nur ca. **20 %** wählen das richtige Dia. Die nachträgliche Info **überschreibt** das Original (**retroaktive Interferenz**)'],
+            ['**Loftus & Palmer (1974)**', 'Unfallvideo; Frage «Wie schnell, als die Autos ineinander **krachten (smashed)** / **stiessen (hit)**?»; eine Woche später: Glassplitter gesehen?', '«smashed» → **höhere** Geschwindigkeit und **öfter Glassplitter** «erinnert» (es gab keine)'],
+            ['**Loftus & Pickrell (1995)**', '4 Kindheitsepisoden, davon **eine erfunden** (im Einkaufszentrum verloren gegangen); zwei Interviews', 'Ca. **¼** «erinnert» die erfundene Episode, teils lebhaft'],
+            ['**Shaw & Porter (2015)**', 'Erfundene **Straftat** im Alter von 11–14 J. eingepflanzt', '**21 von 30** hielten die falsche Episode für wahr'],
+            ['**Braun, Ellis & Loftus (2002)**', 'Gefälschte Disneyland-Werbung mit **Bugs Bunny** (gehört nicht zu Disney)', 'Ca. **16 %** «erinnern», Bugs Bunny dort getroffen zu haben'],
+          ],
+          caption: 'Falschinformationseffekt (Zus. Levin)',
+        },
+        {
+          t: 'defs',
+          items: [
+            {
+              term: 'Falschinformationseffekt (misinformation effect)',
+              text: 'Nachträglich gegebene **irreführende Information** verändert die Erinnerung an ein Ereignis; bis hin zu **komplett eingepflanzten** Erinnerungen. Erklärt als **retroaktive Interferenz**. (Zus. Levin)',
+            },
+          ],
+        },
+        {
+          t: 'callout',
+          tone: 'merke',
+          text: 'Gedächtnis **rekonstruiert**: Lücken werden mit dem gefüllt, was ins **Skript** passt. Die **Formulierung** einer Frage beeinflusst die Erinnerung – relevant für Zeugenaussagen und Therapie. (Zus. Levin)',
         },
       ],
     },

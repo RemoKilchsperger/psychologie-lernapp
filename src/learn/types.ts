@@ -30,6 +30,8 @@ export interface MCQuestion {
   why: string;
   /** im Stil der Altprüfungen geschrieben (eigener Filter im Quiz, bevorzugt im Altprüfungs-Format) */
   oldExam?: boolean;
+  /** Optionen nicht mischen, z. B. bei «Antworten A–C sind richtig» */
+  fixedOrder?: boolean;
 }
 
 /** Kprim-Frage: vier Aussagen, jede ist richtig oder falsch */
