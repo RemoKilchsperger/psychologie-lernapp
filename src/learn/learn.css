@@ -149,3 +149,25 @@
 /* Abbildung zu einer Frage */
 .lr-qimg { margin: 6px 0 12px; }
 .lr-qimg img { max-width: min(100%, 320px); max-height: 260px; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+
+/* Begründung pro Antwortoption (nach dem Antworten) */
+.lr-optwhy { display: block; margin-top: 6px; font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+.lr-optwhy.mine { color: inherit; }
+.lr-optnotes { margin-top: 6px; }
+.lr-optnotes summary { cursor: pointer; color: var(--muted); }
+.lr-optnotes ul { margin: 4px 0 0; padding-left: 18px; }
+.lr-optnotes li { margin: 2px 0; }
+
+/* Aktiv erklären */
+.lr-explain-input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: inherit; resize: vertical; margin: 8px 0 10px; }
+.lr-explain-input:focus { outline: none; border-color: var(--accent); }
+.lr-explain-hint { margin: 10px 0 0; }
+.lr-explain-mine { white-space: pre-wrap; }
+.lr-explain-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 14px; }
+.lr-explain-compare > div { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.lr-explain-compare p { margin: 4px 0 0; }
+@media (max-width: 700px) { .lr-explain-compare { grid-template-columns: 1fr; } }
+.lr-explain-points { list-style: none; padding: 0; margin: 6px 0 8px; }
+.lr-explain-points li { margin: 4px 0; }
+.lr-explain-points label { cursor: pointer; display: flex; gap: 8px; align-items: flex-start; }
+.lr-explain-points input { margin-top: 4px; }

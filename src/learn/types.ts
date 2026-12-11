@@ -28,6 +28,12 @@ export interface MCQuestion {
   options: string[];
   correct: number;
   why: string;
+  /**
+   * Kurze Begründung pro Option, gleiche Reihenfolge wie `options`: bei falschen Optionen, warum sie nicht
+   * stimmen. Eintrag der richtigen Option leer (dafür gibt es `why`). Wird nach dem Antworten gezeigt.
+   * Pflege in features/<fach>/content/erklaerungen.ts, angehängt mit `withOptionWhy`.
+   */
+  optWhy?: string[];
   /** im Stil der Altprüfungen geschrieben (eigener Filter im Quiz, bevorzugt im Altprüfungs-Format) */
   oldExam?: boolean;
   /** Optionen nicht mischen, z. B. bei «Antworten A–C sind richtig» */
@@ -107,6 +113,24 @@ export interface ExamPreset {
   estimated?: boolean;
 }
 
+/**
+ * Offene Erklärfrage für «Aktives Erklären» (Feynman-Methode): selbst formulieren, dann mit der
+ * Musterlösung und ihren Kernpunkten vergleichen und sich selbst bewerten.
+ */
+export interface ExplainPrompt {
+  id: string;
+  /** Kapitel (ein oder mehrere) */
+  ch: string | string[];
+  /** Auftrag, z. B. «Erkläre in 3 Sätzen, was Baillargeon gegen Piaget zeigt.» */
+  q: string;
+  /** Kernpunkte, die in einer guten Antwort vorkommen (zum Abhaken) */
+  points: string[];
+  /** Musterlösung in wenigen Sätzen */
+  model: string;
+  /** optionaler Hinweis, falls man nicht weiterkommt */
+  hint?: string;
+}
+
 export interface Deck {
   /** Präfix der Fortschrittsschlüssel, z. B. 'kog' → "kog:fc:Begriff", "kog:q:frage-id" */
   id: string;
@@ -125,10 +149,36 @@ export interface Deck {
   examAid?: { label: string; Content: ComponentType };
   /** Prüfungsformate nach dem Vorbild von Altprüfungen */
   examPresets?: ExamPreset[];
+  /** offene Erklärfragen für «Aktives Erklären» */
+  explain?: ExplainPrompt[];
 }
 
 export const cardKey = (deck: Pick<Deck, 'id'>, term: string) => `${deck.id}:fc:${term}`;
 export const questionKey = (deck: Pick<Deck, 'id'>, id: string) => `${deck.id}:q:${id}`;
+export const explainKey = (deck: Pick<Deck, 'id'>, id: string) => `${deck.id}:x:${id}`;
+
+/** Kapitel einer Erklärfrage als Liste */
+export const explainChapters = (p: ExplainPrompt) => (Array.isArray(p.ch) ? p.ch : [p.ch]);
+
+const KEINE_RE = /^Keine der Antworten/;
+
+/**
+ * Hängt die Begründungen pro Option (`erklaerungen.ts`) an die A-Fragen an.
+ * «Keine der Antworten …» als falsche Option bekommt automatisch eine Begründung.
+ */
+export function withOptionWhy(quiz: QuizQuestion[], map: Record<string, Record<number, string>>): QuizQuestion[] {
+  return quiz.map((q) => {
+    if (!isA(q)) return q;
+    const m = map[q.id] ?? {};
+    const optWhy = q.options.map((o, i) => {
+      if (i === q.correct) return '';
+      if (m[i]) return m[i];
+      if (KEINE_RE.test(o)) return 'Eine der anderen Antworten trifft zu, darum stimmt «Keine der Antworten» hier nicht.';
+      return '';
+    });
+    return optWhy.some(Boolean) ? { ...q, optWhy } : q;
+  });
+}
 
 export const isKprim = (q: QuizQuestion): q is KprimQuestion => q.kind === 'kprim';
 export const isNum = (q: QuizQuestion): q is NumQuestion => q.kind === 'num';

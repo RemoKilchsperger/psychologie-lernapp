@@ -7,7 +7,7 @@ import { fcFlag, qFlag } from '../deck';
 import { Rich } from './Rich';
 import { Formelsammlung } from './Formelsammlung';
 
-export type Tab = 'start' | 'kapitel' | 'uebungen' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
+export type Tab = 'start' | 'kapitel' | 'uebungen' | 'karten' | 'fallen' | 'fragen' | 'erklaeren' | 'quiz' | 'pruefung';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();

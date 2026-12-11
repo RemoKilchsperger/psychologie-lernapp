@@ -8,7 +8,7 @@ import { qFlag } from './QuizView';
 import { Rich } from './Rich';
 import { HirnKarte } from './WidgetsHirn';
 
-export type Tab = 'start' | 'kapitel' | 'karten' | 'memory' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
+export type Tab = 'start' | 'kapitel' | 'karten' | 'memory' | 'fallen' | 'fragen' | 'erklaeren' | 'quiz' | 'pruefung';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();

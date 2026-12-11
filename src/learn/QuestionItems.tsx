@@ -25,11 +25,16 @@ export function prepareQuestion(q: QuizQuestion): QuizQuestion {
   if (isNum(q)) return q;
   if (isKprim(q)) return { ...q, statements: shuffle(q.statements) };
   if (q.fixedOrder) return q;
-  const all = q.options.map((text, i) => ({ text, ok: i === q.correct }));
+  const all = q.options.map((text, i) => ({ text, ok: i === q.correct, why: q.optWhy?.[i] ?? '' }));
   // «Keine der Antworten ist richtig» bleibt wie in der Prüfung an letzter Stelle
   const last = all.filter((o) => KEINE.test(o.text));
   const opts = [...shuffle(all.filter((o) => !KEINE.test(o.text))), ...last];
-  return { ...q, options: opts.map((o) => o.text), correct: opts.findIndex((o) => o.ok) };
+  return {
+    ...q,
+    options: opts.map((o) => o.text),
+    correct: opts.findIndex((o) => o.ok),
+    ...(q.optWhy ? { optWhy: opts.map((o) => o.why) } : {}),
+  };
 }
 
 /** Abbildung zur Frage, falls vorhanden (z. B. «Für was steht diese Abbildung?») */
@@ -59,15 +64,17 @@ export function QuestionItem({ q, Rich, answered, onSubmit }: { q: QuizQuestion;
 
 function AItem({ q, Rich, answered, onSubmit }: { q: MCQuestion; Rich: RichC; answered: boolean; onSubmit: (pts: number) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const shown = picked !== null;
   return (
     <>
       <div className="options">
         {q.options.map((o, i) => {
           let cls = 'option';
-          if (picked !== null) {
+          if (shown) {
             if (i === q.correct) cls += ' correct';
             else if (i === picked) cls += ' wrong';
           }
+          const note = shown && i !== q.correct ? q.optWhy?.[i] : '';
           return (
             <button
               key={i}
@@ -79,16 +86,40 @@ function AItem({ q, Rich, answered, onSubmit }: { q: MCQuestion; Rich: RichC; an
               }}
             >
               <span className="ew-opt-letter">{LETTERS[i]}</span> {o}
+              {note && (
+                <span className={'lr-optwhy' + (i === picked ? ' mine' : '')}>
+                  <Rich text={note} />
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-      {picked !== null && (
+      {shown && (
         <div className="feedback">
           <strong>{picked === q.correct ? 'Richtig!' : 'Leider falsch.'}</strong> <Rich text={q.why} />
         </div>
       )}
     </>
+  );
+}
+
+/** Begründungen der falschen Optionen (Auswertungen) */
+function OptionNotes({ q, Rich, mine }: { q: MCQuestion; Rich: RichC; mine?: number | null }) {
+  if (!q.optWhy) return null;
+  const rows = q.options.map((o, i) => ({ o, i, why: q.optWhy![i] })).filter((r) => r.i !== q.correct && r.why);
+  if (!rows.length) return null;
+  return (
+    <details className="lr-optnotes" open={typeof mine === 'number' && mine !== q.correct}>
+      <summary>Warum die anderen Antworten nicht stimmen</summary>
+      <ul>
+        {rows.map((r) => (
+          <li key={r.i} className={r.i === mine ? 'bad' : ''}>
+            <strong>{r.o}</strong> – <Rich text={r.why} />
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -335,6 +366,7 @@ export function SolutionItem({
               – <Rich text={q.why} />
             </span>
           </p>
+          <OptionNotes q={q} Rich={Rich} mine={typeof answer === 'number' ? answer : null} />
         </div>
       )}
     </div>

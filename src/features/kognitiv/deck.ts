@@ -1,4 +1,6 @@
-import type { Deck } from '../../learn/types';
+import { withOptionWhy, type Deck } from '../../learn/types';
+import { optionWhy } from './content/erklaerungen';
+import { explain } from './content/erklaeren';
 import { chapters, EXAM_INFO, glossary } from './content';
 import { quiz } from './content/quiz';
 import { Rich, plain } from './components/Rich';
@@ -11,9 +13,10 @@ export const deck: Deck = {
   accent: '#a855f7',
   chapters: chapters.map((c) => ({ id: c.id, nr: c.nr, short: c.short, color: c.color })),
   cards: glossary.map((g) => ({ ch: g.ch, term: g.term, text: g.text })),
-  quiz,
+  quiz: withOptionWhy(quiz, optionWhy),
   Rich,
   plain,
+  explain,
   exam: { minutes: 120, questions: 40, info: EXAM_INFO.format, estimated: true },
   examPresets: [
     {

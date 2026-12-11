@@ -9,7 +9,7 @@ import { Rich } from './Rich';
 
 const quiz = deck.quiz;
 
-export type Tab = 'start' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
+export type Tab = 'start' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'erklaeren' | 'quiz' | 'pruefung';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();

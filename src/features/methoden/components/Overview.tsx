@@ -6,7 +6,7 @@ import { qFlag } from '../deck';
 import { ALL_UEBUNGEN, ubFlag, uebungMeta } from './Uebungen';
 import { Rich } from './Rich';
 
-export type Tab = 'start' | 'kapitel' | 'uebungen' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
+export type Tab = 'start' | 'kapitel' | 'uebungen' | 'karten' | 'fallen' | 'fragen' | 'erklaeren' | 'quiz' | 'pruefung';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();
