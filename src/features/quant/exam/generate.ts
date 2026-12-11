@@ -60,9 +60,9 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Es gibt einen starken negativen Zusammenhang zwischen Stress und Schlafqualität; über Kausalität sagt die Korrelation nichts aus.',
-        'Hoher Stress verursacht schlechten Schlaf, weil die Korrelation stark negativ ist.',
-        'Stress und Schlafqualität bewegen sich zufällig in entgegengesetzte Richtungen, ohne systematischen Zusammenhang.',
+        'Es gibt einen starken negativen Zusammenhang; über Kausalität sagt die Korrelation nichts aus.',
+        'Hoher Stress verursacht schlechten Schlaf; das zeigt die stark negative Korrelation eindeutig.',
+        'Es gibt einen mittleren negativen Zusammenhang; Stress erklärt 65 % der Varianz im Schlaf.',
         'Die Korrelation ist zu niedrig, um relevant zu sein; Stress und Schlaf sind praktisch unabhängig.',
       ],
       0,
@@ -71,10 +71,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Höhere Werte in der einen Variable gehen tendenziell mit tieferen Werten in der anderen einher; der Zusammenhang ist mittel.',
+        'Höhere Werte in X gehen tendenziell mit tieferen Werten in Y einher; der Zusammenhang ist mittel.',
         'Die Korrelation ist nicht interpretierbar, weil die Variablen auf unterschiedlichen Skalen gemessen wurden.',
-        'Ein Punkt mehr in X entspricht im Mittel genau einem Punkt weniger in Y.',
-        'Die negative Korrelation zeigt, dass X die Ursache von Y ist.',
+        'Ein Punkt mehr in X entspricht im Mittel 0,40 Punkten weniger in Y; der Zusammenhang ist mittel.',
+        'Die negative Korrelation zeigt, dass X die Ursache von Y ist und Y mit steigendem X sinkt.',
       ],
       0,
       'r ist einheitenfrei – verschiedene Skalen sind kein Problem (F. 105). r = −.40 ist ein mittlerer negativer Zusammenhang; eine Austauschrate wäre b (Regression), nicht r.',
@@ -82,10 +82,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Die mittlere Korrelation liefert begrenzte Information für Prognosen; weitere Prädiktoren könnten die Vorhersage verbessern.',
-        'Die Korrelation ist unbrauchbar, weil r² praktisch 0 ist.',
+        'Die mittlere Korrelation liefert begrenzte Information für Prognosen; weitere Prädiktoren könnten helfen.',
+        'Die Korrelation ist für Prognosen unbrauchbar, weil r² = .09 praktisch keine Varianz aufklärt.',
         'Die Korrelation zeigt, dass es keinen linearen, aber einen starken nicht-linearen Zusammenhang gibt.',
-        'Die Korrelation erlaubt genaue Vorhersagen einzelner Personen.',
+        'Die Korrelation ist mittel und erlaubt damit recht genaue Vorhersagen für einzelne Personen.',
       ],
       0,
       'r = .30 ist mittel, erklärt aber nur r² = 9 % der Varianz (F. 149) – nützlich, aber begrenzt. Genaue Einzelprognosen sind unmöglich.',
@@ -93,10 +93,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Es handelt sich um einen kleinen positiven Zusammenhang; die Stichprobe ist ausreichend gross.',
+        'Es handelt sich um einen kleinen positiven Zusammenhang.',
         'Der Zusammenhang ist so schwach, dass er als Messfehler zu verwerfen ist.',
         'Die positive Korrelation bedeutet, dass mehr Sport das Wohlbefinden verringert.',
-        'Der Zusammenhang ist mittel und reicht für praktische Interventionen.',
+        'Der Zusammenhang ist mittel und reicht als Grundlage für Interventionen.',
       ],
       0,
       'r = .18 liegt zwischen .10 und .30 → klein bzw. schwach (Cohen). Positiv heisst: mehr Sport geht mit mehr Wohlbefinden einher.',
@@ -104,10 +104,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Es gibt keinen linearen Zusammenhang; ein nicht-linearer (z. B. umgekehrtes U) ist damit nicht ausgeschlossen.',
-        'Die beiden Variablen hängen sicher nicht zusammen.',
-        'Die Variablen sind perfekt negativ korreliert.',
-        'r = 0 zeigt, dass die Messung unzuverlässig war.',
+        'Es gibt keinen linearen Zusammenhang; ein nicht-linearer ist damit nicht ausgeschlossen.',
+        'Die beiden Variablen hängen sicher nicht zusammen, weder linear noch kurvilinear.',
+        'Es gibt keinen linearen Zusammenhang; die Variablen sind damit sicher unabhängig.',
+        'r = 0 zeigt, dass die Messung einer der beiden Variablen unzuverlässig war.',
       ],
       0,
       'r erfasst nur lineare Zusammenhänge; darum immer das Streudiagramm prüfen (F. 97, 114).',
@@ -115,10 +115,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Varianzeinschränkung: In der Stichprobe fehlen tiefe Werte, darum fällt r kleiner aus.',
-        'Der Test misst offensichtlich nichts.',
-        'Die Korrelation ist durch eine Drittvariable verursacht.',
-        'Das Kriterium ist nominalskaliert.',
+        'Varianzeinschränkung: Tiefe Werte fehlen, darum fällt r kleiner aus.',
+        'Der Test misst offensichtlich nichts, was mit dem Kriterium zu tun hat.',
+        'Eine Drittvariable unterdrückt den Zusammenhang zwischen Test und Kriterium.',
+        'Das Kriterium ist nominalskaliert, darum darf r nicht berechnet werden.',
       ],
       0,
       'Wird nur ein Ausschnitt des Wertebereichs untersucht (z. B. nur Aufgenommene), kann eine vorhandene Korrelation verschwinden (F. 109).',
@@ -126,10 +126,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Das Streudiagramm prüfen: Ein einzelner Extremwert kann eine hohe Korrelation erzeugen.',
-        'Der Zusammenhang ist sicher kausal, weil r so hoch ist.',
-        'Den Extremwert immer löschen und nicht berichten.',
-        'Auf r verzichten und nur den Mittelwert berichten.',
+        'Das Streudiagramm prüfen: Ein Extremwert kann r stark erhöhen.',
+        'Der Zusammenhang ist sicher kausal, weil r so hoch und deutlich ist.',
+        'Den Extremwert immer löschen und nur r ohne ihn berichten.',
+        'Auf r verzichten und nur Mittelwert und Standardabweichung berichten.',
       ],
       0,
       'Ausreisser können r massiv verändern (.03 vs. .87). Auf Messfehler prüfen, echte Werte nicht einfach löschen, r mit und ohne berichten (F. 107–109).',
@@ -137,10 +137,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Der Zusammenhang sinkt deutlich; das Alter erklärt einen Teil davon.',
-        'Das Alter hat keinen Einfluss auf den Zusammenhang.',
-        'Die Partialkorrelation beweist, dass der Zusammenhang kausal ist.',
-        'Der Zusammenhang wird durch das Alter verstärkt.',
+        'Der Zusammenhang sinkt; das Alter erklärt einen Teil davon.',
+        'Das Alter hat keinen Einfluss, weil ein Zusammenhang bestehen bleibt.',
+        'Die Partialkorrelation beweist, dass der Rest kausal ist.',
+        'Der Zusammenhang wird durch das Alter verstärkt, nicht erklärt.',
       ],
       0,
       'Sinkt r_{xy} nach Herauspartialisieren von z deutlich (z. B. .42 → .17), ist z eine mögliche Erklärung des Zusammenhangs (F. 113).',
@@ -148,10 +148,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Wer mehr Bildschirmzeit hat, schläft im Durchschnitt etwas weniger; der Zusammenhang ist schwach.',
-        'Bildschirmzeit verursacht Schlafmangel.',
-        'Es besteht ein starker negativer Zusammenhang.',
-        '22 % der Schlafdauer werden durch Bildschirmzeit bestimmt.',
+        'Mehr Bildschirmzeit geht im Schnitt mit etwas weniger Schlaf einher; der Zusammenhang ist schwach.',
+        'Bildschirmzeit verursacht Schlafmangel, allerdings nur in schwachem Ausmass.',
+        'Mehr Bildschirmzeit geht im Schnitt mit deutlich weniger Schlaf einher; der Zusammenhang ist stark.',
+        '22 % der Varianz der Schlafdauer werden durch die Bildschirmzeit erklärt.',
       ],
       0,
       'r = −.22: Vorzeichen negativ, Betrag zwischen .10 und .30 → schwach. R² = .22² ≈ 5 %, nicht 22 %.',
@@ -160,9 +160,9 @@ const MC_POOL: (() => Item)[] = [
     mc(
       [
         'r = −.58, weil der Betrag die Stärke angibt.',
-        'r = .45, weil positive Korrelationen immer stärker sind.',
-        'r = .12, weil er am nächsten bei 0 liegt.',
-        'Alle drei sind gleich stark, weil sie signifikant sind.',
+        'r = .45, weil positive Korrelationen stärker sind.',
+        'r = .12, weil er die kleinste Streuung hat.',
+        'Alle drei, weil sie signifikant sind.',
       ],
       0,
       'Die Stärke ist der Betrag |r|; das Vorzeichen gibt nur die Richtung an (F. 106).',
@@ -170,10 +170,10 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Zwei Untergruppen, die versetzt liegen, können einen vorhandenen Zusammenhang verdecken – getrennt auswerten.',
-        'Ein r nahe 0 beweist, dass in keiner Gruppe ein Zusammenhang besteht.',
-        'Gruppen dürfen nie getrennt ausgewertet werden.',
-        'Der Zusammenhang ist sicher kurvilinear.',
+        'Versetzt liegende Untergruppen können einen Zusammenhang verdecken – getrennt auswerten.',
+        'Ein r nahe 0 beweist, dass auch innerhalb der Gruppen kein Zusammenhang besteht.',
+        'Gruppen dürfen nie getrennt ausgewertet werden, weil sonst n zu klein wird.',
+        'Der Zusammenhang ist sicher kurvilinear, darum ist r so nahe bei 0.',
       ],
       0,
       'Heterogene Untergruppen können Zusammenhänge verdecken oder vortäuschen (F. 110).',
@@ -181,9 +181,9 @@ const MC_POOL: (() => Item)[] = [
   () =>
     mc(
       [
-        'Ein R² von .25 bedeutet, dass 25 % der Varianz des Kriteriums durch den Prädiktor aufgeklärt werden.',
-        'Ein R² von .25 bedeutet, dass 25 % der Personen richtig vorhergesagt werden.',
-        'R² = .25 entspricht r = .0625.',
+        'R² = .25 bedeutet, dass 25 % der Varianz des Kriteriums aufgeklärt werden.',
+        'R² = .25 bedeutet, dass 25 % der Personen richtig vorhergesagt werden.',
+        'R² = .25 entspricht einer Korrelation von r = .0625.',
         'R² kann negativ werden, wenn der Zusammenhang negativ ist.',
       ],
       0,
@@ -637,8 +637,8 @@ function aufgabe4(): Aufgabe {
       q: `${t.person} ist unsicher, was der Standardschätzfehler bedeutet. Welche Aussage trifft NICHT zu?`,
       options: [
         'Der Standardschätzfehler kann nur Werte zwischen 0 und 1 annehmen.',
-        'Er gibt an, wie stark die beobachteten Werte im Durchschnitt von den vorhergesagten abweichen.',
-        'Ein kleiner Standardschätzfehler deutet auf eine bessere Vorhersage hin.',
+        'Er gibt an, wie stark die beobachteten Werte im Mittel von den vorhergesagten abweichen.',
+        'Ein kleiner Standardschätzfehler deutet auf eine genauere Vorhersage des Kriteriums hin.',
         'Er wird in der Einheit des Kriteriums angegeben.',
       ],
       why: 'Der Standardschätzfehler ist in Rohwerteinheiten des Kriteriums angegeben (hier Stunden) und nicht auf 0–1 beschränkt (F. 150–151).',
@@ -648,8 +648,8 @@ function aufgabe4(): Aufgabe {
       options: [
         'β-Gewichte hängen von der Masseinheit der Prädiktoren ab und sind darum nicht vergleichbar.',
         'β-Gewichte sind standardisiert und zwischen Prädiktoren vergleichbar.',
-        'Ein β von .40 bedeutet: steigt der Prädiktor um 1 SD, steigt die Vorhersage um .40 SD (andere konstant).',
-        'In der standardisierten Gleichung gibt es keinen Achsenabschnitt.',
+        'β = .40: Steigt der Prädiktor um 1 SD, steigt die Vorhersage um .40 SD (andere konstant).',
+        'In der standardisierten Gleichung gibt es keinen Achsenabschnitt, da alle Mittel 0 sind.',
       ],
       why: 'Von der Masseinheit hängen die unstandardisierten b ab, nicht die β (F. 162, 171).',
     },
@@ -668,7 +668,7 @@ function aufgabe4(): Aufgabe {
       options: [
         'Ein positives Residuum bedeutet, dass die Person schlechter abschneidet als vorhergesagt.',
         'Das Residuum ist die Differenz zwischen tatsächlichem und vorhergesagtem Wert.',
-        'Die Summe aller Residuen ist 0.',
+        'Die Summe aller Residuen einer Regression ist immer 0.',
         'Ein Muster im Residuenplot spricht gegen einen linearen Zusammenhang.',
       ],
       why: 'Residuum = y − ŷ; positiv heisst: besser (höher) als vorhergesagt (F. 137).',

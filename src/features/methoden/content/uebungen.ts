@@ -68,7 +68,7 @@ const h0h1: CaseSet = {
       title: 'Schlafmittel',
       text: '«Wenn Personen ein Schlafmittel einnehmen, schlafen sie länger als ohne Schlafmittel.»',
       steps: [
-        H('Was ist die UV, was die AV?', ['UV Schlafdauer, AV Schlafmittel', 'UV Schlafmittel (ja/nein), AV Schlafdauer', 'UV Schlafmittel, AV Personen', 'keine UV, deskriptive Aussage'], 1, 'Wenn-Teil = UV (Schlafmittel ja/nein), Dann-Teil = AV (Schlafdauer) (F. 65).'),
+        H('Was ist die UV, was die AV?', ['UV Schlafdauer, AV Schlafmittel', 'UV Schlafmittel, AV Schlafdauer', 'UV Schlafmittel (ja/nein), AV Personen', 'keine UV, deskriptive Aussage'], 1, 'Wenn-Teil = UV (Schlafmittel ja/nein), Dann-Teil = AV (Schlafdauer) (F. 65).'),
         H('Welche H0 ist korrekt?', ['µmit > µohne', 'µmit ≤ µohne', 'µmit = µohne', 'µmit ≥ µohne'], 1, 'H1: µmit > µohne → H0: µmit ≤ µohne.'),
       ],
     },
@@ -103,7 +103,7 @@ const uvAv: CaseSet = {
       text: '60 Studierende lösen einen Konzentrationstest. Die Hälfte arbeitet bei Baustellenlärm (80 dB), die andere Hälfte in Stille. Gemessen wird die Anzahl korrekt gelöster Aufgaben in 10 Minuten.',
       steps: [
         H('Was ist die UV?', ['Anzahl gelöster Aufgaben', 'Lärm (80 dB vs. Stille)', 'Konzentrationsfähigkeit der Studierenden', 'Dauer von 10 Minuten'], 1, 'Die Lärmbedingung wird variiert → UV mit 2 Stufen.'),
-        H('Was ist die AV und wie wird sie gemessen?', ['Lärm, in dB', 'Konzentration, über die Anzahl korrekt gelöster Aufgaben', 'Studierende, über die Anzahl Personen', 'Zeit, in Minuten'], 1, 'Gemessen wird die Konzentration (latent) über die Anzahl gelöster Aufgaben (manifest).'),
+        H('Was ist die AV und wie wird sie gemessen?', ['Lärm, über den Schalldruckpegel in dB', 'Konzentration, über die Anzahl gelöster Aufgaben', 'Studierende, über die Anzahl Personen', 'Zeit, über die Bearbeitungsdauer in Minuten'], 1, 'Gemessen wird die Konzentration (latent) über die Anzahl gelöster Aufgaben (manifest).'),
       ],
     },
     {
@@ -111,7 +111,7 @@ const uvAv: CaseSet = {
       text: 'Eine Lehrerin lobt in einer Gruppe nach jeder Übung, in einer zweiten Gruppe nur bei Fehlern korrigierend, in einer dritten gar nicht. Nach 6 Wochen werden die Motivation (Fragebogen) und die Sprintzeit über 60 m erhoben.',
       steps: [
         H('Wie viele Stufen hat die UV?', ['2', '3', '6', 'Die UV ist die Sprintzeit'], 1, 'Lob nach jeder Übung / korrigierend / kein Lob → 3 Stufen (Mehr-Gruppen-Plan).'),
-        H('Welche Aussage zu den AVn stimmt?', ['Es gibt nur eine AV: Motivation', 'Es gibt zwei AVn: Motivation und Sprintzeit', 'Die Sprintzeit ist eine Moderatorvariable', 'Die Motivation ist die UV'], 1, 'Studien können mehrere AVn haben (F. 73–77).'),
+        H('Welche Aussage zu den AVn stimmt?', ['Es gibt nur eine AV: Motivation', 'Es gibt zwei AVn: Motivation und Sprintzeit', 'Die Sprintzeit ist eine Moderatorvariable', 'Die Motivation ist die UV, die Sprintzeit die AV'], 1, 'Studien können mehrere AVn haben (F. 73–77).'),
       ],
     },
     {
@@ -139,7 +139,7 @@ const uvAv: CaseSet = {
       title: 'Umfrage Mobilität',
       text: 'Eine Gemeinde erhebt, wie viel Prozent der Einwohnenden täglich den Bus nutzen und wie alt sie im Mittel sind.',
       steps: [
-        H('Was gilt für UV und AV?', ['UV Alter, AV Busnutzung', 'UV Busnutzung, AV Alter', 'Keine UV/AV – rein deskriptive Studie', 'Alter ist ein Moderator'], 2, 'Es wird nur beschrieben (Prozentanteil, Mittelwert), keine Beziehung geprüft → keine UV/AV (F. 64, 128).'),
+        H('Was gilt für UV und AV?', ['UV Alter, AV Busnutzung', 'UV Busnutzung, AV Alter', 'Keine UV/AV – deskriptive Studie', 'Alter ist Moderator der Busnutzung'], 2, 'Es wird nur beschrieben (Prozentanteil, Mittelwert), keine Beziehung geprüft → keine UV/AV (F. 64, 128).'),
       ],
     },
   ],
@@ -262,7 +262,7 @@ const stichprobe: CaseSet = {
       text: 'Per Rundmail werden alle Studierenden eingeladen; wer Lust hat, füllt den Fragebogen aus. (F. 190)',
       steps: [
         H('Verfahren?', SP, 5, 'Wer verfügbar und bereit ist → Gelegenheitsstichprobe.'),
-        H('Darf man auf alle Studierenden generalisieren?', ['ja, da alle eingeladen wurden', 'nein, Selbstselektion → nicht repräsentativ'], 1, 'Eine Einladung an alle macht noch keine Zufallsauswahl: Wer antwortet, wählt sich selbst aus (volunteer bias, F. 195).'),
+        H('Darf man auf alle Studierenden generalisieren?', ['ja, da alle Studierenden dieselbe Einladung erhielten', 'nein, Selbstselektion verzerrt'], 1, 'Eine Einladung an alle macht noch keine Zufallsauswahl: Wer antwortet, wählt sich selbst aus (volunteer bias, F. 195).'),
       ],
     },
     one('Quartierschule', 'An einer Quartierschule befragt eine Studentin je 20 Mädchen und 20 Jungen, die sie auf dem Pausenplatz anspricht. (F. 191)', 'Verfahren?', SP, 4, 'Vorgegebene Anteile, Auswahl durch die Interviewerin → Quotenstichprobe (nicht probabilistisch).'),
@@ -274,7 +274,7 @@ const stichprobe: CaseSet = {
       text: 'Für eine Schweizer Sprachstudie werden Rätoromanen (0.5 % der Bevölkerung) mit 20 % in der Stichprobe vertreten, die übrige Schweiz mit 80 %; innerhalb beider Gruppen wird zufällig gezogen. (F. 180)',
       steps: [
         H('Verfahren?', SP, 2, 'Schichten + Zufallsziehung pro Schicht → geschichtet.'),
-        H('Warum disproportional?', ['um Kosten zu sparen', 'damit die kleine Gruppe genug Personen für genaue Aussagen hat', 'weil Rätoromanen leichter erreichbar sind', 'weil proportional nicht repräsentativ wäre'], 1, 'Bei 0.5 % wären in 1000 Personen nur 5 Rätoromanen – zu wenig für Aussagen über diese Gruppe.'),
+        H('Warum disproportional?', ['um Kosten zu sparen, weil weniger Personen nötig sind', 'damit die kleine Gruppe genug Personen hat', 'weil Rätoromanen leichter erreichbar sind', 'weil proportional nicht repräsentativ wäre'], 1, 'Bei 0.5 % wären in 1000 Personen nur 5 Rätoromanen – zu wenig für Aussagen über diese Gruppe.'),
       ],
     },
   ],
@@ -302,7 +302,7 @@ const stoervariablen: CaseSet = {
       steps: [
         H('Art der Störvariable?', ['personengebunden', 'untersuchungsbedingt'], 1, 'Äussere Rahmenbedingung der Durchführung (F. 232).'),
         H('Was liegt vor?', ['Konfundierung', 'Positionseffekt', 'Carry-over-Effekt', 'Reifung'], 0, 'Lärm tritt systematisch nur in einer Bedingung auf → konfundiert mit der UV (F. 244).'),
-        H('Welche Massnahme ist geeignet?', ['mehr Personen randomisieren', 'Ausschalten bzw. Konstanthalten (gleicher, ruhiger Raum für alle)', 'Ausbalancieren der Reihenfolge', 'Parallelisieren'], 1, 'Untersuchungsbedingte Störvariablen: Ausschalten, Konstanthalten, Registrieren oder als UV (F. 232). Randomisierung hilft hier nicht.'),
+        H('Welche Massnahme ist geeignet?', ['mehr Personen zufällig auf die Räume verteilen', 'Konstanthalten (ruhiger Raum für alle)', 'Ausbalancieren der Reihenfolge der Räume', 'Parallelisieren nach Lärmempfindlichkeit'], 1, 'Untersuchungsbedingte Störvariablen: Ausschalten, Konstanthalten, Registrieren oder als UV (F. 232). Randomisierung hilft hier nicht.'),
       ],
     },
     {
@@ -310,7 +310,7 @@ const stoervariablen: CaseSet = {
       text: 'Alle Personen lösen zuerst Aufgaben unter Bedingung A, danach unter Bedingung B. Unter B sind sie langsamer.',
       steps: [
         H('Welcher Effekt droht?', ['Positionseffekt', 'Carry-over-Effekt', 'Versuchsleiter-Erwartungseffekt', 'Selektionseffekt'], 0, 'Ermüdung hängt von der Position in der Reihenfolge ab (F. 237).'),
-        H('Kontrolle?', ['Randomisierung der Personen', 'Ausbalancieren (die Hälfte AB, die Hälfte BA)', 'Doppelblindversuch', 'Konstanthalten des Alters'], 1, 'Ausbalancieren gleicht Positionseffekte aus (F. 238).'),
+        H('Kontrolle?', ['Randomisierung der Personen auf A und B', 'Ausbalancieren (Hälfte AB, Hälfte BA)', 'Doppelblindversuch mit Pausen', 'Konstanthalten des Alters der Personen'], 1, 'Ausbalancieren gleicht Positionseffekte aus (F. 238).'),
       ],
     },
     {
@@ -318,14 +318,14 @@ const stoervariablen: CaseSet = {
       text: 'In Bedingung A lernen die Personen eine Merkstrategie. In Bedingung B sollen sie ohne Strategie lernen – wer A schon hatte, verwendet sie aber weiter.',
       steps: [
         H('Welcher Effekt droht?', ['Positionseffekt', 'Carry-over-Effekt', 'Novelty effect', 'Reaktivität'], 1, 'Bedingung A beeinflusst B **inhaltlich** und asymmetrisch → Carry-over (F. 238).'),
-        H('Hilft Ausbalancieren?', ['ja, vollständig', 'nein – Between-Design oder Bedingungen umgestalten'], 1, 'Carry-over ist asymmetrisch: AB ist nicht dasselbe wie BA → Ausbalancieren hilft nicht (F. 238).'),
+        H('Hilft Ausbalancieren?', ['ja, mit allen möglichen Reihenfolgen', 'nein – lieber ein Between-Design'], 1, 'Carry-over ist asymmetrisch: AB ist nicht dasselbe wie BA → Ausbalancieren hilft nicht (F. 238).'),
       ],
     },
     {
       title: 'Erwartung der Versuchsleitung',
       text: 'Die Versuchsleiterin weiss, wer das Medikament und wer das Placebo erhält, und erwartet in der Medikamentengruppe bessere Werte.',
       steps: [
-        H('Welcher Effekt droht?', ['Versuchsleiter-Erwartungseffekt (Rosenthal-Effekt)', 'Carry-over-Effekt', 'Klumpeneffekt', 'Bodeneffekt'], 0, 'Die Erwartung der Vl kann sich unbeabsichtigt auf die Vpn übertragen (F. 233–234).'),
+        H('Welcher Effekt droht?', ['Versuchsleiter-Erwartungseffekt', 'Carry-over-Effekt zwischen Bedingungen', 'Klumpeneffekt', 'Bodeneffekt bei der Leistung'], 0, 'Die Erwartung der Vl kann sich unbeabsichtigt auf die Vpn übertragen (F. 233–234).'),
         H('Beste Kontrolle?', ['Doppelblindversuch', 'Parallelisieren', 'Registrieren', 'grössere Stichprobe'], 0, 'Weder Vp noch Vl kennen die Bedingung (F. 235; LB S. 188).'),
       ],
     },
@@ -348,7 +348,7 @@ const stoervariablen: CaseSet = {
       title: 'Matched Pairs',
       text: 'Vor einem Therapievergleich wird die Symptomschwere gemessen. Je zwei Personen mit ähnlichen Werten bilden ein Paar; per Münzwurf kommt eine in Therapie A, die andere in Therapie B.',
       steps: [
-        H('Welche Technik?', ['Konstanthalten', 'Parallelisieren (Matched Samples)', 'Ausbalancieren', 'Registrieren'], 1, 'Störvariable messen, Paare bilden, zufällig verteilen (F. 243; LB S. 103–106).'),
+        H('Welche Technik?', ['Konstanthalten', 'Parallelisieren', 'Ausbalancieren', 'Registrieren'], 1, 'Störvariable messen, Paare bilden, zufällig verteilen (F. 243; LB S. 103–106).'),
       ],
     },
   ],

@@ -107,7 +107,7 @@ export const generators: Generator[] = [
         title: 'Gewichtetes Mittel',
         prompt: `${k} Seminargruppen haben einen Test geschrieben. Berechne den Durchschnitt aller ${N} Teilnehmenden.`,
         table: { head: ['Gruppe', 'n', 'Mittel'], rows: groups.map((g, i) => [String.fromCharCode(65 + i), g.n, g.m]) },
-        parts: [num('Gesamtmittel', w, 0.01), choice('Was wäre das ungewichtete Mittel der Gruppenmittel – und ist es hier korrekt?', [`${f(u)} – falsch, weil die Gruppen verschieden gross sind`, `${f(u)} – ebenfalls korrekt`, `${f(w)} – identisch mit dem gewichteten`], 0)],
+        parts: [num('Gesamtmittel', w, 0.01), choice('Was wäre das ungewichtete Mittel der Gruppenmittel – und ist es hier korrekt?', [`${f(u)} – falsch, die Gruppen sind verschieden gross`, `${f(u)} – ebenfalls korrekt, jede Gruppe zählt gleich`, `${f(w)} – identisch mit dem gewichteten Mittel`], 0)],
         steps: [
           `Gewichten: ${groups.map((g) => `${g.n} · ${f(g.m)} = ${f(g.n * g.m)}`).join('; ')}`,
           `Summe ${f(sum(groups.map((g) => g.n * g.m)))} / n = ${N}`,
