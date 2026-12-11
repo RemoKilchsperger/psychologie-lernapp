@@ -39,7 +39,7 @@ const raw: QuizQuestion[] = [
       'Die Übertragung der aristotelischen Logik auf die mittelalterliche Theologie.',
     ],
     correct: 4,
-    why: 'Probeprüfung Frage 2. Das Zitat ist das Folienbeispiel für den **Übertrag aristotelischer Logik** in die Scholastik: Die Seele lenkt und nutzt den Körper, bleibt aber von ihm unterscheidbar. D ist zu absolut («in keiner Weise») – der Schiffer steuert das Boot ja. (B3/F. 54)',
+    why: 'Probeprüfung Frage 2. Das Zitat ist das Folienbeispiel für den **Übertrag aristotelischer Logik** in die Scholastik: Die Seele lenkt und nutzt den Körper, bleibt aber von ihm unterscheidbar. «In keiner Weise verbunden» ist zu absolut – der Schiffer steuert das Boot ja. (B3/F. 54)',
   },
   {
     id: 'pp3', ch: 'neuzeit',
@@ -79,7 +79,7 @@ const raw: QuizQuestion[] = [
       'Keine der Antworten ist zutreffend.',
     ],
     correct: 1,
-    why: 'Probeprüfung Frage 5. Passt zur Kritik an der **«Great man»-Geschichtsschreibung**: Frauen geraten aus dem Blick. A ist falsch – z. B. schrieb **Hildegard von Bingen** über Heilkunde und Theologie. C übertreibt («zahlreiche … aktiv an öffentlichen Diskursen»), D ist zu absolut. (B1/F. 11; B3/F. 50)',
+    why: 'Probeprüfung Frage 5. Passt zur Kritik an der **«Great man»-Geschichtsschreibung**: Frauen geraten aus dem Blick. Dass es keine Schriften gebe, ist falsch – z. B. schrieb **Hildegard von Bingen** über Heilkunde und Theologie. «Zahlreiche … aktiv an öffentlichen Diskursen» übertreibt, «unklar, ob es überhaupt Philosophinnen gab» ist zu absolut. (B1/F. 11; B3/F. 50)',
   },
   {
     id: 'pp6', ch: 'neuzeit',
@@ -92,7 +92,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Probeprüfung Frage 6. **Induktionsproblem (Hume):** Aus noch so vielen Einzelbeobachtungen folgt nie sicher eine allgemeine Regel (Zeit, Vollständigkeit – Truthahn-Beispiel). B beschreibt die Deduktion, deren Problem die unbewiesene Prämisse ist – unzulässig ist sie nicht. (B4/F. 79)',
+    why: 'Probeprüfung Frage 6. **Induktionsproblem (Hume):** Aus noch so vielen Einzelbeobachtungen folgt nie sicher eine allgemeine Regel (Zeit, Vollständigkeit – Truthahn-Beispiel). Der Schluss vom Allgemeinen auf den Einzelfall ist die Deduktion, deren Problem die unbewiesene Prämisse ist – unzulässig ist sie nicht. (B4/F. 79)',
   },
   {
     id: 'pp7', ch: 'antike',
@@ -166,7 +166,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Beobachtung ist nie voraussetzungslos – jede Darstellung ist selektiv. B = «Great man»-Geschichtsschreibung, C = Poppers Falsifikationismus (anderes Thema), D = Francis Bacon. (B1/F. 11)',
+    why: 'Beobachtung ist nie voraussetzungslos – jede Darstellung ist selektiv. Grosse Einzelpersonen als Scheinwerfer = «Great man»-Geschichtsschreibung, scheiternde Theorien = Poppers Falsifikationismus (anderes Thema), «Wahrheit als Tochter der Zeit» = Francis Bacon. (B1/F. 11)',
   },
   {
     id: 'st-g4', ch: 'grundlagen',
@@ -234,7 +234,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Aristoteles: Seele = Form des Körpers, kann ohne ihn nicht bestehen → **Monismus**. B, C und D beschreiben **Platon**. (B2/F. 33–34)',
+    why: 'Aristoteles: Seele = Form des Körpers, kann ohne ihn nicht bestehen → **Monismus**. Belebung des toten Körpers, unsterbliche Denkseele und Wiedererinnerung an die Ideen beschreiben **Platon**. (B2/F. 33–34)',
   },
   {
     id: 'st-a2', ch: 'antike',
@@ -247,7 +247,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: '**Sehkraft-Analogie** für Aristoteles’ Monismus (Seele als Form/Zweckursache). B = Platon, D = Montaigne (kognitiver Konstruktivismus). (B2/F. 34; LB S. 44)',
+    why: '**Sehkraft-Analogie** für Aristoteles’ Monismus (Seele als Form/Zweckursache). Abbilder der Ideen = Platon, Wahrnehmung als subjektive Konstruktion = Montaigne (kognitiver Konstruktivismus). (B2/F. 34; LB S. 44)',
   },
   {
     id: 'st-a3', ch: 'antike',
@@ -273,7 +273,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Wagengleichnis (B2/F. 33). B = Aristoteles’ Seelenteile, C = Thomas von Aquin, D = Höhlengleichnis.',
+    why: 'Wagengleichnis (B2/F. 33). Vegetativ/animalisch/denkend = Aristoteles’ Seelenteile, Schiffer und Boot = Thomas von Aquin, Weg ins Licht = Höhlengleichnis.',
   },
   {
     id: 'st-a5', ch: 'antike',
@@ -286,7 +286,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 1,
-    why: '«Hebammenkunst»: **Fragen statt Belehren**. Erst Elenktik (Nichtwissen aufdecken), dann Protreptik (Einsicht) – nicht umgekehrt. D = Theophrast. (B2/F. 39; Zus. Levin)',
+    why: '«Hebammenkunst»: **Fragen statt Belehren**. Erst Elenktik (Nichtwissen aufdecken), dann Protreptik (Einsicht) – nicht umgekehrt. Charakterdeutung aus Verhalten = Theophrast. (B2/F. 39; Zus. Levin)',
   },
   {
     id: 'st-a6', ch: 'antike',
@@ -299,7 +299,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 1,
-    why: 'Theophrast (Schüler des Aristoteles): Typen aus **beobachtbarem Verhalten**, alle **negativ** (moralisch-erzieherischer Zweck). A und D = Temperamentenlehre. (B2/F. 37)',
+    why: 'Theophrast (Schüler des Aristoteles): Typen aus **beobachtbarem Verhalten**, alle **negativ** (moralisch-erzieherischer Zweck). Körpersäfte sowie Aktivierung und Valenz = Temperamentenlehre. (B2/F. 37)',
   },
   {
     id: 'st-ak1', ch: 'antike', kind: 'kprim',
@@ -410,7 +410,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Methodischer Zweifel (Korb mit Äpfeln) → das Denken ist die einzige Gewissheit. B = Empirismus, D = Augustinus. (B4/F. 70)',
+    why: 'Methodischer Zweifel (Korb mit Äpfeln) → das Denken ist die einzige Gewissheit. Erkenntnis aus den Sinnen = Empirismus, göttliche Erleuchtung = Augustinus. (B4/F. 70)',
   },
   {
     id: 'st-n3', ch: 'neuzeit',
@@ -511,7 +511,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 1,
-    why: 'Della Porta: natürliche Ursachen (Klima) + Galens Temperamentenlehre. A = Lavater, C = Gall, D = Michon. (B5/F. 90)',
+    why: 'Della Porta: natürliche Ursachen (Klima) + Galens Temperamentenlehre. Ebenbild Gottes = Lavater, Sitz im Gehirn/Schädel = Gall, Motorik und Mimik = Michon. (B5/F. 90)',
   },
   {
     id: 'st-p4', ch: 'psychognostik',
@@ -580,7 +580,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Elementenpsychologie mit instruierter Selbstbeobachtung und Reaktionszeiten. C = Würzburger Schule, D = Thorndike. (B6/F. 20–22)',
+    why: 'Elementenpsychologie mit instruierter Selbstbeobachtung und Reaktionszeiten. Selbstbeobachtung bei Denkprozessen = Würzburger Schule, Problemkäfig = Thorndike. (B6/F. 20–22)',
   },
   {
     id: 'st-w5', ch: 'wissenschaft',
@@ -669,7 +669,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Der Vektor zieht Hannah zum Stein – sich hinsetzen heisst, sich von ihm abzuwenden. D = Ovsiankina (Quasibedürfnis), erklärt das Video nicht. (B7/F. 44; Leitfrage)',
+    why: 'Der Vektor zieht Hannah zum Stein – sich hinsetzen heisst, sich von ihm abzuwenden. Wiederaufnahme unterbrochener Handlungen = Ovsiankina (Quasibedürfnis), erklärt das Video nicht. (B7/F. 44; Leitfrage)',
   },
   {
     id: 'st-sk1', ch: 'schulen', kind: 'kprim',
@@ -811,7 +811,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 1,
-    why: 'Zaumzeug ≈ Schnurrbart des Vaters; Kastrationsangst, Vater-Sohn-Konflikt. C = Watsons Deutung (kleiner Albert), D = Jung. (B9/F. 79)',
+    why: 'Zaumzeug ≈ Schnurrbart des Vaters; Kastrationsangst, Vater-Sohn-Konflikt. Konditionierter Schreckreiz = Watsons Deutung (kleiner Albert), Archetyp = Jung. (B9/F. 79)',
   },
   {
     id: 'st-t4', ch: 'tiefen',
@@ -912,7 +912,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'B = Freud, C = Adler, D = Watson. (B10/F. 8)',
+    why: 'Ödipaler Konflikt = Freud, Überkompensation = Adler, Kopplung mit Schreckreiz = Watson. (B10/F. 8)',
   },
   {
     id: 'st-j5', ch: 'jung',
@@ -1082,7 +1082,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 0,
-    why: 'Law of effect. B = Pawlow, D = Skinners Bekräftigungspläne. (B12/F. 4)',
+    why: 'Law of effect. Bedingter Reflex = Pawlow, unregelmässige Verstärkung = Skinners Bekräftigungspläne. (B12/F. 4)',
   },
   {
     id: 'st-lk1', ch: 'lernen', kind: 'kprim',

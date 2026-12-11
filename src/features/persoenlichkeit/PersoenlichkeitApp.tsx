@@ -7,6 +7,7 @@ import { Overview, type Tab } from './components/Overview';
 import { ChapterView } from './components/ChapterView';
 import { QuizView } from './components/QuizView';
 import { ExamSim } from '../../learn/ExamSim';
+import { ExplainView } from '../../learn/ExplainView';
 import { deck } from './deck';
 import { ControlQuestions, Flashcards, Pitfalls } from './components/Study';
 import '../entwicklung/entwicklung.css';
@@ -18,6 +19,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'karten', label: 'Karteikarten' },
   { id: 'fallen', label: 'Stolperfallen' },
   { id: 'fragen', label: 'Kontrollfragen' },
+  { id: 'erklaeren', label: 'Aktiv erklären' },
   { id: 'quiz', label: 'Quiz' },
   { id: 'pruefung', label: 'Prüfungssimulation' },
 ];
@@ -86,6 +88,7 @@ export default function PersoenlichkeitApp({ progressKey }: { progressKey: strin
       {tab === 'karten' && <Flashcards />}
       {tab === 'fallen' && <Pitfalls />}
       {tab === 'fragen' && <ControlQuestions />}
+      {tab === 'erklaeren' && <ExplainView deck={deck} />}
       {tab === 'quiz' && <QuizView onFullRun={(s) => recordQuiz(progressKey, s)} onExam={() => go('pruefung')} />}
       {tab === 'pruefung' && <ExamSim deck={deck} onFinish={(s) => recordQuiz(progressKey, s)} />}
     </div>

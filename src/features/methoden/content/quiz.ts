@@ -18,7 +18,7 @@ export const quiz: QuizQuestion[] = [
       'Pflegefachfrau K. hatte nach vielen Überstunden letztes Jahr ein Burnout.',
     ],
     correct: 1,
-    why: 'Nur B ist allgemein, ein Je-Desto-Satz, empirisch prüfbar und falsifizierbar. A = Existenzaussage, C = «kann», D = Einzelfall (F. 17–24).',
+    why: 'Nur der Je-desto-Satz ist allgemein, empirisch prüfbar und falsifizierbar. «Manche» = Existenzaussage, «kann» ist nicht falsifizierbar, «Pflegefachfrau K.» = Einzelfall (F. 17–24).',
   },
   {
     id: 'h2',
@@ -47,7 +47,7 @@ export const quiz: QuizQuestion[] = [
       'H0: Mmit ≤ Mohne; H1: Mmit > Mohne',
     ],
     correct: 1,
-    why: 'H1 bildet die Sachhypothese ab (Einsamkeit mit Haustier kleiner), H0 negiert sie inkl. Gleichheit (F. 31). D hat die Richtung vertauscht und verwendet Stichprobenwerte.',
+    why: 'H1 bildet die Sachhypothese ab (Einsamkeit mit Haustier kleiner), H0 negiert sie inkl. Gleichheit (F. 31). Das Paar mit M statt µ hat die Richtung vertauscht und verwendet Stichprobenwerte.',
   },
   {
     id: 'h5',

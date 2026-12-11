@@ -117,7 +117,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Globaler Vorrang: Das Ganze ist schneller da als die Teile – gegen eine strikte Abfolge lokal → global. Option C ist gerade der Befund selbst. (F. 46)',
+    why: 'Globaler Vorrang: Das Ganze ist schneller da als die Teile – gegen eine strikte Abfolge lokal → global. Dass globale Merkmale schneller verarbeitet werden, ist gerade der Befund selbst. (F. 46)',
   },
   {
     id: 'ks-w4', ch: 'wahrnehmung', oldExam: true,
@@ -262,7 +262,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Linien und Kanten mit ihrer Orientierung zu melden ist Stufe A (Merkmalsextraktion); orientierungsspezifische Balken-/Kantendetektoren in V1 = Hubel & Wiesel. Kuffler beschrieb die runden Zentrum-Umfeld-Felder (Kontrast), Biederman die Geone (Stufe C). Merkmalsanalyse ist ein Modell der Objekterkennung (Stufe C). (F. 22–25); (LB S. 30–31)',
+    why: 'Linien und Kanten mit ihrer Orientierung zu melden ist die erste Stufe (Merkmalsextraktion); orientierungsspezifische Balken-/Kantendetektoren in V1 = Hubel & Wiesel. Kuffler beschrieb die runden Zentrum-Umfeld-Felder (Kontrast), Biederman die Geone (Stufe Objekterkennung). Merkmalsanalyse ist ein Modell der Objekterkennung (dritte Stufe). (F. 22–25); (LB S. 30–31)',
   },
   {
     id: 'ks-w16', ch: 'wahrnehmung', oldExam: true,
@@ -290,7 +290,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Kosslyn et al. (1978, fiktive Insel) kontrollierten genau den Einwand von Lea: Die Zeit steigt trotzdem linear mit der Distanz. B (Lea) und D (Bobrow) sind propositionale Erklärungen, C (Intons-Peterson) ist eine Kritik. (F. 12–17)',
+    why: 'Kosslyn et al. (1978, fiktive Insel) kontrollierten genau den Einwand von Lea: Die Zeit steigt trotzdem linear mit der Distanz. Anzahl Zwischenobjekte (Lea) und Anzahl Links (Bobrow) sind propositionale Erklärungen, Erwartungen der Versuchsleitung (Intons-Peterson) sind eine Kritik. (F. 12–17)',
   },
   {
     id: 'ks-v2', ch: 'vorstellungen', oldExam: true,
@@ -397,7 +397,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Ein früher Filter blockiert alles Unbeachtete nach physikalischen Merkmalen – dann dürfte der eigene Name (eine Bedeutung!) nicht durchkommen. B–D passen gerade zu Broadbent.',
+    why: 'Ein früher Filter blockiert alles Unbeachtete nach physikalischen Merkmalen – dann dürfte der eigene Name (eine Bedeutung!) nicht durchkommen. Geschlecht der Stimme bemerkt, Inhalt nicht wiedergegeben, Rückwärtssprechen übersehen: Das passt gerade zu Broadbent.',
   },
   {
     id: 'ks-a2', ch: 'aufmerksamkeit', oldExam: true,
@@ -541,7 +541,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Nach FIT müsste die Suche nach komplexen Objekten seriell und langsam sein. In realen Szenen lenkt aber Szenenwissen die Suche (Dual-Pfad-Modell). B–D sagt FIT gerade vorher. (F. 39)',
+    why: 'Nach FIT müsste die Suche nach komplexen Objekten seriell und langsam sein. In realen Szenen lenkt aber Szenenwissen die Suche (Dual-Pfad-Modell). Pop-out eines Farbziels, Fehlkombinationen und steigende RT bei Verbindungssuche sagt FIT gerade vorher. (F. 39)',
   },
   {
     id: 'ks-a14', ch: 'aufmerksamkeit', oldExam: true,
@@ -554,7 +554,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Ein Scheinwerfer hat einen festen Lichtkegel. Dass der Fokus breiter oder enger wird (mit Kosten: breiter = schwächer, Müller et al., 2003), passt besser zur Gummilinse (Zoom-Lens). B–D passen zum Scheinwerfer. (F. 52–58)',
+    why: 'Ein Scheinwerfer hat einen festen Lichtkegel. Dass der Fokus breiter oder enger wird (mit Kosten: breiter = schwächer, Müller et al., 2003), passt besser zur Gummilinse (Zoom-Lens). Verschieben ohne Blickbewegung und Cue-Effekte passen zum Scheinwerfer. (F. 52–58)',
   },
   {
     id: 'ks-a15', ch: 'aufmerksamkeit', oldExam: true,
@@ -626,7 +626,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Mit vielen Durchgängen stieg die Leistung stark → Automatisierung. D beschreibt eher Byrne & Anderson (2001) bei denkintensiven Aufgaben. (F. 66)',
+    why: 'Mit vielen Durchgängen stieg die Leistung stark → Automatisierung. «Doppelaufgaben dauern immer länger» passt eher zu Byrne & Anderson (2001) bei denkintensiven Aufgaben. (F. 66)',
   },
   {
     id: 'ks-a21', ch: 'aufmerksamkeit', kind: 'kprim',
@@ -684,7 +684,7 @@ export const quizStil: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Am Anfang ist im KZG noch Platz zum Wiederholen → mehr Wiederholungen → eher ins LZG (Rundus, 1971). B wäre die Erklärung des Recency-Effekts. (F. 4, 17)',
+    why: 'Am Anfang ist im KZG noch Platz zum Wiederholen → mehr Wiederholungen → eher ins LZG (Rundus, 1971). «Noch im KZG beim Abruf» wäre die Erklärung des Recency-Effekts. (F. 4, 17)',
   },
   {
     id: 'ks-g3', ch: 'gedaechtnis', oldExam: true,

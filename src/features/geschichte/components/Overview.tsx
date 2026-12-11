@@ -10,7 +10,7 @@ import { Rich } from './Rich';
 
 const quiz = [...baseQuiz, ...probeQuiz];
 
-export type Tab = 'start' | 'zeitstrahl' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
+export type Tab = 'start' | 'zeitstrahl' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'erklaeren' | 'quiz' | 'pruefung';
 
 export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) => string; onOpen: (id: ChapterId) => void; onTab: (t: Tab) => void }) {
   const { progress } = useProgress();

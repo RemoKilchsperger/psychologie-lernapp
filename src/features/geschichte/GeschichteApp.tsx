@@ -8,6 +8,7 @@ import { ChapterView } from './components/ChapterView';
 import { Timeline } from './components/Timeline';
 import { QuizView } from './components/QuizView';
 import { ExamSim } from '../../learn/ExamSim';
+import { ExplainView } from '../../learn/ExplainView';
 import { deck } from './deck';
 import { Flashcards, Pitfalls, Questions } from './components/Study';
 import '../entwicklung/entwicklung.css';
@@ -20,6 +21,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'karten', label: 'Karteikarten' },
   { id: 'fallen', label: 'Stolperfallen' },
   { id: 'fragen', label: 'Leitfragen' },
+  { id: 'erklaeren', label: 'Aktiv erklären' },
   { id: 'quiz', label: 'Quiz' },
   { id: 'pruefung', label: 'Prüfungssimulation' },
 ];
@@ -92,6 +94,7 @@ export default function GeschichteApp({ progressKey }: { progressKey: string }) 
       {tab === 'karten' && <Flashcards />}
       {tab === 'fallen' && <Pitfalls />}
       {tab === 'fragen' && <Questions />}
+      {tab === 'erklaeren' && <ExplainView deck={deck} />}
       {tab === 'quiz' && <QuizView onFullRun={(s) => recordQuiz(progressKey, s)} onExam={() => go('pruefung')} />}
       {tab === 'pruefung' && <ExamSim deck={deck} onFinish={(s) => recordQuiz(progressKey, s)} />}
     </div>
