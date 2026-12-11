@@ -314,6 +314,7 @@ export const teil3: Section[] = [
         ],
         caption: 'Messareale (F. 62)',
       },
+      { t: 'widget', w: 'hirn-aufmerksamkeit' },
       {
         t: 'compare',
         items: [

@@ -79,7 +79,7 @@ export const kap2: Chapter = {
           ],
         },
         { t: 'widget', w: 'sehbahn' },
-        { t: 'widget', w: 'hirnkarte' },
+        { t: 'widget', w: 'hirn-wahrnehmung' },
         {
           t: 'defs',
           items: [
