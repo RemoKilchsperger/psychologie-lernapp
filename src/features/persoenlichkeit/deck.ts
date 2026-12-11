@@ -36,6 +36,15 @@ export const deck: Deck = {
       estimated: true,
     },
     {
+      id: 'kurz',
+      label: 'Kurzprüfung im Altprüfungs-Stil (alle Themen)',
+      info: 'Schnelle Runde über alle 13 Kapitel im Tempo der G5-Prüfung (28 Fragen in 40 Minuten): 13 A-Fragen und 7 Kprim in 30 Minuten, Fragen im Altprüfungs-Stil werden bevorzugt. Studienwerte werden nicht abgefragt, nur Kernaussagen.',
+      minutes: 30,
+      a: 13,
+      kprim: 7,
+      estimated: true,
+    },
+    {
       id: 'hs26',
       label: 'Gesamtprüfung HS26 im Altprüfungs-Format',
       info: 'Alle 13 Kapitel in 90 Minuten (Dauer laut Kursunterlagen). Umfang hochgerechnet aus dem Tempo der G5-Prüfung (28 Fragen in 40 Minuten) und deren Verhältnis A-Typ zu Kprim.',

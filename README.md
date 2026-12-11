@@ -167,6 +167,7 @@ src/features/persoenlichkeit/
   content/kap*-*.ts          ein Kapitel pro Foliensatz (Reihenfolge über `nr` und content/index.ts)
   content/extras.ts          Schlüsselzahlen, Stolperfallen, Kontrollfragen, rote Fäden, Personen
   content/quiz.ts            MC-Fragen (A-Typ + Kprim)
+  content/quiz-altpruefung.ts, quiz-probe.ts  Fragen im Stil der Altprüfungen G5/G9 (Marke oldExam); keine genauen Studienwerte
   components/WidgetKit.tsx   Rahmen, Zuordnungs-Trainer, Hilfsfunktionen
   components/Widgets*.tsx    interaktive Grafiken (IQ-/Falconer-Rechner, Temperamente, FA, Plomin, Arold, Rotter …)
 ```
