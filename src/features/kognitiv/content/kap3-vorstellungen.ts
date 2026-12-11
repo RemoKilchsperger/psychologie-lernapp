@@ -152,6 +152,7 @@ export const kap3: Chapter = {
           result: '**Grosse, aber nicht vollständige** Überlappung: mehr frontal/parietal, weniger temporal/okzipital. Ähnlich **O’Craven & Kanwisher (2000)**: FFA/PPA aktiv, schwächer. (LB S. 83)',
           takeaway: 'Wahrnehmung und Vorstellung teilen viele Areale – aber nicht alle.',
         },
+        { t: 'widget', w: 'hirn-vorstellungen' },
         { t: 'widget', w: 'v1-karte' },
         {
           t: 'list',

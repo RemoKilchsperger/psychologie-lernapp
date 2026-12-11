@@ -68,6 +68,7 @@ export const kap5: Chapter = {
           t: 'p',
           text: '**Gehirn (Lehrbuch):** **Präfrontale Regionen** sind an **Bildung und Abruf** beteiligt, **Hippocampus/Temporallappen** am **dauerhaften Speichern**. (LB S. 117–118)',
         },
+        { t: 'widget', w: 'hirn-gedaechtnis' },
       ],
     },
     {

@@ -244,19 +244,30 @@ const label = (s: Station) => {
   return { x: s.x, y: s.y + 18, anchor: 'middle' as const };
 };
 
-export function HirnKarte() {
-  const [sel, setSel] = useState<string>('v1');
+/**
+ * Ohne `kapitel`: Gesamtübersicht mit allen Arealen und Kapitelfilter (Startseite).
+ * Mit `kapitel`: nur die Areale, die in diesem Kapitel vorkommen (Einbau im Kapitel).
+ */
+export function HirnKarte({ kapitel }: { kapitel?: ChapterId }) {
+  const stationen = kapitel ? STATIONEN.filter((s) => s.vorkommen.some((v) => v.ch === kapitel)) : STATIONEN;
+  const [sel, setSel] = useState<string>(stationen.some((s) => s.id === 'v1') ? 'v1' : stationen[0].id);
   const [filter, setFilter] = useState<Filter>('alle');
-  const st = STATIONEN.find((s) => s.id === sel) ?? STATIONEN[0];
+  const st = stationen.find((s) => s.id === sel) ?? stationen[0];
   const aktiv = (s: Station) => filter === 'alle' || s.vorkommen.some((v) => v.ch === filter);
   const pick = (id: string) => () => setSel(id);
+  const sehbahn = !kapitel || kapitel === 'wahrnehmung';
+  const vorkommen = kapitel ? [...st.vorkommen].sort((a, b) => Number(b.ch === kapitel) - Number(a.ch === kapitel)) : st.vorkommen;
 
   return (
     <Shell
-      title="Gehirn-Übersicht: Wo liegt was?"
-      note="Schematische Seitenansicht der linken Hemisphäre (vorne = links). Gestrichelte Punkte liegen **innen** oder auf der **Unterseite**. Klicke auf einen Punkt; mit dem Filter siehst du, welche Areale in welchem Kapitel vorkommen."
+      title={kapitel ? 'Gehirn: Wo liegt das?' : 'Gehirn-Übersicht: Wo liegt was?'}
+      note={
+        kapitel
+          ? `Schematische Seitenansicht (vorne = links). Gezeigt sind nur die Areale aus **Kapitel ${chapterById[kapitel].nr}**; alle Areale stehen in der Gehirn-Übersicht auf der Startseite. Gestrichelt = liegt **innen** oder auf der **Unterseite**.`
+          : 'Schematische Seitenansicht der linken Hemisphäre (vorne = links). Gestrichelte Punkte liegen **innen** oder auf der **Unterseite**. Klicke auf einen Punkt; mit dem Filter siehst du, welche Areale in welchem Kapitel vorkommen.'
+      }
     >
-      <Seg
+      {!kapitel && <Seg
         label="Kapitel"
         value={filter}
         onChange={setFilter}
@@ -267,7 +278,7 @@ export function HirnKarte() {
           ['aufmerksamkeit', 'Aufmerksamkeit'],
           ['gedaechtnis', 'Gedächtnis'],
         ]}
-      />
+      />}
       <div className="kg-hirn-wrap">
         <svg viewBox="0 0 540 340" className="pk-svg kg-hirn" role="img" aria-label="Schema des Gehirns mit Arealen">
           <defs>
@@ -297,12 +308,16 @@ export function HirnKarte() {
               {l.name}
             </text>
           ))}
-          {/* Sehbahn: Auge → Chiasma → CGL → V1 */}
-          <path d="M 44 218 Q 90 246 132 250 Q 220 236 280 160 Q 380 150 470 172" className="kg-hirn-sehbahn" markerEnd="url(#kg-hirn-pfeil)" />
-          {/* Was- und Wo-Pfad */}
-          <path d="M 468 186 Q 400 236 300 228 Q 250 226 220 220" className="kg-hirn-pfad was" markerEnd="url(#kg-hirn-pfeil)" />
-          <path d="M 466 160 Q 430 86 330 74" className="kg-hirn-pfad wo" markerEnd="url(#kg-hirn-pfeil)" />
-          {STATIONEN.map((s) => {
+          {sehbahn && (
+            <>
+              {/* Sehbahn: Auge → Chiasma → CGL → V1 */}
+              <path d="M 44 218 Q 90 246 132 250 Q 220 236 280 160 Q 380 150 470 172" className="kg-hirn-sehbahn" markerEnd="url(#kg-hirn-pfeil)" />
+              {/* Was- und Wo-Pfad */}
+              <path d="M 468 186 Q 400 236 300 228 Q 250 226 220 220" className="kg-hirn-pfad was" markerEnd="url(#kg-hirn-pfeil)" />
+              <path d="M 466 160 Q 430 86 330 74" className="kg-hirn-pfad wo" markerEnd="url(#kg-hirn-pfeil)" />
+            </>
+          )}
+          {stationen.map((s) => {
             const l = label(s);
             const on = s.id === sel;
             return (
@@ -335,7 +350,7 @@ export function HirnKarte() {
             <strong>Kommt vor in:</strong>
           </p>
           <ul className="kg-hirn-vork">
-            {st.vorkommen.map((v, i) => (
+            {vorkommen.map((v, i) => (
               <li key={i} style={{ ['--ch' as string]: chapterById[v.ch].color }}>
                 <span className="ew-dot" /> <strong>Kap. {chapterById[v.ch].nr}</strong>: <Rich text={v.text} />
               </li>
@@ -343,10 +358,10 @@ export function HirnKarte() {
           </ul>
         </div>
       </div>
-      <p className="muted small" style={{ marginTop: 10 }}>
+      {sehbahn && <p className="muted small" style={{ marginTop: 10 }}>
         <strong>Der Weg des Sehens in einem Satz:</strong> Netzhaut → Sehnerv → Chiasma (Kreuzung) → CGL im Thalamus → <strong>V1</strong> ganz hinten → V2/V3 … → «Was» nach unten in den
         Schläfenlappen, «Wo» nach oben in den Scheitellappen.
-      </p>
+      </p>}
     </Shell>
   );
 }

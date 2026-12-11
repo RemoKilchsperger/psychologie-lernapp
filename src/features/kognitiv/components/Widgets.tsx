@@ -57,6 +57,14 @@ export function Widget({ id }: { id: WidgetId }) {
       return <Scanning />;
     case 'hirnkarte':
       return <HirnKarte />;
+    case 'hirn-wahrnehmung':
+      return <HirnKarte kapitel="wahrnehmung" />;
+    case 'hirn-vorstellungen':
+      return <HirnKarte kapitel="vorstellungen" />;
+    case 'hirn-aufmerksamkeit':
+      return <HirnKarte kapitel="aufmerksamkeit" />;
+    case 'hirn-gedaechtnis':
+      return <HirnKarte kapitel="gedaechtnis" />;
     case 'v1-karte':
       return <V1Karte />;
     case 'evidenz-leiter':
