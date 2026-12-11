@@ -88,14 +88,14 @@ const raw: QuizQuestion[] = [
     id: 'ap-e8', ch: 'einfuehrung',
     q: 'Welche Aussage zur Vorhersagekraft von Persönlichkeit ist richtig?',
     options: [
-      'Intelligenz sagt Berufserfolg besser vorher (r = .51) als Gewissenhaftigkeit (r = .31)',
+      'Intelligenz sagt Berufserfolg besser vorher als Gewissenhaftigkeit',
       'Gewissenhaftigkeit ist der beste Prädiktor für Berufserfolg, deutlich besser als Intelligenz',
       'Persönlichkeitstheorien zielen vor allem darauf, die Einzigartigkeit jedes Menschen zu beschreiben',
       'Vorhersagen sind nur bei absoluter Stabilität der Traits sinnvoll',
       'Computer-Urteile aus Facebook-Likes sind weniger treffsicher als die Urteile von Facebook-Freunden',
     ],
     correct: 0,
-    why: 'Schmidt & Hunter: Intelligenz .51, Gewissenhaftigkeit .31. Theorien wollen **Wichtiges vorhersagen**, nicht Einzigartigkeit beschreiben; dafür reicht **relative** Stabilität. Likes: Computer .56 > Freunde .49. (S. 25; F. 7, 12)',
+    why: 'Schmidt & Hunter: Intelligenz sagt Berufserfolg besser vorher als Gewissenhaftigkeit. Theorien wollen **Wichtiges vorhersagen**, nicht Einzigartigkeit beschreiben; dafür reicht **relative** Stabilität. Likes: Computer treffsicherer als Freund*innen. (S. 25; F. 7, 12)',
   },
 
   /* ───────── Intelligenz ───────── */
@@ -159,9 +159,9 @@ const raw: QuizQuestion[] = [
     id: 'ap-i6', ch: 'intelligenz', kind: 'kprim',
     q: 'Beurteilen Sie die folgenden Aussagen zu Stabilität und Veränderung der Intelligenz (richtig oder falsch).',
     statements: [
-      { text: 'Bei Deary et al. korrelierten die IQ-Werte mit 11 und mit 77 Jahren zu r = .63.', ok: true, why: 'Korrigiert .73; Intelligenz gehört zu den stabilsten Merkmalen. (S. 49)' },
+      { text: 'Bei Deary et al. waren die IQ-Werte zwischen 11 und 77 Jahren hoch rangstabil.', ok: true, why: 'Intelligenz gehört zu den stabilsten Merkmalen. (S. 49)' },
       { text: 'Die Stichprobe von Deary et al. war repräsentativ für die Bevölkerung.', ok: false, why: '**Nicht** repräsentativ (höhere Werte, geringere Varianz). (F. 48–49)' },
-      { text: 'Pro zusätzlichem Bildungsjahr steigt der IQ um ca. 1–5 Punkte.', ok: true, why: 'Metaanalyse Ritchie & Tucker-Drob (2018). (S. 51)' },
+      { text: 'Zusätzliche Bildung steigert den IQ.', ok: true, why: 'Metaanalyse Ritchie & Tucker-Drob (2018). (S. 51)' },
       { text: 'Der Anti-Flynn-Effekt lässt sich am besten durch Zuwanderung erklären.', ok: false, why: 'Der Rückgang zeigt sich **innerhalb von Familien** → Umwelteinflüsse; Migration und Genpool sind nicht gestützt. (S. 29–30)' },
     ],
   },
@@ -326,10 +326,10 @@ const raw: QuizQuestion[] = [
     id: 'ap-a5', ch: 'anlage', kind: 'kprim',
     q: 'Beurteilen Sie die folgenden Aussagen zu Befunden der Verhaltensgenetik (richtig oder falsch).',
     statements: [
-      { text: 'Der Erbanteil des IQ steigt mit dem Alter (ca. 40 % in der Kindheit, ca. 60 % im Erwachsenenalter).', ok: true, why: 'Asendorpf (2024). (S. 84, 86)' },
+      { text: 'Der Erbanteil des IQ steigt von der Kindheit zum Erwachsenenalter.', ok: true, why: 'Asendorpf (2024); aktive/evozierende Anlagewirkung. (S. 84, 86)' },
       { text: 'Der Einfluss der geteilten Umwelt auf den IQ nimmt im Erwachsenenalter zu.', ok: false, why: 'Er **sinkt** und verschwindet (Erwachsene: .00). (S. 84, 86)' },
       { text: 'Für die Big Five ist die nicht geteilte Umwelt bedeutsamer als die geteilte Umwelt.', ok: true, why: 'Ausnahme ist nur der IQ bis zum Verlassen des Elternhauses. (S. 88)' },
-      { text: 'Die Heritabilität der Big Five liegt bei etwa .80.', ok: false, why: 'Ca. **.30–.40**. (S. 86)' },
+      { text: 'Die Big Five sind fast vollständig erblich.', ok: false, why: 'Nur in **mittlerem** Mass erblich; die nicht geteilte Umwelt ist wichtig. (S. 86)' },
     ],
   },
   {
@@ -381,7 +381,7 @@ const raw: QuizQuestion[] = [
     id: 'ap-s3', ch: 'stabilitaet', kind: 'kprim',
     q: 'Beurteilen Sie die folgenden Aussagen zur Stabilität der Persönlichkeit (richtig oder falsch).',
     statements: [
-      { text: 'Die Rangstabilität ist über 10 Jahre (ca. .40–.60) höher als über 30 Jahre (ca. .20).', ok: true, why: 'Je länger das Intervall, desto kleiner die Stabilität. (S. 107)' },
+      { text: 'Die Rangstabilität ist über 10 Jahre höher als über 30 Jahre.', ok: true, why: 'Je länger das Intervall, desto kleiner die Stabilität. (S. 107)' },
       { text: 'In der Pubertät nehmen Gewissenhaftigkeit, Extraversion und Verträglichkeit vorübergehend ab.', ok: true, why: 'Disruption hypothesis. (S. 109)' },
       { text: 'Costa et al. (2000) konnten eine typische «Midlife-Crisis» nachweisen.', ok: false, why: 'Im mittleren Alter hohe Stabilität, **keine** Midlife-Crisis nachweisbar. (F. 21)' },
       { text: 'Im kognitiven Leistungsbereich sind die Stabilitäten tiefer als im habituellen Bereich.', ok: false, why: 'Sie sind **höher**. (S. 112)' },
@@ -600,7 +600,7 @@ const raw: QuizQuestion[] = [
     id: 'ap-l7', ch: 'lerntheorie',
     q: 'Welche Aussage zur sozialen Lerntheorie und zur Persönlichkeit als Moderator ist richtig?',
     options: [
-      'Situationsfaktoren allein erklären nur bis ca. 10 % negativer Zustände; Persönlichkeitsmoderatoren verbessern die Vorhersage',
+      'Situationsfaktoren allein erklären nur einen kleinen Teil negativer Zustände; Persönlichkeitsmoderatoren verbessern die Vorhersage',
       'Ein Moderator ist eine Variable, die einen Zusammenhang vollständig erklärt',
       'Nach negativen Lebensereignissen reagieren Personen mit internaler Kontrollüberzeugung eher mit Depression',
       'Negativ anzuführen ist, dass es kaum empirische Belege für die soziale Lerntheorie gibt',
@@ -691,7 +691,7 @@ const raw: QuizQuestion[] = [
     q: 'Beurteilen Sie, welche Aussage zur emotionalen Intelligenz falsch ist.',
     options: [
       'Fragebogen-EI und Leistung im MSCEIT korrelieren hoch miteinander',
-      'Fragebogen-EI korreliert im Mittel zu r ≈ .50 mit den Big Five',
+      'Fragebogen-EI überlappt deutlich mit den Big Five',
       'Goleman gehört zu den Vertretern der Mixed Models',
       'Der MSCEIT erfasst maximales Verhalten',
       'Das Expert*innenkriterium wird nur in der Forschung verwendet',
@@ -857,10 +857,10 @@ const raw: QuizQuestion[] = [
     q: 'Beurteilen Sie, welche Aussage zur Psychopathie falsch ist.',
     options: [
       'Psychopathie ist eine eigenständige Diagnose im DSM-5',
-      'Die Prävalenz liegt in der Allgemeinbevölkerung bei 1–3 %, im Gefängnis bei 20–30 %',
+      'Psychopathie ist in Gefängnissen deutlich häufiger als in der Allgemeinbevölkerung',
       'Psychopathie ist der beste Prädiktor für gewalttätiges Verhalten',
       'Höhere Intelligenz geht trotz Psychopathie mit weniger Kriminalität einher',
-      'Bei Jungen ist Psychopathie zu etwa 50 % genetisch bedingt',
+      'Bei Jungen ist Psychopathie zu einem erheblichen Teil genetisch bedingt',
     ],
     correct: 0,
     why: 'Psychopathie ist **keine** eigenständige ICD-10/DSM-5-Diagnose, sondern eine Extremform der APD. (F. 17, 23, 34, 37–39)',

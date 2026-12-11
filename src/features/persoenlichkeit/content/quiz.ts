@@ -1,5 +1,6 @@
 import type { QuizQuestion } from '../model';
 import { altQuiz } from './quiz-altpruefung';
+import { probeQuiz } from './quiz-probe';
 
 /**
  * Prüfungsformat (S. 8): 90 min, closed book, MC im A-Typ (eine richtige Antwort) und Kprim
@@ -56,10 +57,15 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 'e7', ch: 'einfuehrung',
-    q: 'Welche Validität für Berufserfolg nennen Schmidt & Hunter (1998) für kognitive Fähigkeitstests?',
-    options: ['.51', '.31', '.41', '.18'],
+    q: 'Welche Aussage zur Vorhersage von Berufserfolg durch Auswahlverfahren (Schmidt & Hunter 1998) ist richtig?',
+    options: [
+      'Kognitive Fähigkeitstests gehören zu den besten Prädiktoren; Berufserfahrung sagt Berufserfolg kaum vorher',
+      'Berufserfahrung ist der beste Prädiktor für Berufserfolg',
+      'Persönlichkeitsmerkmale wie Gewissenhaftigkeit sagen Berufserfolg gar nicht vorher',
+      'Unstrukturierte Interviews sind besser als alle Testverfahren',
+    ],
     correct: 0,
-    why: 'Kognitiv .51 (neu .31), Integrität .41, Gewissenhaftigkeit .31, Berufserfahrung .18. (S. 23)',
+    why: 'Kernaussage: Intelligenz (und Arbeitsproben, strukturierte Interviews) sagen Berufserfolg gut vorher, Gewissenhaftigkeit in mittlerem Mass, Berufserfahrung kaum. Genaue Validitätswerte sind nicht prüfungsrelevant. (S. 23)',
   },
   {
     id: 'e8', ch: 'einfuehrung', kind: 'kprim',
@@ -185,10 +191,10 @@ const baseQuiz: QuizQuestion[] = [
     id: 'i10', ch: 'intelligenz', kind: 'kprim',
     q: 'Beurteilen Sie die Befunde zu Korrelaten der Intelligenz.',
     statements: [
-      { text: 'Deary et al. (2000) fanden über 66 Jahre eine Stabilität von r = .63 (korrigiert .73).', ok: true, why: 'Test 1932 (11 J.) und 1998 (77 J.). (S. 49)' },
-      { text: 'Pro zusätzlichem Bildungsjahr steigt der IQ um ca. 1–5 Punkte.', ok: true, why: 'Ritchie & Tucker-Drob 2018. (S. 51)' },
+      { text: 'Deary et al. (2000) fanden zwischen 11 und 77 Jahren eine hohe Rangstabilität des IQ.', ok: true, why: 'Intelligenz gehört zu den stabilsten Merkmalen, einzelne Personen verändern sich aber stark. (S. 49)' },
+      { text: 'Zusätzliche Bildung steigert den IQ.', ok: true, why: 'Ritchie & Tucker-Drob 2018. (S. 51)' },
       { text: 'Intelligenz sagt sozioökonomischen Erfolg überwältigend besser vorher als Eltern-SES oder Schulnoten.', ok: false, why: 'Starker Prädiktor, aber nicht überwältigend besser (Strenze 2007). (S. 51)' },
-      { text: 'Gewissenhaftigkeit ist das stärkste Big-Five-Korrelat der Intelligenz.', ok: false, why: 'Offenheit (ρ ≈ .20) und Neurotizismus. (S. 51)' },
+      { text: 'Gewissenhaftigkeit ist das stärkste Big-Five-Korrelat der Intelligenz.', ok: false, why: 'Offenheit (positiv) und Neurotizismus (negativ). (S. 51)' },
     ],
   },
   {
@@ -219,7 +225,7 @@ const baseQuiz: QuizQuestion[] = [
     id: 'i13', ch: 'intelligenz', kind: 'kprim',
     q: 'Beurteilen Sie die Aussagen zum Flynn-Effekt.',
     statements: [
-      { text: 'Im 20. Jahrhundert stiegen die IQ-Werte um ca. 0,3 Punkte pro Jahr.', ok: true, why: '≈ 30 Punkte in 100 Jahren. (S. 29)' },
+      { text: 'Im 20. Jahrhundert stiegen die IQ-Werte in vielen Ländern deutlich an.', ok: true, why: 'Kernaussage Flynn-Effekt: Wer heute 100 erreicht, hätte um 1900 weit überdurchschnittlich abgeschnitten. (S. 29)' },
       { text: 'Als Ursachen gelten u. a. Ernährung, medizinische Versorgung und mehr Bildung.', ok: true, why: '(S. 29)' },
       { text: 'Ein Anti-Flynn-Effekt wurde u. a. in der Schweiz beobachtet.', ok: true, why: 'DK, NO, EE, DE, AT, CH. (S. 29)' },
       { text: 'Flynn- und Anti-Flynn-Effekt sprechen für eine rein genetische Bestimmung der Intelligenz.', ok: false, why: 'Beide sprechen für Umwelteinflüsse. (S. 29–30)' },
@@ -278,9 +284,9 @@ const baseQuiz: QuizQuestion[] = [
   {
     id: 't7', ch: 'eigenschaften',
     q: 'Welche Kategorie von Allport & Odbert (1936) umfasst die meisten Wörter?',
-    options: ['Bewertungen (5226)', 'Persönlichkeitsmerkmale (4505)', 'Aktuelle Befindlichkeit (4541)', 'Restkategorie (3682)'],
+    options: ['Bewertungen', 'Persönlichkeitsmerkmale', 'Aktuelle Befindlichkeit', 'Restkategorie'],
     correct: 0,
-    why: 'Bewertungen 5226 > Befindlichkeit 4541 > Persönlichkeitsmerkmale 4505 > Rest 3682; total ca. 18 000. (S. 63)',
+    why: 'Bewertungen > aktuelle Befindlichkeit > stabile Persönlichkeitsmerkmale > Restkategorie. Wichtig ist v. a. die Unterscheidung stabile Merkmale (Trait) vs. Befindlichkeit (State). (S. 63)',
   },
   {
     id: 't8', ch: 'eigenschaften', kind: 'kprim',
@@ -406,10 +412,15 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 'a8', ch: 'anlage',
-    q: 'Welcher Big-Five-Faktor hat nach Asendorpf (2024) die höchste Heritabilität?',
-    options: ['Extraversion (.42)', 'Gewissenhaftigkeit (.31)', 'Verträglichkeit (.35)', 'Neurotizismus (.39)'],
+    q: 'Welche Aussage zur Erblichkeit der Big Five (Asendorpf 2024) ist richtig?',
+    options: [
+      'Alle fünf Faktoren sind in mittlerem Mass erblich; die nicht geteilte Umwelt ist wichtiger als die geteilte',
+      'Die Big Five sind fast vollständig erblich',
+      'Die Big Five sind nicht erblich, sondern rein umweltbedingt',
+      'Die geteilte Umwelt erklärt bei den Big Five den grössten Teil der Unterschiede',
+    ],
     correct: 0,
-    why: 'E .42, O .41, N .39, A .35, C .31. (S. 86)',
+    why: 'Kernaussage: Big Five = Gene + nicht geteilte Umwelt; die geteilte Umwelt spielt kaum eine Rolle. Die genauen Heritabilitäten der einzelnen Faktoren liegen nahe beieinander. (S. 86)',
   },
   {
     id: 'a9', ch: 'anlage',
@@ -497,10 +508,15 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 's2', ch: 'stabilitaet',
-    q: 'Wie hoch ist die Rank-order-Stabilität von Persönlichkeitsmerkmalen ungefähr über 10 Jahre?',
-    options: ['.40–.60', '.80–.90', '.10–.20', '.00'],
+    q: 'Wie verändert sich die Rank-order-Stabilität von Persönlichkeitsmerkmalen mit der Länge des Zeitintervalls?',
+    options: [
+      'Je länger das Intervall, desto geringer die Stabilität',
+      'Je länger das Intervall, desto höher die Stabilität',
+      'Sie bleibt unabhängig vom Intervall perfekt',
+      'Sie ist schon nach wenigen Wochen null',
+    ],
     correct: 0,
-    why: 'Über 10 Jahre ca. .40–.60, über ≥ 30 Jahre ca. .20 (Damian et al. 2019). (S. 107)',
+    why: 'Über 10 Jahre sind Traits moderat stabil, über Jahrzehnte deutlich weniger (Damian et al. 2019). (S. 107)',
   },
   {
     id: 's3', ch: 'stabilitaet', kind: 'kprim',
@@ -702,10 +718,10 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 'l10', ch: 'lerntheorie',
-    q: 'Wie viel der negativen psychischen/physischen Zustände erklären Situationsfaktoren allein ungefähr?',
-    options: ['Bis ca. 10 %', 'Ca. 50 %', 'Ca. 75 %', 'Fast 100 %'],
+    q: 'Wie gut erklären Situationsfaktoren allein negative psychische und physische Zustände?',
+    options: ['Nur zu einem kleinen Teil – Persönlichkeitsmoderatoren verbessern die Vorhersage', 'Etwa zur Hälfte', 'Zum grössten Teil', 'Fast vollständig'],
     correct: 0,
-    why: 'Persönlichkeitsmoderatoren verbessern die Vorhersage. (S. 138–139)',
+    why: 'Kernaussage (Ozer 2003): Die Situation allein erklärt wenig; erst mit Persönlichkeitsmerkmalen als Moderatoren (z. B. Kontrollüberzeugung) wird die Vorhersage besser. (S. 138–139)',
   },
   {
     id: 'l11', ch: 'lerntheorie',
@@ -763,7 +779,7 @@ const baseQuiz: QuizQuestion[] = [
     id: 'q6', ch: 'ei', kind: 'kprim',
     q: 'Beurteilen Sie die Aussagen zur Fragebogen-EI.',
     statements: [
-      { text: 'Fragebogen-EI korreliert durchschnittlich zu r ≈ .50 mit den Big Five.', ok: true, why: 'Dawda & Hart 2000. (S. 177)' },
+      { text: 'Fragebogen-EI überlappt deutlich mit den Big Five.', ok: true, why: 'Dawda & Hart 2000. (S. 177)' },
       { text: 'Selbstbericht-EI und MSCEIT korrelieren hoch.', ok: false, why: 'Sie korrelieren nicht → verschiedene Konstrukte. (S. 177)' },
       { text: 'Fähigkeits-EI wird sinnvoll per Performanztest erfasst.', ok: true, why: '(S. 176)' },
       { text: 'Soziale Erwünschtheit ist ein Problem des Selbstberichts.', ok: true, why: 'Auch Antworttendenzen, Impression Management. (S. 176)' },
@@ -792,7 +808,7 @@ const baseQuiz: QuizQuestion[] = [
     id: 'q9', ch: 'ei', kind: 'kprim',
     q: 'Beurteilen Sie die Befunde aus Metaanalysen zur EI.',
     statements: [
-      { text: 'Mixed-Model-Fragebogen hängen am stärksten mit Wohlbefinden zusammen (.38).', ok: true, why: 'Sánchez-Álvarez et al. 2016 – teils Methodenartefakt. (S. 188)' },
+      { text: 'Mixed-Model-Fragebogen hängen stärker mit Wohlbefinden zusammen als Fähigkeitstests.', ok: true, why: 'Sánchez-Álvarez et al. 2016 – teils Methodenartefakt (gleiche Methode). (S. 188)' },
       { text: 'Emotionsverständnis ist besser trainierbar als strategische EI.', ok: true, why: 'Hodzic et al. 2018. (S. 189)' },
       { text: 'Fähigkeits-EI ist stärker mit psychischer Gesundheit verbunden als Trait-EI.', ok: false, why: 'Umgekehrt: Trait-EI stärker. (S. 190)' },
       { text: 'Golemans Behauptung «EI ist wichtiger als IQ» ist belegt.', ok: false, why: 'Nicht belegt; inkrementelle Validität offen. (S. 191)' },
@@ -903,10 +919,10 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 'w9', ch: 'wohlbefinden',
-    q: 'Wie zufrieden ist die Schweizer Bevölkerung im Mittel (Ruch 2010; Skala 1–7)?',
-    options: ['M = 4.74 – «etwas zufrieden»', 'M = 6.50 – «sehr zufrieden»', 'M = 3.20 – «eher unzufrieden»', 'M = 4.00 – «neutral»'],
+    q: 'Wie zufrieden ist die Schweizer Bevölkerung im Mittel (Ruch 2010)?',
+    options: ['Etwas zufrieden – der Mittelwert liegt über dem neutralen Punkt', 'Sehr zufrieden – fast alle wählen den Höchstwert', 'Eher unzufrieden – der Mittelwert liegt unter dem neutralen Punkt', 'Genau neutral'],
     correct: 0,
-    why: 'SD = 1.23, N = 14 169. (S. 205)',
+    why: 'Kernaussage: Die meisten sind etwas zufrieden; die Verteilung ist leicht linksschief (keine Normalverteilung um «neutral»). (S. 205)',
   },
   {
     id: 'w10', ch: 'wohlbefinden',
@@ -926,7 +942,7 @@ const baseQuiz: QuizQuestion[] = [
     id: 'w12', ch: 'wohlbefinden', kind: 'kprim',
     q: 'Beurteilen Sie die Aussagen zu neueren Befunden zum Wohlbefinden.',
     statements: [
-      { text: 'Rund jede dritte studierende Person zeigt Depressionssymptome.', ok: true, why: 'BFS-Erhebung 2024, fast doppelt so viele wie in der Wohnbevölkerung. (S. 193)' },
+      { text: 'Der Anteil Studierender mit Depressionssymptomen ist in den letzten Jahren gestiegen.', ok: true, why: 'BFS-Daten (PHQ-9); Frauen häufiger. Screening ≠ Diagnose. (S. 193)' },
       { text: 'Körperliche Aktivität hängt positiv mit kurzfristigem Wohlbefinden zusammen.', ok: true, why: '(S. 200)' },
       { text: '«Eco-emotions» hängen bei Jüngeren positiv mit Wohlbefinden zusammen.', ok: false, why: 'Negativ. (S. 200)' },
       { text: 'Neurotizismus hängt mit Albträumen zusammen.', ok: true, why: 'Marin et al. 2026. (S. 201)' },
@@ -949,10 +965,10 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 'e15', ch: 'einfuehrung',
-    q: 'Welches Auswahlverfahren hat in der Metaanalyse von Sackett et al. (2021) die höchste Validität für Berufserfolg?',
-    options: ['Strukturiertes Interview (.42)', 'Kognitiver Fähigkeitstest (.31)', 'Assessment Center (.29)', 'Gewissenhaftigkeit (.19)'],
+    q: 'Welches Auswahlverfahren hat in der Neuauswertung von Sackett et al. (2021) die höchste Validität für Berufserfolg?',
+    options: ['Strukturiertes Interview', 'Kognitiver Fähigkeitstest', 'Assessment Center', 'Gewissenhaftigkeit'],
     correct: 0,
-    why: 'Neu: strukturiertes Interview .42, Arbeitswissen .40, biografischer Fragebogen .38. Intelligenz fällt von .51 auf .31. (F. 39)',
+    why: 'Kernaussage: Mit konservativeren Korrekturen fallen die meisten Validitäten tiefer aus als bei Schmidt & Hunter; vorne liegt nun das strukturierte Interview, Intelligenztests verlieren deutlich. (F. 39)',
   },
   {
     id: 'e16', ch: 'einfuehrung', kind: 'kprim',
@@ -1316,9 +1332,9 @@ const baseQuiz: QuizQuestion[] = [
   {
     id: 'me6', ch: 'methoden',
     q: 'Was ergab Park et al. (2015) zur sprachbasierten Persönlichkeitsmessung auf Facebook?',
-    options: ['Mittlere Konvergenz mit dem Selbstbericht (r ≈ .38), aber schlechtere diskriminante Validität', 'Perfekte Übereinstimmung mit Fragebogen (r ≈ .95)', 'Keinerlei Zusammenhang mit dem Selbstbericht', 'Höhere Übereinstimmung mit Freundesurteilen als mit dem Selbstbericht'],
+    options: ['Moderate Übereinstimmung mit dem Selbstbericht, aber schlechtere diskriminante Validität als Fragebogen', 'Nahezu perfekte Übereinstimmung mit Fragebogen', 'Keinerlei Zusammenhang mit dem Selbstbericht', 'Höhere Übereinstimmung mit Freundesurteilen als mit dem Selbstbericht'],
     correct: 0,
-    why: 'Selbstbericht .38, Freundesurteile .24, Retest .70. (F. 17–19)',
+    why: 'Kernaussage: valide, stabil und ökonomisch, aber Konvergenz nur moderat, mit Freundesurteilen geringer, diskriminante Validität schlechter. (F. 17–19)',
   },
   {
     id: 'me7', ch: 'methoden', kind: 'kprim',
@@ -1373,9 +1389,9 @@ const baseQuiz: QuizQuestion[] = [
   {
     id: 'hu5', ch: 'humor',
     q: 'Wie hängen Belastungen und Stimmung bei Personen mit hoher heiterer Gelassenheit zusammen?',
-    options: ['Kaum (r = .03)', 'Deutlich negativ (r = −.29)', 'Deutlich positiv (r = .29)', 'Sehr stark negativ (r = −.60)'],
+    options: ['Kaum – die Stimmung bleibt trotz Belastungen stabil', 'Deutlich negativ – mehr Belastung, schlechtere Stimmung', 'Deutlich positiv – mehr Belastung, bessere Stimmung', 'Sehr stark negativ – schon kleine Belastungen kippen die Stimmung'],
     correct: 0,
-    why: 'Bei geringer heiterer Gelassenheit r = −.29 – Humor puffert (Weg 2). (F. 19)',
+    why: 'Bei geringer heiterer Gelassenheit sinkt die Stimmung mit den Belastungen, bei hoher kaum – Humor puffert (Weg 2). (F. 19)',
   },
   {
     id: 'hu6', ch: 'humor', kind: 'kprim',
@@ -1406,9 +1422,9 @@ const baseQuiz: QuizQuestion[] = [
   {
     id: 'pp1', ch: 'psychopathie',
     q: 'Mit welchem Big-Five-Faktor hängt Psychopathie am stärksten zusammen?',
-    options: ['Verträglichkeit (−.52)', 'Neurotizismus (+.52)', 'Extraversion (+.36)', 'Offenheit (−.36)'],
+    options: ['Verträglichkeit (negativ)', 'Neurotizismus (positiv)', 'Extraversion (positiv)', 'Offenheit (negativ)'],
     correct: 0,
-    why: 'A −.52, C −.36; N nur +.16, Ängstlichkeit sogar niedrig. (F. 31–32)',
+    why: 'Am stärksten mit niedriger Verträglichkeit, dann niedriger Gewissenhaftigkeit; N nur schwach, Ängstlichkeit sogar niedrig. (F. 31–32)',
   },
   {
     id: 'pp2', ch: 'psychopathie', kind: 'kprim',
@@ -1436,10 +1452,10 @@ const baseQuiz: QuizQuestion[] = [
   },
   {
     id: 'pp5', ch: 'psychopathie',
-    q: 'Wie hoch ist die Prävalenz der Psychopathie in der Allgemeinbevölkerung?',
-    options: ['1–3 %', '20–30 %', '10–15 %', 'unter 0,1 %'],
+    q: 'Welche Aussage zur Häufigkeit der Psychopathie ist richtig?',
+    options: ['Selten in der Allgemeinbevölkerung, deutlich häufiger in Gefängnissen', 'Gleich häufig in der Bevölkerung und in Gefängnissen', 'Häufiger in der Bevölkerung als in Gefängnissen', 'Im Management kommt sie nie vor'],
     correct: 0,
-    why: 'Gefängnis 20–30 %, Management ca. 4 %. (F. 23)',
+    why: 'Kernaussage: in der Bevölkerung wenige Prozent, in Gefängnissen ein Vielfaches davon; im Management leicht erhöht. Genaue Prozentwerte sind nicht prüfungsrelevant. (F. 23)',
   },
   {
     id: 'pp6', ch: 'psychopathie', kind: 'kprim',
@@ -1462,7 +1478,7 @@ const baseQuiz: QuizQuestion[] = [
     id: 'pp8', ch: 'psychopathie', kind: 'kprim',
     q: 'Beurteilen Sie die Aussagen zu Ursachen und «Erfolg» der Psychopathie.',
     statements: [
-      { text: 'Bei Jungen ist sie zu ca. 50 % genetisch bedingt.', ok: true, why: 'Viding 2007. (F. 37–39)' },
+      { text: 'Bei Jungen ist sie zu einem erheblichen Teil genetisch bedingt.', ok: true, why: 'Viding 2007; Ursprung in der Kindheit. (F. 37–39)' },
       { text: 'Intelligenz kann den Zusammenhang mit Kriminalität moderieren.', ok: true, why: 'Wall 2013. (F. 34)' },
       { text: 'Psychopathie ist der beste Prädiktor für gewalttätiges Verhalten – jede betroffene Person wird kriminell.', ok: false, why: 'Bester Prädiktor, aber kein Determinismus. (F. 34)' },
       { text: 'Psychopathie gilt als eher umweltbedingt, Soziopathie als biologisch.', ok: false, why: 'Umgekehrt. (F. 19–21)' },
@@ -1470,5 +1486,5 @@ const baseQuiz: QuizQuestion[] = [
   },
 ];
 
-/** Bisherige Fragen + Fragen im Stil der Altprüfungen (Marke `oldExam`). */
-export const quiz: QuizQuestion[] = [...baseQuiz, ...altQuiz];
+/** Bisherige Fragen + Fragen im Stil der Altprüfungen (Marke `oldExam`, zwei Dateien). */
+export const quiz: QuizQuestion[] = [...baseQuiz, ...altQuiz, ...probeQuiz];
