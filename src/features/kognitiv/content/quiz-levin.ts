@@ -250,7 +250,7 @@ export const quizLevin: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'A: Merkmale (Kanten, Farben) → B: Was gehört zusammen (Figur/Grund)? → C: Sinngebung «Krankenwagen». (Zus. Levin, Leitfrage)',
+    why: 'Merkmalsextraktion: Kanten, Farben → Objektwahrnehmung: Was gehört zusammen (Figur/Grund)? → Objekterkennung: Sinngebung «Krankenwagen». (Zus. Levin, Leitfrage)',
   },
   {
     id: 'lv-w5', ch: 'wahrnehmung', oldExam: true,
@@ -547,7 +547,7 @@ export const quizLevin: QuizQuestion[] = [
       KEINE,
     ],
     correct: 0,
-    why: 'Drei Komponenten; die zentrale Exekutive (≈ Aufmerksamkeit) steuert die beiden Hilfssysteme. B = Atkinson & Shiffrin, D = James. (Zus. Levin)',
+    why: 'Drei Komponenten; die zentrale Exekutive (≈ Aufmerksamkeit) steuert die beiden Hilfssysteme. Sensorisches Register/KZS/LZS = Atkinson & Shiffrin, primäres/sekundäres Gedächtnis = James. (Zus. Levin)',
   },
   {
     id: 'lv-g6', ch: 'gedaechtnis', oldExam: true,

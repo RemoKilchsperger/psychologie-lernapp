@@ -479,7 +479,7 @@ const raw: QuizQuestion[] = [
       'Der Zusammenhang ist rein zufällig und verschwindet in grösseren Stichproben',
     ],
     correct: 0,
-    why: 'Drei Denkmodelle: (a) Umweltmodell = direkter Kausalpfeil, (b) genetisches Modell = «Gene für g» wirken auf beides, (c) gemischt. Ohne genetisch informatives Design bleibt die Korrelation mehrdeutig. (F. 8)',
+    why: 'Drei Denkmodelle: Umweltmodell = direkter Kausalpfeil, genetisches Modell = «Gene für g» wirken auf beides, gemischtes Modell. Ohne genetisch informatives Design bleibt die Korrelation mehrdeutig. (F. 8)',
   },
   {
     id: 'ps-a5', ch: 'anlage', kind: 'kprim',

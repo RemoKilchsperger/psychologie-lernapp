@@ -797,7 +797,7 @@ const quizBase: QuizQuestion[] = [
       'Sie widerlegt die bildhafte Theorie von Kosslyn',
     ],
     correct: 0,
-    why: 'Echte TMS über Area 17 verlängert die RT in Wahrnehmung und Vorstellung vs. Sham → Hypothese B (funktionelle Bedeutung). (F. 37–38)',
+    why: 'Echte TMS über Area 17 verlängert die RT in Wahrnehmung und Vorstellung vs. Sham → Hypothese der funktionellen Bedeutung. (F. 37–38)',
   },
   {
     id: 'v16', ch: 'vorstellungen',
@@ -1017,14 +1017,14 @@ const quizBase: QuizQuestion[] = [
     q: 'Welches Ergebnis fanden Treisman & Riley (1969)?',
     options: ['Beachtet viel besser entdeckt, unbeachtet aber über null', 'Beachtet und unbeachtet gleich gut entdeckt', 'Unbeachtet besser entdeckt als beachtet', 'Beachtet sehr gut, unbeachtet praktisch nie entdeckt', 'Beide Bedingungen nur auf Zufallsniveau entdeckt'],
     correct: 0,
-    why: 'A > B → spricht für Treisman, gegen Deutsch & Deutsch (die A = B vorhersagen). (F. 16)',
+    why: 'Beachtet besser als unbeachtet, unbeachtet aber über null → spricht für Treisman, gegen Deutsch & Deutsch (die gleich gute Entdeckung vorhersagen). (F. 16)',
   },
   {
     id: 'a13', ch: 'aufmerksamkeit',
     q: 'Welche Theorie wird durch Treisman & Riley (1969) widerlegt?',
     options: ['Deutsch & Deutsch', 'Treisman', 'Perceptual Load Theory', 'Slippage-Erklärung', 'Keine – das Ergebnis passt zu allen'],
     correct: 0,
-    why: 'Deutsch & Deutsch sagen A = B vorher; gefunden A ≠ B. (F. 16)',
+    why: 'Deutsch & Deutsch sagen gleich gute Entdeckung im beachteten und unbeachteten Kanal vorher; gefunden wurde ein deutlicher Unterschied. (F. 16)',
   },
   {
     id: 'a14', ch: 'aufmerksamkeit',
