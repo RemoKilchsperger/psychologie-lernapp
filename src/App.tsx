@@ -1,9 +1,10 @@
-import { Suspense, lazy } from 'react';
+import { lazyWithReload } from './lib/chunkReload';
+import { Suspense } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';
 import SubjectPage from './pages/SubjectPage';
 
-const TodayPage = lazy(() => import('./learn/TodayPage'));
+const TodayPage = lazyWithReload(() => import('./learn/TodayPage'));
 
 export default function App() {
   return (

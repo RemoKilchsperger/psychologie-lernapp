@@ -1,10 +1,11 @@
+import { lazyWithReload } from '../lib/chunkReload';
 import { Link } from 'react-router-dom';
 import { semesters } from '../content';
 import { useProgress } from '../lib/progress';
-import { Suspense, lazy, type CSSProperties } from 'react';
+import { Suspense, type CSSProperties } from 'react';
 import SyncPanel from '../sync/SyncPanel';
 
-const TodayCard = lazy(() => import('../learn/TodayCard'));
+const TodayCard = lazyWithReload(() => import('../learn/TodayCard'));
 
 export default function Home() {
   const { progress, reset } = useProgress();

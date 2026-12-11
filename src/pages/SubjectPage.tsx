@@ -1,4 +1,5 @@
-import { Suspense, lazy, useMemo, useState, type CSSProperties } from 'react';
+import { lazyWithReload } from '../lib/chunkReload';
+import { Suspense, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findSubject } from '../content';
 import { useProgress } from '../lib/progress';
@@ -6,12 +7,12 @@ import { TheoryBlockView } from '../components/theory/TheoryBlockView';
 import { Quiz } from '../components/Quiz';
 import { StudyBrowser, collectStudies } from '../components/StudyBrowser';
 
-const EntwicklungApp = lazy(() => import('../features/entwicklung/EntwicklungApp'));
-const GeschichteApp = lazy(() => import('../features/geschichte/GeschichteApp'));
-const PersoenlichkeitApp = lazy(() => import('../features/persoenlichkeit/PersoenlichkeitApp'));
-const KognitivApp = lazy(() => import('../features/kognitiv/KognitivApp'));
-const QuantApp = lazy(() => import('../features/quant/QuantApp'));
-const MethodenApp = lazy(() => import('../features/methoden/MethodenApp'));
+const EntwicklungApp = lazyWithReload(() => import('../features/entwicklung/EntwicklungApp'));
+const GeschichteApp = lazyWithReload(() => import('../features/geschichte/GeschichteApp'));
+const PersoenlichkeitApp = lazyWithReload(() => import('../features/persoenlichkeit/PersoenlichkeitApp'));
+const KognitivApp = lazyWithReload(() => import('../features/kognitiv/KognitivApp'));
+const QuantApp = lazyWithReload(() => import('../features/quant/QuantApp'));
+const MethodenApp = lazyWithReload(() => import('../features/methoden/MethodenApp'));
 
 type Tab = 'theorie' | 'studien' | 'quiz';
 
