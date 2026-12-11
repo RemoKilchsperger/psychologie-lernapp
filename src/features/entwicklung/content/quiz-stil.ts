@@ -2,19 +2,48 @@ import type { QuizQuestion } from '../model';
 
 /**
  * Fragen im Stil der Prüfung G4-1 (Hinweise zur Prüfung G4_HS26 und FAQ der Dozentin, laut Zusammenfassung Levin).
- * Eine echte Probeprüfung Entwicklungspsychologie lag nicht vor; der Aufbau folgt den offiziellen Hinweisen:
+ * Eine echte Probeprüfung lag nicht vor. Vorlage sind die offiziellen Hinweise und die zwei Beispielfragen aus der VL
+ * (st-vl-bsp-a, st-vl-bsp-kprim):
+ * - A-Typ als Satzanfang, den die Optionen vervollständigen («Untersucht man mit … , stellt man fest, dass Säuglinge …»);
+ *   letzte Option «Keine der Antworten A bis D trifft zu.»
  * - A-Typ mit fünf Aussagen: genau eine ist richtig – oder genau eine ist falsch (Verneinung hervorgehoben).
  *   Wie in den Probeprüfungen der anderen Fächer ist die letzte Option oft «Keine der Antworten ist richtig.»
  *   und manchmal genau die richtige.
- * - Kprim mit vier Aussagen, je richtig oder falsch (4/4 = 1 Punkt, 3/4 = ½ Punkt).
+ * - Kprim mit vier Aussagen, je richtig oder falsch (4/4 = 1 Punkt, 3/4 = ½ Punkt); Stamm als konkrete Frage,
+ *   z. B. «Welche … finden in der Forschung am ehesten Zustimmung?».
  * Schwerpunkt (Wunsch Rere, 11.12.2026): keine genauen Studienwerte (Prozente, Korrelationen, Jahreszahlen),
  * sondern Kernaussagen, Entdeckungen und was die Forschenden zeigen wollten → Theorien mit Studien verknüpfen.
  * Namen stehen als Anker im Text; laut FAQ werden sie nicht isoliert abgefragt.
  */
-const K = 'Keine der Antworten ist richtig.';
+const K = 'Keine der Antworten A bis D trifft zu.';
 const L = '___';
 
 const raw: QuizQuestion[] = [
+  /* ═════════ Beispielfragen aus der Vorlesung (Vorlage für den Stil) ═════════ */
+  {
+    id: 'st-vl-bsp-a', ch: 'sprache',
+    q: 'Untersucht man mit dem Habituations-/Dishabituationsparadigma die kategoriale Wahrnehmung (z. B. Voice Onset Time) von Sprachlauten, stellt man fest, dass Säuglinge …',
+    options: [
+      '… im Verlauf der Entwicklung Silben wie ba und pa zunehmend besser unterscheiden können.',
+      '… über die gleiche kategoriale Wahrnehmung von Sprachlauten wie Erwachsene verfügen.',
+      '… keine kategoriale Wahrnehmung von Sprachlauten besitzen.',
+      '… auf andere akustische Hinweise als Erwachsene achten.',
+      K,
+    ],
+    correct: 1,
+    why: 'Beispielfrage aus der VL. Eimas et al.: Säuglinge nehmen Laute wie Erwachsene **kategorial** wahr – sie bemerken einen Wechsel über die Kategoriengrenze (ba → pa), aber nicht innerhalb einer Kategorie. «Zunehmend besser» ist falsch: Anfangs unterscheiden sie eher **mehr** Kontraste als später.',
+  },
+  {
+    id: 'st-vl-bsp-kprim', ch: 'sprache', kind: 'kprim',
+    q: 'Welche Nachteile, welcher Nachteil von Zweisprachigkeit werden aktuell in der Forschung am ehesten Zustimmung finden?',
+    statements: [
+      { text: 'Zweisprachige Kinder haben Nachteile in der Handlungsplanung, Impulskontrolle und der selektiven Aufmerksamkeit.', ok: false, why: 'Eher umgekehrt: Befunde sprechen für **stärkere** kognitive (exekutive) und metalinguistische Leistungen bilingualer Kinder.' },
+      { text: 'Zweisprachige Kinder entwickeln deutlich öfter als einsprachige Probleme mit der Syntax der Sprache.', ok: false, why: 'Dafür gibt es keinen Beleg; entscheidend sind regelmässige, passende Sprachmodelle.' },
+      { text: 'Zweisprachige Kinder haben pro Sprache einen kleineren Wortschatz als einsprachige Kinder.', ok: true, why: 'Weniger Lerngelegenheiten pro Sprache → Tests in **nur einer** Sprache unterschätzen sie; über beide Sprachen zusammen kein Rückstand.' },
+      { text: 'Jungen sind häufiger von Nachteilen der Zweisprachigkeit betroffen als Mädchen.', ok: false, why: 'Ein solcher Geschlechtsunterschied wird weder in der VL noch im Lohaus berichtet.' },
+    ],
+  },
+
   /* ═════════ 1 Grundbegriffe & Methoden ═════════ */
   {
     id: 'st-auk-adoption', ch: 'einfuehrung',
@@ -31,12 +60,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-bronfenbrenner-ziel', ch: 'einfuehrung',
-    q: 'Was wollte Bronfenbrenner mit seinem ökologischen Modell vor allem zeigen?',
+    q: "Mit seinem ökologischen Modell wollte Bronfenbrenner vor allem zeigen, dass …",
     options: [
-      'Dass Entwicklung einem inneren Bauplan folgt, der von der Umwelt kaum beeinflusst wird.',
-      'Dass nur Kontexte mit direkter Interaktion für die Entwicklung eines Kindes bedeutsam sind.',
-      'Dass die Umwelt das Kind formt, während das Kind selbst passiv bleibt.',
-      'Dass Entwicklung in ineinander verschachtelten Systemen stattfindet, die das Individuum beeinflussen und von ihm beeinflusst werden.',
+      '… Entwicklung einem inneren Bauplan folgt, den die Umwelt höchstens etwas verlangsamen kann.',
+      '… nur Kontexte mit direkter Interaktion, etwa Familie und Schule, die Entwicklung eines Kindes prägen.',
+      '… die Umwelt das Kind über verschachtelte Systeme formt, während das Kind selbst passiv bleibt.',
+      '… Entwicklung in verschachtelten Systemen stattfindet, die Individuum und Umwelt wechselseitig prägen.',
       K,
     ],
     correct: 3,
@@ -111,12 +140,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-autostimulation-ziel', ch: 'physisch',
-    q: 'Was will die Autostimulationstheorie erklären?',
+    q: "Die Autostimulationstheorie will erklären, warum …",
     options: [
-      'Warum Säuglinge sich durch Daumenlutschen selbst beruhigen',
-      'Warum manche Säuglinge exzessiv schreien',
-      'Warum frühkindliche Reflexe im ersten Lebensjahr verschwinden',
-      'Warum Neugeborene einen so hohen Anteil an REM-Schlaf haben',
+      "… Säuglinge sich durch Daumenlutschen selbst beruhigen.",
+      "… manche Säuglinge exzessiv schreien.",
+      "… frühkindliche Reflexe im ersten Lebensjahr verschwinden.",
+      "… Neugeborene einen so hohen Anteil an REM-Schlaf haben.",
       K,
     ],
     correct: 3,
@@ -139,10 +168,10 @@ const raw: QuizQuestion[] = [
     id: 'st-katarakt-fall', ch: 'physisch',
     q: 'Ein Kind kommt mit getrübten Linsen zur Welt und wird erst spät operiert. Trotz Operation bleibt das Sehen dauerhaft beeinträchtigt. Welches Konzept erklärt das am besten?',
     options: [
-      'Erfahrungsabhängige Plastizität',
-      'Synaptogenese',
+      'Erfahrungsabhängige Plastizität mit zu wenig spezifischer Übung',
+      'Synaptogenese, die durch die Operation unterbrochen wurde',
       'Erfahrungserwartende Plastizität mit verpasster sensibler Phase',
-      'Myelinisierung in zephalokaudaler Richtung',
+      'Myelinisierung, die zephalokaudal verläuft und die Augen zuletzt erreicht',
       K,
     ],
     correct: 2,
@@ -152,10 +181,10 @@ const raw: QuizQuestion[] = [
     id: 'st-apgar-nicht', ch: 'physisch',
     q: 'Welche Aussage zum Apgar-Index trifft NICHT zu?',
     options: [
-      'Er wird kurz nach der Geburt mehrmals erhoben.',
-      'Er umfasst fünf Parameter mit je 0 bis 2 Punkten.',
-      'Zu den Parametern gehören Herzfrequenz und Atmung.',
-      'Er sagt die langfristige kognitive Entwicklung des Kindes zuverlässig vorher.',
+      'Er wird kurz nach der Geburt mehrmals hintereinander erhoben.',
+      'Er umfasst fünf Parameter, die je mit 0 bis 2 Punkten bewertet werden.',
+      'Zu den Parametern gehören unter anderem Herzfrequenz und Atmung.',
+      'Er sagt die langfristige Entwicklung zuverlässig vorher.',
       'Er prüft die unmittelbare Überlebensfähigkeit des Neugeborenen.',
     ],
     correct: 3,
@@ -163,12 +192,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-fruehgeburt-folgen', ch: 'physisch',
-    q: 'Welche Aussage fasst die Befunde zu den langfristigen Folgen von Frühgeburt am besten zusammen?',
+    q: "Untersucht man die langfristigen Folgen von Frühgeburt, stellt man fest, dass …",
     options: [
-      'Frühgeborene holen bis zum Schuleintritt alle Rückstände auf.',
-      'Nachteile zeigen sich nur in der Motorik.',
-      'Je kürzer die Schwangerschaft, desto ungünstiger die Folgen – und diese reichen bis ins Erwachsenenalter.',
-      'Nur das Geburtsgewicht, nicht die Schwangerschaftsdauer, hängt mit späteren Leistungen zusammen.',
+      '… Frühgeborene bis zum Schuleintritt in allen Bereichen ihre Rückstände vollständig aufholen.',
+      '… sich Nachteile nur in der Motorik zeigen und mit dem Eintritt ins Schulalter verschwinden.',
+      '… die Folgen umso ungünstiger sind, je früher das Kind geboren wurde, und lange nachwirken.',
+      '… nur das Geburtsgewicht, nicht aber die Schwangerschaftsdauer, mit späteren Leistungen zusammenhängt.',
       K,
     ],
     correct: 2,
@@ -176,12 +205,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-wolke-ziel', ch: 'physisch',
-    q: 'Was zeigen die Befunde zu ehemaligen Schreibabys am ehesten?',
+    q: "Verfolgt man ehemalige Schreibabys bis ins Schulalter, stellt man fest, dass …",
     options: [
-      'Alle Schreibabys entwickeln später Verhaltensprobleme.',
-      'Exzessives Schreien betrifft vor allem Jungen.',
-      'Vor allem persistierende Schreibabys mit weiteren Regulationsproblemen zeigen später häufiger Hyperaktivitäts- und Verhaltensprobleme.',
-      'Schreien im Säuglingsalter hat keinerlei Zusammenhang mit der späteren Entwicklung.',
+      '… alle Schreibabys später häufiger Hyperaktivitäts- und Verhaltensprobleme zeigen.',
+      '… exzessives Schreien vor allem bei Jungen später zu Verhaltensproblemen führt.',
+      '… vor allem persistierende Schreibabys später häufiger Verhaltensprobleme zeigen.',
+      '… Schreien im Säuglingsalter keinen Zusammenhang mit späteren Problemen hat.',
       K,
     ],
     correct: 2,
@@ -191,12 +220,12 @@ const raw: QuizQuestion[] = [
   /* ═════════ 3 Lernen ═════════ */
   {
     id: 'st-habituation-iq', ch: 'lernen',
-    q: 'Säuglinge, die schneller habituieren, zeigen später im Mittel höhere intellektuelle Leistungen. Wofür spricht dieser Befund?',
+    q: "Säuglinge, die schneller habituieren, zeigen später im Mittel höhere intellektuelle Leistungen. Dieser Befund spricht dafür, dass …",
     options: [
-      'Habituation ist eine Form des operanten Konditionierens.',
-      'Die Habituationsgeschwindigkeit ist ein Indikator für die Effektivität der Informationsverarbeitung.',
-      'Schnell habituierende Säuglinge sind weniger aufmerksam.',
-      'Intelligenz ist bereits bei Geburt vollständig festgelegt.',
+      '… Habituation eine frühe Form des operanten Konditionierens ist.',
+      '… die Habituationsgeschwindigkeit die Informationsverarbeitung anzeigt.',
+      '… schnell habituierende Säuglinge weniger aufmerksam für Reize sind.',
+      '… Intelligenz bereits bei Geburt genetisch vollständig festgelegt ist.',
       K,
     ],
     correct: 1,
@@ -204,12 +233,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-bobo-teil2', ch: 'lernen',
-    q: 'Im zweiten Teil des Bobo-Doll-Experiments wurde den Kindern eine Belohnung fürs Nachahmen versprochen. Was sollte damit gezeigt werden?',
+    q: "Wird den Kindern im Bobo-Doll-Experiment nachträglich eine Belohnung fürs Nachahmen versprochen, stellt man fest, dass …",
     options: [
-      'Dass Kinder ein Verhalten gelernt haben können, auch wenn sie es zuvor nicht gezeigt haben',
-      'Dass Belohnung die Aufmerksamkeit für das Modell erhöht',
-      'Dass Mädchen grundsätzlich weniger aggressives Verhalten lernen',
-      'Dass Beobachtungslernen nur bei belohnten Modellen stattfindet',
+      '… fast alle Kinder das Verhalten zeigen, auch jene, die es vorher nicht gezeigt hatten.',
+      '… nur Kinder, die vorher ein belohntes Modell gesehen haben, das Verhalten zeigen können.',
+      '… Mädchen das Verhalten auch mit Belohnung kaum zeigen, weil sie es nicht gelernt haben.',
+      '… die Belohnung vor allem die Aufmerksamkeit für das Modell nachträglich erhöht.',
       K,
     ],
     correct: 0,
@@ -219,10 +248,10 @@ const raw: QuizQuestion[] = [
     id: 'st-bandura-vs-skinner', ch: 'lernen',
     q: 'Was unterscheidet Banduras soziale Lerntheorie am deutlichsten vom operanten Konditionieren?',
     options: [
-      'Bandura lehnt die Wirkung von Konsequenzen auf Verhalten ab.',
+      'Konsequenzen spielen bei Bandura keine Rolle – weder fürs Lernen noch fürs Ausführen.',
       'Gelernt wird auch ohne eigene Verstärkung, durch Beobachtung der Erfahrungen anderer.',
-      'Bandura beschränkt Lernen auf angeborene Reflexe.',
-      'Beim Beobachtungslernen ist das Kind passiv.',
+      'Gelernt wird nur, was mit angeborenen Reflexen verknüpft ist, nicht neues Verhalten.',
+      'Beim Beobachtungslernen ist das Kind passiv, beim operanten Lernen dagegen aktiv.',
       K,
     ],
     correct: 1,
@@ -232,9 +261,9 @@ const raw: QuizQuestion[] = [
     id: 'st-mobile', ch: 'lernen',
     q: 'Säuglinge lernen innert Minuten, dass ihr Strampeln ein Mobile bewegt, und strampeln dann vermehrt. Welche Lernform zeigt sich hier vor allem?',
     options: [
-      'Habituation',
+      'Habituation an das Mobile',
       'Klassisches Konditionieren',
-      'Kontingenzlernen (operantes Lernen)',
+      'Kontingenzlernen (operant)',
       'Verzögerte Nachahmung',
       K,
     ],
@@ -245,10 +274,10 @@ const raw: QuizQuestion[] = [
     id: 'st-lernen-nicht', ch: 'lernen',
     q: 'Welche Aussage zu Begriffen des Lernens trifft NICHT zu?',
     options: [
-      'Beobachtungslernen, Nachahmung und Modelllernen meinen dasselbe.',
-      'Operantes Konditionieren beruht auf Kontingenzlernen.',
+      'Beobachtungslernen, Nachahmung und Modelllernen meinen im Kurs dasselbe.',
+      'Operantes Konditionieren beruht auf dem Lernen von Kontingenzen.',
       'Die Orientierungsreaktion zeigt an, dass Dishabituation stattgefunden hat.',
-      'Kontingenzlernen setzt voraus, dass der Säugling den Zusammenhang kausal versteht.',
+      'Kontingenzlernen setzt voraus, dass der Säugling Ursachen versteht.',
       'Operantes Konditionieren wird auch instrumentelles Lernen genannt.',
     ],
     correct: 3,
@@ -258,12 +287,12 @@ const raw: QuizQuestion[] = [
   /* ═════════ 4 Motorik & Sensorik ═════════ */
   {
     id: 'st-groessenkonstanz', ch: 'motorik',
-    q: 'Mit dem Habituationsparadigma konnte gezeigt werden, dass schon Neugeborene ein Objekt als gleich gross wahrnehmen, auch wenn es näher oder weiter weg ist. Welche Fähigkeit wurde damit belegt?',
+    q: "Untersucht man mit dem Habituations-/Dishabituationsparadigma, ob Neugeborene ein Objekt in unterschiedlicher Entfernung als gleich gross erkennen, stellt man fest, dass Neugeborene …",
     options: [
-      'Tiefenangst',
-      'Objektpermanenz',
-      'Grössenkonstanz',
-      'Intermodale Wahrnehmung',
+      "… erst nach einigen Monaten Erfahrung mit dem Krabbeln über Grössenkonstanz verfügen.",
+      "… nur auf die Grösse des Netzhautbildes reagieren.",
+      "… bereits über Grössenkonstanz verfügen.",
+      "… Grösse und Entfernung noch nicht unterscheiden können.",
       K,
     ],
     correct: 2,
@@ -271,12 +300,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-stab-quader', ch: 'motorik',
-    q: 'Säuglinge sehen einen Stab, der sich hinter einem Quader hin und her bewegt. Nach der Habituation erwarten sie einen durchgehenden Stab. Welche Information ist dafür laut den Befunden zentral?',
+    q: "Untersucht man, ob 4 Monate alte Säuglinge einen Stab, der sich hinter einem Quader hin und her bewegt, als durchgehend wahrnehmen, stellt man fest, dass …",
     options: [
-      'Die gemeinsame Bewegung der sichtbaren Teile',
-      'Die Farbe der beiden Stabenden',
-      'Die Grösse des Quaders',
-      'Die Stimme der Mutter',
+      "… die gemeinsame Bewegung der sichtbaren Teile die zentrale Information ist.",
+      "… die Farbe der beiden Stabenden die zentrale Information ist.",
+      "… Säuglinge in diesem Alter Objekte noch nicht ergänzen.",
+      "… Säuglinge einen durchgehenden Stab nur erwarten, wenn sich der Stab nicht bewegt.",
       K,
     ],
     correct: 0,
@@ -284,12 +313,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-motorik-ziel', ch: 'motorik',
-    q: 'Was wollen die Befunde zu unterschiedlichen Wegen zum freien Gehen und die Kulturvergleiche zur Motorik vor allem zeigen?',
+    q: "Die Befunde zu verschiedenen Wegen zum freien Gehen und die Kulturvergleiche zur Motorik zeigen vor allem, dass …",
     options: [
-      'Motorische Entwicklung folgt bei allen Kindern einer festen Reihenfolge mit festen Altersnormen.',
-      'Motorische Entwicklung ist variabel und hängt von Reifung und Umwelt- bzw. Übungsbedingungen ab.',
-      'Kinder, die nicht krabbeln, sind in ihrer Entwicklung gestört.',
-      'Kultur spielt für die Motorik keine Rolle.',
+      "… motorische Entwicklung bei allen Kindern einer festen Reihenfolge mit festen Altersnormen folgt.",
+      "… motorische Entwicklung variabel ist und von Reifung und Umwelt- bzw. Übungsbedingungen abhängt.",
+      "… Kinder, die nicht krabbeln, in ihrer Entwicklung gestört sind.",
+      "… Kultur für die Motorik keine Rolle spielt.",
       K,
     ],
     correct: 1,
@@ -328,22 +357,22 @@ const raw: QuizQuestion[] = [
     q: 'Welche Zuordnung zu den Stufen nach Piaget trifft NICHT zu?',
     options: [
       'Aufbau der Objektpermanenz – sensumotorische Stufe',
-      'Egozentrismus – präoperationale Stufe',
+      'Egozentrismus und Zentrierung – präoperationale Stufe',
       'Reversibles Denken – konkret-operationale Stufe',
       'Hypothetisch-systematisches Denken – formal-operationale Stufe',
-      'Sicheres Verständnis der Invarianz (Erhaltung) – präoperationale Stufe',
+      'Verständnis der Invarianz – präoperationale Stufe',
     ],
     correct: 4,
     why: 'Präoperational **fehlt** die Invarianz noch (Umschüttversuch, Zentrierung). Sie wird erst in der **konkret-operationalen** Stufe erworben.',
   },
   {
     id: 'st-baillargeon-vs-piaget', ch: 'piaget',
-    q: 'Befunde mit dem Erwartungs-Enttäuschungs-Paradigma (z. B. Baillargeon) stellen vor allem welche Annahme Piagets in Frage?',
+    q: "Untersucht man die Objektpermanenz mit dem Erwartungs-Enttäuschungs-Paradigma statt mit Suchaufgaben, stellt man fest, dass Säuglinge …",
     options: [
-      'Dass Kinder ihr Wissen aktiv konstruieren',
-      'Dass Säuglinge erst spät im ersten Lebensjahr und durch eigenes Handeln verstehen, dass verdeckte Objekte weiter existieren',
-      'Dass Jugendliche hypothetisch denken können',
-      'Dass Assimilation und Akkommodation zusammenwirken',
+      "… erst gegen Ende des ersten Lebensjahres erwarten, dass verdeckte Objekte weiter existieren.",
+      "… schon mit wenigen Monaten erwarten, dass verdeckte Objekte weiter existieren.",
+      "… verdeckte Objekte nur dann erwarten, wenn sie selbst danach gesucht haben.",
+      "… auf unmögliche Ereignisse kürzer schauen als auf mögliche.",
       K,
     ],
     correct: 1,
@@ -379,10 +408,10 @@ const raw: QuizQuestion[] = [
     id: 'st-wygotski-sprache', ch: 'piaget',
     q: 'Welche Aussage passt zu Wygotski, NICHT aber zu Piaget?',
     options: [
-      'Das Kind ist aktiv an seiner Entwicklung beteiligt.',
-      'Soziale Interaktion mit kompetenteren Personen ist eine zentrale Triebfeder der kognitiven Entwicklung.',
-      'Kinder durchlaufen universelle, aufeinander aufbauende Stufen.',
-      'Kinder konstruieren ihr Wissen vor allem durch eigenes Handeln an Objekten.',
+      'Das Kind ist aktiv an seiner eigenen kognitiven Entwicklung beteiligt.',
+      'Soziale Interaktion mit Kompetenteren ist eine Triebfeder der Entwicklung.',
+      'Kinder durchlaufen universelle, aufeinander aufbauende Entwicklungsstufen.',
+      'Kinder konstruieren ihr Wissen vor allem durch Handeln an Objekten.',
       K,
     ],
     correct: 1,
@@ -392,12 +421,12 @@ const raw: QuizQuestion[] = [
   /* ═════════ 6 Kognition II ═════════ */
   {
     id: 'st-kernwissen', ch: 'kognition2',
-    q: 'Die Befunde zum intuitiven Wissen in Physik, Biologie und Psychologie sprechen vor allem dafür, dass …',
+    q: "Untersucht man das intuitive Wissen von Säuglingen in Physik, Biologie und Psychologie, stellt man fest, dass Säuglinge …",
     options: [
-      '… Säuglinge in bestimmten Bereichen früh über bereichsspezifisches Kernwissen verfügen.',
-      '… Wissen erst mit dem Spracherwerb entsteht.',
-      '… sich das Denken in allen Bereichen gleichzeitig in allgemeinen Stufen entwickelt.',
-      '… Säuglinge nur auf Reize reagieren, ohne Erwartungen zu bilden.',
+      "… in diesen Bereichen früh über bereichsspezifisches Kernwissen verfügen.",
+      "… Wissen erst mit dem Spracherwerb aufbauen.",
+      "… sich in allen Bereichen gleichzeitig in allgemeinen Stufen entwickeln.",
+      "… nur auf Reize reagieren, ohne Erwartungen zu bilden.",
       K,
     ],
     correct: 0,
@@ -405,12 +434,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-wynn', ch: 'kognition2',
-    q: 'Säuglinge sehen, wie eine Puppe hinter einen Schirm gestellt wird und dann eine zweite. Nach dem Wegnehmen des Schirms steht nur eine Puppe da – die Säuglinge schauen länger hin. Was zeigt dieses Experiment nach Wynn?',
+    q: "Untersucht man mit dem Erwartungs-Enttäuschungs-Paradigma, wie Säuglinge auf «1 + 1 = 1» reagieren (zwei Puppen hinter einen Schirm, danach nur eine sichtbar), stellt man fest, dass Säuglinge …",
     options: [
-      'Säuglinge können addieren und subtrahieren wie Schulkinder.',
-      'Säuglinge haben ein rudimentäres Mengenverständnis.',
-      'Säuglinge haben noch keine Objektpermanenz.',
-      'Säuglinge bevorzugen vertraute Reize.',
+      '… länger hinschauen, weil sie wie Schulkinder exakt addieren können.',
+      '… länger hinschauen, was auf ein rudimentäres Mengenverständnis hinweist.',
+      '… gleich lang hinschauen, weil ihnen die Objektpermanenz noch fehlt.',
+      '… kürzer hinschauen, weil sie den vertrauten Anblick einer Puppe bevorzugen.',
       K,
     ],
     correct: 1,
@@ -418,12 +447,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-chi-schach', ch: 'kognition2',
-    q: 'Schacherfahrene Kinder merkten sich Schachpositionen besser als schachunerfahrene Erwachsene. Was wollten Chi et al. damit zeigen?',
+    q: "Vergleicht man das Gedächtnis schacherfahrener Kinder mit dem schachunerfahrener Erwachsener für Schachpositionen, stellt man fest, dass …",
     options: [
-      'Kinder haben generell ein besseres Gedächtnis als Erwachsene.',
-      'Gedächtnisleistungen hängen stark vom bereichsspezifischen Vorwissen ab, nicht nur vom Alter.',
-      'Intelligenz ist der beste Prädiktor für Gedächtnisleistung.',
-      'Schachspielen erhöht den IQ.',
+      '… die Kinder besser abschneiden, weil Kinder generell ein besseres Gedächtnis haben.',
+      '… die Kinder besser abschneiden, weil Gedächtnis stark vom Vorwissen abhängt.',
+      '… die Erwachsenen besser abschneiden, weil die Gedächtniskapazität zunimmt.',
+      '… beide gleich abschneiden, weil Schachpositionen sinnlose Muster sind.',
       K,
     ],
     correct: 1,
@@ -433,10 +462,10 @@ const raw: QuizQuestion[] = [
     id: 'st-sally-anne', ch: 'kognition2',
     q: `Sally legt ihren Ball in den Korb und geht hinaus. Anne legt den Ball in die Schachtel. Typische 3-Jährige sagen, Sally suche ${L}; damit zeigen sie, dass sie noch kein Verständnis für ${L} haben.`,
     options: [
-      'im Korb; Intentionen',
+      'im Korb; fremde Absichten',
       'in der Schachtel; falsche Überzeugungen',
       'im Korb; falsche Überzeugungen',
-      'in der Schachtel; Emotionen',
+      'in der Schachtel; fremde Wünsche und Gefühle',
       K,
     ],
     correct: 1,
@@ -444,12 +473,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-capron-duyme', ch: 'kognition2',
-    q: 'Capron & Duyme verglichen Adoptivkinder, deren leibliche Eltern bzw. Adoptiveltern einen hohen oder tiefen sozialen Status hatten. Was zeigte dieses Kreuzdesign?',
+    q: "Vergleicht man Adoptivkinder, deren leibliche Eltern bzw. Adoptiveltern einen hohen oder tiefen sozialen Status haben (Kreuzdesign), stellt man fest, dass …",
     options: [
-      'Nur der Status der Adoptiveltern wirkt auf den IQ.',
-      'Nur der Status der leiblichen Eltern wirkt auf den IQ.',
-      'Der Status der leiblichen und der Adoptiveltern wirkt unabhängig voneinander auf den IQ.',
-      'Der soziale Status hat keinen Einfluss auf den IQ.',
+      '… nur der Status der Adoptiveltern mit dem IQ der Kinder zusammenhängt.',
+      '… nur der Status der leiblichen Eltern mit dem IQ der Kinder zusammenhängt.',
+      '… beide Status unabhängig voneinander mit dem IQ der Kinder zusammenhängen.',
+      '… der soziale Status keiner der Eltern mit dem IQ der Kinder zusammenhängt.',
       K,
     ],
     correct: 2,
@@ -457,12 +486,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-flynn', ch: 'kognition2',
-    q: 'Der IQ ist über Generationen deutlich angestiegen (Flynn-Effekt). Wofür spricht dieser Befund am ehesten?',
+    q: "Der IQ ist über Generationen deutlich angestiegen (Flynn-Effekt). Dieser Befund spricht am ehesten …",
     options: [
-      'Für rein genetische Ursachen der Intelligenz',
-      'Für die Bedeutung von Umwelteinflüssen wie Bildung und Lebensbedingungen',
-      'Für eine Abnahme der Erblichkeit auf null',
-      'Für Messfehler in allen Intelligenztests',
+      '… für rein genetische Ursachen der Intelligenzunterschiede.',
+      '… für die Bedeutung von Umwelteinflüssen wie Bildung.',
+      '… dafür, dass die Erblichkeit der Intelligenz null ist.',
+      '… für systematische Messfehler in Intelligenztests.',
       K,
     ],
     correct: 1,
@@ -470,12 +499,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-hungry-mind', ch: 'kognition2',
-    q: 'Was will das Pfadmodell von von Stumm et al. («hungry mind») zeigen?',
+    q: "Untersucht man in einem Pfadmodell, was neben der Intelligenz die Schulleistung vorhersagt («hungry mind»), stellt man fest, dass …",
     options: [
-      'Der IQ ist der einzige relevante Prädiktor der Schulleistung.',
-      'Persönlichkeitsmerkmale wie intellektuelle Neugier und Gewissenhaftigkeit sagen die Leistung neben der Intelligenz vorher.',
-      'Neugier ersetzt die Intelligenz als Prädiktor vollständig.',
-      'Schulleistung hängt vor allem vom Erziehungsstil ab.',
+      '… der IQ der einzige relevante Prädiktor der Schulleistung ist.',
+      '… Neugier und Gewissenhaftigkeit die Leistung zusätzlich vorhersagen.',
+      '… Neugier die Intelligenz als Prädiktor der Leistung vollständig ersetzt.',
+      '… die Schulleistung vor allem vom Erziehungsstil der Eltern abhängt.',
       K,
     ],
     correct: 1,
@@ -485,10 +514,10 @@ const raw: QuizQuestion[] = [
     id: 'st-sameroff', ch: 'kognition2',
     q: 'Ein Kind wächst mit einem einzigen Risikofaktor auf (z. B. tiefes Familieneinkommen). Was würde man nach Sameroff et al. am ehesten erwarten?',
     options: [
-      'Eine stark beeinträchtigte Intelligenzentwicklung',
-      'Eher geringe Folgen – problematisch wird vor allem die Anhäufung mehrerer Risiken',
-      'Keine Folgen, weil Intelligenz genetisch festgelegt ist',
-      'Eine Beeinträchtigung nur bei Jungen',
+      'Eine stark beeinträchtigte Intelligenzentwicklung, weil schon ein Risiko genügt',
+      'Eher geringe Folgen – problematisch wird vor allem die Anhäufung von Risiken',
+      'Gar keine Folgen, weil die Intelligenz genetisch festgelegt ist',
+      'Eine Beeinträchtigung nur, wenn das Risiko im ersten Lebensjahr auftritt',
       K,
     ],
     correct: 1,
@@ -498,12 +527,12 @@ const raw: QuizQuestion[] = [
   /* ═════════ 7 Bindung ═════════ */
   {
     id: 'st-bowlby-funktion', ch: 'bindung',
-    q: 'Wie verstand Bowlby die Bindung im Unterschied zu früheren Erklärungen?',
+    q: "Im Unterschied zu früheren Erklärungen verstand Bowlby die Bindung als …",
     options: [
-      'Als erlernte Folge davon, dass die Mutter das Kind füttert',
-      'Als biologisch verankertes Verhaltenssystem, das dem Kind Schutz und Überleben sichert',
-      'Als Ergebnis der kognitiven Stufenentwicklung nach Piaget',
-      'Als Temperamentsmerkmal, das von Geburt an festliegt',
+      '… erlernte Folge davon, dass die Mutter das Kind regelmässig füttert.',
+      '… biologisch verankertes System, das dem Kind Schutz und Überleben sichert.',
+      '… Ergebnis der kognitiven Stufenentwicklung, v. a. der Objektpermanenz.',
+      '… angeborenes Temperamentsmerkmal, das von Geburt an festliegt.',
       K,
     ],
     correct: 1,
@@ -511,12 +540,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-sst-ziel', ch: 'bindung',
-    q: 'Was wollte Ainsworth mit dem Fremde-Situations-Test erfassen?',
+    q: "Mit dem Fremde-Situations-Test erfasst man …",
     options: [
-      'Ob ein Kind überhaupt eine Bindung hat',
-      'Die Qualität der Bindung, erkennbar am Zusammenspiel von Bindung und Exploration unter steigender Belastung',
-      'Das Temperament des Kindes',
-      'Wie gut das Kind mit fremden Erwachsenen spielt',
+      '… ob ein Kind überhaupt eine Bindung zu einer bestimmten Bezugsperson hat.',
+      '… die Qualität der Bindung anhand der Balance von Bindung und Exploration.',
+      '… das Temperament des Kindes anhand seiner Reaktion auf eine fremde Person.',
+      '… wie gut das Kind mit fremden Erwachsenen spielt und mit ihnen kooperiert.',
       K,
     ],
     correct: 1,
@@ -524,12 +553,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kortisol-a', ch: 'bindung',
-    q: 'Unsicher-vermeidende Kinder wirken im Fremde-Situations-Test gelassen, haben aber erhöhte Kortisolwerte. Was zeigt dieser Befund (Spangler & Grossmann)?',
+    q: "Misst man im Fremde-Situations-Test das Stresshormon Kortisol, stellt man fest, dass unsicher-vermeidende Kinder …",
     options: [
-      'Diese Kinder sind besonders gut an Trennungen angepasst.',
-      'Die Kinder sind trotz äusserer Ruhe gestresst und unterdrücken ihr Bindungsverhalten.',
-      'Kortisol misst die Explorationsfreude.',
-      'Der Test ist für A-Kinder nicht geeignet.',
+      '… gut an Trennungen angepasst sind und deshalb kaum Kortisol ausschütten.',
+      '… trotz äusserer Ruhe gestresst sind und ihr Bindungsverhalten unterdrücken.',
+      '… weniger Kortisol ausschütten als sicher gebundene Kinder in derselben Situation.',
+      '… erst bei der Rückkehr der Mutter gestresst sind, nicht aber bei der Trennung.',
       K,
     ],
     correct: 1,
@@ -563,12 +592,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-keller', ch: 'bindung',
-    q: 'Was will Keller mit ihrer Kritik an der klassischen Bindungsforschung zeigen?',
+    q: "Mit ihrer Kritik an der klassischen Bindungsforschung will Keller zeigen, dass …",
     options: [
-      'Dass es keine kulturellen Unterschiede in der Bindungsverteilung gibt',
-      'Dass «angemessene» Bindung und Feinfühligkeit evtl. kulturabhängig definiert werden müssen',
-      'Dass das unsicher-vermeidende Muster überall am häufigsten ist',
-      'Dass Feinfühligkeit keinen Einfluss auf die Bindung hat',
+      '… es keine kulturellen Unterschiede in der Bindungsverteilung gibt.',
+      '… «angemessene» Bindung evtl. kulturabhängig definiert werden muss.',
+      '… das unsicher-vermeidende Muster in allen Kulturen am häufigsten ist.',
+      '… Feinfühligkeit in keiner Kultur einen Einfluss auf die Bindung hat.',
       K,
     ],
     correct: 1,
@@ -579,9 +608,9 @@ const raw: QuizQuestion[] = [
     q: 'Lukas war mit einem Jahr sicher gebunden. Nach der Scheidung der Eltern, mehreren Umzügen und einer belasteten Mutter wird er mit sechs Jahren als unsicher eingestuft. Wie passt das zur Forschung?',
     options: [
       'Gar nicht – Bindungsmuster sind ab dem ersten Lebensjahr unveränderlich.',
-      'Es spricht für einen Messfehler im ersten Test.',
-      'Gut – Bindung ist vor allem bei veränderten Beziehungserfahrungen weniger stabil.',
-      'Es zeigt, dass Bindung genetisch bestimmt ist.',
+      'Es spricht für einen Messfehler im ersten Test, denn Bindung ist stabil.',
+      'Gut – Bindung ist bei veränderten Beziehungserfahrungen weniger stabil.',
+      'Es zeigt, dass Bindung genetisch bestimmt ist und erst später sichtbar wird.',
       K,
     ],
     correct: 2,
@@ -591,12 +620,12 @@ const raw: QuizQuestion[] = [
   /* ═════════ 8 Emotionen ═════════ */
   {
     id: 'st-barrett', ch: 'emotionen',
-    q: 'Kleinkindern fällt beim Spielen das Bein einer Puppe ab. Manche vermeiden danach den Blick, andere versuchen, die Puppe zu reparieren. Was wollten Barrett et al. damit zeigen?',
+    q: "Lässt man Kleinkinder mit einer Puppe spielen, deren Bein (scheinbar durch ihr Verschulden) abfällt, stellt man fest, dass …",
     options: [
-      'Dass Kleinkinder noch keine selbstreferenziellen Emotionen haben',
-      'Dass sich Scham (Vermeiden) und Schuld (Wiedergutmachen) schon bei Kleinkindern unterscheiden lassen',
-      'Dass Ärger entsteht, wenn ein Ziel blockiert wird',
-      'Dass Kinder sich am Gesicht der Mutter orientieren',
+      '… Kleinkinder noch keine selbstreferenziellen Emotionen wie Scham zeigen.',
+      '… sich Scham (Vermeiden) und Schuld (Wiedergutmachen) unterscheiden lassen.',
+      '… alle Kinder gleich reagieren, nämlich mit Ärger über die kaputte Puppe.',
+      '… Kinder vor allem den Gesichtsausdruck der Mutter suchen (Referenzieren).',
       K,
     ],
     correct: 1,
@@ -604,12 +633,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-devries', ch: 'emotionen',
-    q: 'Während einer Dürre in Kenia überlebten Babys mit «schwierigem» Temperament häufiger als «einfache» Babys. Was illustriert dieser Befund am besten?',
+    q: "Dass während einer Dürre in Kenia Babys mit «schwierigem» Temperament häufiger überlebten als «einfache» Babys, illustriert vor allem, dass …",
     options: [
-      'Dass schwieriges Temperament immer günstig ist',
-      'Dass Temperament keinen Einfluss auf die Entwicklung hat',
-      'Dass ein Temperament nicht an sich gut oder schlecht ist – entscheidend ist die Passung zur Umwelt',
-      'Dass Temperament vollständig durch Erziehung entsteht',
+      '… ein schwieriges Temperament in jeder Umwelt das günstigere ist.',
+      '… das Temperament keinen Einfluss auf Entwicklung und Überleben hat.',
+      '… ein Temperament nicht an sich gut ist – entscheidend ist die Passung.',
+      '… das Temperament vollständig durch die Erziehung der Eltern entsteht.',
       K,
     ],
     correct: 2,
@@ -619,10 +648,10 @@ const raw: QuizQuestion[] = [
     id: 'st-dix-fall', ch: 'emotionen',
     q: 'Ein Vater denkt über seinen sehr aktiven Sohn: «Er könnte ruhig sitzen, er will einfach nicht.» Er reagiert immer strenger. Was ist laut Vorlesung daran ungünstig?',
     options: [
-      'Der Vater unterstellt Absicht, was die Passung verschlechtert und die Beziehung belastet.',
-      'Der Vater fördert die Verhaltenshemmung des Kindes.',
+      'Der Vater unterstellt Absicht, was die Passung verschlechtert.',
+      'Der Vater fördert so die Verhaltenshemmung des Kindes.',
       'Der Vater wendet eine Strategie der Situationsauswahl an.',
-      'Strenge erhöht bei aktiven Kindern immer die Selbstregulation.',
+      'Strenge senkt bei aktiven Kindern immer die Selbstregulation.',
       K,
     ],
     correct: 0,
@@ -643,12 +672,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-verhaltenshemmung', ch: 'emotionen',
-    q: 'Was zeigen Längsschnittbefunde zur Verhaltenshemmung im Kleinkindalter?',
+    q: "Verfolgt man Kleinkinder mit hoher Verhaltenshemmung längsschnittlich, stellt man fest, dass sie …",
     options: [
-      'Verhaltenshemmung ist die am wenigsten stabile Temperamentskomponente.',
-      'Stark gehemmte Kleinkinder sind später eher introvertierter, ängstlicher und depressiver.',
-      'Verhaltenshemmung verschwindet mit dem Schuleintritt bei allen Kindern.',
-      'Gehemmte Kinder werden später besonders risikofreudig.',
+      "… ihre Hemmung mit dem Schuleintritt vollständig verlieren.",
+      "… später eher introvertierter, ängstlicher und depressiver sind.",
+      "… später besonders risikofreudig werden.",
+      "… sich später nicht von anderen Kindern unterscheiden, da Verhaltenshemmung kaum stabil ist.",
       K,
     ],
     correct: 1,
@@ -659,9 +688,9 @@ const raw: QuizQuestion[] = [
     q: `Mischel wollte mit dem Marshmallow-Test zeigen, dass ${L} im Vorschulalter spätere Erfolge vorhersagt. Eine grosse Replikation fand ${L} Effekte.`,
     options: [
       'Intelligenz; stärkere',
-      'Belohnungsaufschub; deutlich kleinere',
+      'Belohnungsaufschub; kleinere',
       'Belohnungsaufschub; stärkere',
-      'Temperament; keine',
+      'Temperament; gleich grosse',
       K,
     ],
     correct: 1,
@@ -671,12 +700,12 @@ const raw: QuizQuestion[] = [
   /* ═════════ 9 Sprache ═════════ */
   {
     id: 'st-aslin', ch: 'sprache',
-    q: 'Säuglinge hören einen Strom von Kunstsilben ohne Pausen. Danach unterscheiden sie «Wörter» aus diesem Strom von neuen Silbenkombinationen. Was wollten Aslin et al. damit zeigen?',
+    q: "Untersucht man, ob Säuglinge nach dem Hören eines Stroms von Kunstsilben ohne Pausen «Wörter» aus diesem Strom von neuen Silbenkombinationen unterscheiden, stellt man fest, dass Säuglinge …",
     options: [
-      'Dass Säuglinge Laute kategorial wahrnehmen',
-      'Dass Säuglinge den Sprachstrom segmentieren können, obwohl Wörter nicht durch Pausen getrennt sind',
-      'Dass Säuglinge die Bedeutung von Wörtern kennen',
-      'Dass Plappern der Umgebungssprache ähnelt',
+      '… den Sprachstrom noch nicht segmentieren können, solange Wortpausen fehlen.',
+      '… den Sprachstrom segmentieren können, obwohl keine Pausen die Wörter trennen.',
+      '… die Kunstwörter nur unterscheiden, wenn sie zuvor deren Bedeutung gelernt haben.',
+      '… nur Silben unterscheiden, die auch in ihrer Muttersprache vorkommen.',
       K,
     ],
     correct: 1,
@@ -684,12 +713,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-quinn-eimas', ch: 'sprache',
-    q: 'Nach Gewöhnung an Katzenbilder schauen 3- bis 4-Monatige länger auf ein Hundebild. Wofür spricht dieser Befund?',
+    q: "Untersucht man mit dem Habituations-/Dishabituationsparadigma 3- bis 4-Monatige, die an Katzenbilder gewöhnt wurden und dann ein Hundebild sehen, stellt man fest, dass Säuglinge …",
     options: [
-      'Kategorien entstehen erst durch die ersten Wörter.',
-      'Säuglinge bilden schon vor den ersten Wörtern Kategorien.',
-      'Säuglinge bevorzugen Hunde gegenüber Katzen.',
-      'Säuglinge nehmen Sprachlaute kategorial wahr.',
+      "… erst Kategorien bilden, nachdem sie die passenden Wörter gelernt haben.",
+      "… schon vor den ersten Wörtern Kategorien bilden.",
+      "… Hunde und Katzen noch nicht unterscheiden.",
+      "… Sprachlaute kategorial wahrnehmen.",
       K,
     ],
     correct: 1,
@@ -697,12 +726,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-plappern', ch: 'sprache',
-    q: 'Erwachsene konnten das Plappern 8-Monatiger überzufällig der richtigen Sprache zuordnen. Was zeigt das?',
+    q: "Lässt man Erwachsene das Plappern 8-Monatiger einer Sprache zuordnen, stellt man fest, dass …",
     options: [
-      'Plappern ist in allen Kulturen identisch.',
-      'Lautgebung und Rhythmus des Plapperns nähern sich schon früh der Umgebungssprache an.',
-      'Säuglinge sprechen mit 8 Monaten erste Wörter.',
-      'Gehörlose Kinder plappern nicht.',
+      '… Plappern in allen Sprachen gleich klingt und nicht zugeordnet werden kann.',
+      '… sich Lautgebung und Rhythmus schon früh der Umgebungssprache annähern.',
+      '… Säuglinge mit 8 Monaten bereits erste Wörter ihrer Sprache sprechen.',
+      '… die Zuordnung nur gelingt, wenn die Erwachsenen die Sprache selbst sprechen.',
       K,
     ],
     correct: 1,
@@ -725,10 +754,10 @@ const raw: QuizQuestion[] = [
     id: 'st-sprache-nicht', ch: 'sprache',
     q: 'Welche Aussage zur Sprachentwicklung trifft NICHT zu?',
     options: [
-      'Übergeneralisierungen wie «er gehte» zeigen, dass das Kind Regeln anwendet.',
+      'Übergeneralisierungen wie «er gehte» zeigen, dass das Kind eine Regel anwendet.',
       'Erweiterungen der kindlichen Äusserung durch die Eltern unterstützen den Spracherwerb.',
-      'Anfangs unterscheiden Säuglinge mehr Lautkontraste als später.',
-      'Bilinguale Kinder haben im Gesamtwortschatz über beide Sprachen meist einen deutlichen Rückstand.',
+      'Anfangs unterscheiden Säuglinge mehr Lautkontraste als einige Monate später.',
+      'Bilinguale Kinder haben über beide Sprachen zusammen einen kleineren Wortschatz.',
       'Vorannahmen beim Worterwerb helfen, die Bedeutung neuer Wörter einzugrenzen.',
     ],
     correct: 3,
@@ -741,9 +770,9 @@ const raw: QuizQuestion[] = [
     q: 'Tim ist in Deutsch genau so gut wie der Klassendurchschnitt, in Mathe aber viel besser. Sein Deutsch-Selbstkonzept ist tief. Welcher Prozess nach dem I/E-Modell erklärt das?',
     options: [
       'Der externale Vergleich mit der Klasse',
-      'Der internale Vergleich zwischen seinen eigenen Fächern',
-      'Die reflektierte Selbstbewertung',
-      'Die soziale Erwünschtheit',
+      'Der internale Vergleich zwischen den Fächern',
+      'Die reflektierte Bewertung durch Lehrpersonen',
+      'Die soziale Erwünschtheit im Fragebogen',
       K,
     ],
     correct: 1,
@@ -751,12 +780,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-campbell', ch: 'selbst',
-    q: 'Was zeigt der Befund von Campbell zu Personen mit niedrigem Selbstwert?',
+    q: "Untersucht man das Selbstkonzept von Personen mit niedrigem Selbstwert, stellt man fest, dass sie …",
     options: [
-      'Sie haben immer ein durchwegs negatives Selbstkonzept.',
-      'Sie wissen eher weniger klar über sich Bescheid, was zu Unsicherheit und Instabilität führt.',
-      'Sie überschätzen ihre Fähigkeiten systematisch.',
-      'Selbstwert und Selbstkonzept sind dasselbe.',
+      '… durchwegs ein negatives Bild ihrer eigenen Fähigkeiten haben.',
+      '… eher weniger klar wissen, wie sie sind, was sie unsicherer macht.',
+      '… ihre Fähigkeiten im Vergleich zu anderen systematisch überschätzen.',
+      '… sich im Selbstkonzept nicht von Personen mit hohem Selbstwert unterscheiden.',
       K,
     ],
     correct: 1,
@@ -790,12 +819,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-selbstwert-geschlecht', ch: 'selbst',
-    q: 'Was zeigen kulturvergleichende Befunde zu Geschlechtsunterschieden im Selbstwert (Bleidorn et al.)?',
+    q: "Vergleicht man den Selbstwert von Mädchen und Jungen über Kulturen hinweg, stellt man fest, dass …",
     options: [
-      'Es gibt in keiner Kultur Unterschiede.',
-      'Mädchen haben ab der Kindheit durchwegs einen höheren Selbstwert.',
-      'Ab dem Jugendalter entsteht kulturübergreifend ein Unterschied zuungunsten der Mädchen; Sozialisation scheint wichtig.',
-      'Der Unterschied besteht nur in westlichen Ländern und verschwindet im Erwachsenenalter.',
+      "… es in keiner Kultur Unterschiede gibt.",
+      "… Mädchen ab der Kindheit durchwegs einen höheren Selbstwert haben.",
+      "… ab dem Jugendalter kulturübergreifend ein Unterschied zuungunsten der Mädchen entsteht.",
+      "… der Unterschied nur in westlichen Ländern besteht und im Erwachsenenalter verschwindet.",
       K,
     ],
     correct: 2,
@@ -803,12 +832,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-online', ch: 'selbst',
-    q: 'Was zeigen die Befunde zur Online-Kommunikation Jugendlicher (Valkenburg & Peter; Odgers et al.)?',
+    q: "Untersucht man die Online-Kommunikation Jugendlicher, stellt man fest, dass sie …",
     options: [
-      'Online-Kommunikation verdrängt reale Freundschaften und senkt die soziale Kompetenz.',
-      'Online-Kommunikation hängt eher positiv mit sozialer Kompetenz zusammen; negative Effekte von Social Media sind empirisch kaum bestätigt.',
-      'Sozial ängstliche Jugendliche profitieren nicht von Online-Kommunikation.',
-      'Social Media ist die Hauptursache für den Rückgang des Selbstwerts bei Mädchen.',
+      '… reale Freundschaften verdrängt und die soziale Kompetenz eher senkt.',
+      '… eher positiv mit sozialer Kompetenz zusammenhängt, v. a. bei Ängstlichen.',
+      '… vor allem sozial ängstlichen Jugendlichen schadet und sie isoliert.',
+      '… die Hauptursache für den Rückgang des Selbstwerts bei Mädchen ist.',
       K,
     ],
     correct: 1,
@@ -818,10 +847,10 @@ const raw: QuizQuestion[] = [
     id: 'st-verbundenheit', ch: 'selbst',
     q: 'Welche Aussage zur Ablösung im Jugendalter entspricht den Befunden (Steinberg & Silk)?',
     options: [
-      'Eine möglichst vollständige Lösung von den Eltern ist das Ziel gesunder Entwicklung.',
-      'Die Verbundenheit mit den Eltern ist einer der wichtigsten Prädiktoren späterer psychischer Gesundheit; Ziel ist eine Balance zwischen Autonomie und Verbundenheit.',
+      'Ziel gesunder Entwicklung ist eine möglichst vollständige Lösung von den Eltern.',
+      'Ziel gesunder Entwicklung ist eine Balance zwischen Autonomie und Verbundenheit.',
       'Konflikte mit den Eltern sind im Jugendalter ein Zeichen gestörter Entwicklung.',
-      'Peers ersetzen die Eltern im Jugendalter vollständig.',
+      'Peers ersetzen die Eltern als wichtigste Bezugspersonen im Jugendalter vollständig.',
       K,
     ],
     correct: 1,
@@ -844,12 +873,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-wills-vaughan', ch: 'sozial',
-    q: 'Was zeigen Befunde zur Rolle von Peers, wenn Jugendliche von ihren Eltern wenig unterstützt werden (Wills & Vaughan)?',
+    q: "Untersucht man Jugendliche, die von ihren Eltern wenig unterstützt werden, stellt man fest, dass …",
     options: [
-      'Peers kompensieren fehlende elterliche Unterstützung oft – mit eher ungünstigen Folgen.',
-      'Peers haben in diesem Fall keinen Einfluss.',
-      'Die Peerunterstützung gleicht die fehlende elterliche Unterstützung vollständig und günstig aus.',
-      'Jugendliche ziehen sich dann von Peers und Eltern zurück.',
+      "… Peers die fehlende elterliche Unterstützung oft kompensieren – mit eher ungünstigen Folgen.",
+      "… Peers in diesem Fall keinen Einfluss haben.",
+      "… die Peerunterstützung die fehlende elterliche Unterstützung vollständig und günstig ausgleicht.",
+      "… sich die Jugendlichen von Peers und Eltern zurückziehen.",
       K,
     ],
     correct: 0,
@@ -887,10 +916,10 @@ const raw: QuizQuestion[] = [
     id: 'st-havighurst', ch: 'jugend',
     q: 'Was nimmt Havighurst über die Bewältigung von Entwicklungsaufgaben an?',
     options: [
-      'Jede Entwicklungsaufgabe ist von den anderen unabhängig.',
-      'Die gute Bewältigung früherer Aufgaben erleichtert die Bewältigung späterer Aufgaben.',
+      'Jede Entwicklungsaufgabe ist von den früheren Aufgaben unabhängig.',
+      'Die Bewältigung früherer Aufgaben erleichtert die späterer Aufgaben.',
       'Entwicklungsaufgaben entstehen allein aus der körperlichen Reifung.',
-      'Entwicklungsaufgaben stellen sich nur einzelnen Personen.',
+      'Entwicklungsaufgaben stellen sich nur einzelnen, gefährdeten Personen.',
       K,
     ],
     correct: 1,
@@ -898,12 +927,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-ge-timing', ch: 'jugend',
-    q: 'Was wollten Ge, Conger & Elder mit ihrem Befund zu früh reifenden Mädchen zeigen?',
+    q: "Vergleicht man Mädchen mit früher, durchschnittlicher und später Pubertät, stellt man fest, dass …",
     options: [
-      'Dass das Timing der Pubertät für Mädchen bedeutungslos ist',
-      'Dass eine früh einsetzende Pubertät bei Mädchen mit mehr depressiven Symptomen einhergeht',
-      'Dass spät reifende Mädchen die meisten depressiven Symptome zeigen',
-      'Dass früh reifende Mädchen besonders beliebt und psychisch stabil sind',
+      "… das Timing der Pubertät für Mädchen bedeutungslos ist.",
+      "… früh reifende Mädchen die meisten depressiven Symptome zeigen.",
+      "… spät reifende Mädchen die meisten depressiven Symptome zeigen.",
+      "… früh reifende Mädchen besonders beliebt und psychisch stabil sind.",
       K,
     ],
     correct: 1,
@@ -913,10 +942,10 @@ const raw: QuizQuestion[] = [
     id: 'st-casey-fall', ch: 'jugend',
     q: 'Ein 16-Jähriger weiss genau, dass Rasen gefährlich ist, rast aber mit Freunden trotzdem. Wie erklärt das Modell von Casey et al. das am ehesten?',
     options: [
-      'Mit fehlendem Wissen über Risiken',
-      'Mit einem Reifungsungleichgewicht zwischen früh reifendem limbischem System und spät reifendem präfrontalem Kortex',
-      'Mit einem Mangel an Myelinisierung im limbischen System',
-      'Mit einer egozentrischen Stufe nach Piaget',
+      'Mit fehlendem Wissen über Risiken, das erst mit Erfahrung wächst',
+      'Mit einem früh reifenden limbischen System und spät reifendem präfrontalem Kortex',
+      'Mit einem früh reifenden präfrontalen Kortex und spät reifendem limbischem System',
+      'Mit einer egozentrischen Stufe, in der er sich für unverwundbar hält',
       K,
     ],
     correct: 1,
@@ -927,10 +956,10 @@ const raw: QuizQuestion[] = [
     q: 'Welche Aussage zur Hirnentwicklung im Jugendalter trifft NICHT zu?',
     options: [
       'Die graue Substanz nimmt durch Synapseneliminierung ab.',
-      'Die weisse Substanz nimmt durch Myelinisierung zu.',
-      'Der präfrontale Kortex reift zuletzt.',
+      'Die weisse Substanz nimmt durch zunehmende Myelinisierung zu.',
+      'Der präfrontale Kortex reift als letzter Bereich des Gehirns.',
       'Der Umbau macht das Jugendalter zu einer Phase mit erhöhtem Risiko.',
-      'Mit Beginn der Pubertät ist die Hirnentwicklung weitgehend abgeschlossen.',
+      'Mit Beginn der Pubertät ist die Hirnentwicklung abgeschlossen.',
     ],
     correct: 4,
     why: 'Im Jugendalter wird das Gehirn noch stark **umgebaut** (Pruning, Myelinisierung, späte Reifung des präfrontalen Kortex).',
@@ -942,9 +971,9 @@ const raw: QuizQuestion[] = [
     q: 'Lena war als Kind unauffällig. Mit 15 begeht sie mit ihrer Clique Ladendiebstähle, mit 20 hat sie damit aufgehört. Welcher Typ nach Moffitt passt?',
     options: [
       'Lebenslang persistentes antisoziales Verhalten',
-      'Auf das Jugendalter begrenztes antisoziales Verhalten',
+      'Auf das Jugendalter begrenztes Verhalten',
       'Intensivtäterin mit früh beginnender Delinquenz',
-      'Desorganisiertes Bindungsmuster',
+      'Desorganisiertes Bindungsmuster mit Delinquenz',
       K,
     ],
     correct: 1,
@@ -954,10 +983,10 @@ const raw: QuizQuestion[] = [
     id: 'st-moffitt-folgerung', ch: 'abweichungen',
     q: 'Was folgt aus Moffitts Typologie für den Umgang mit jugendlicher Delinquenz?',
     options: [
-      'Alle Jugendlichen sollen gleich hart bestraft werden.',
-      'Bei jugendbegrenzter Delinquenz soll Stigmatisierung vermieden werden; die kleine früh auffällige Gruppe braucht frühe, intensive Hilfe.',
-      'Delinquenz im Jugendalter braucht keinerlei Reaktion.',
-      'Nur die jugendbegrenzte Gruppe braucht Interventionen.',
+      'Alle delinquenten Jugendlichen sollen gleich und möglichst hart bestraft werden.',
+      'Jugendbegrenzte nicht stigmatisieren; die früh Auffälligen brauchen frühe Hilfe.',
+      'Delinquenz im Jugendalter wächst sich aus und braucht keinerlei Reaktion.',
+      'Vor allem die jugendbegrenzte Gruppe braucht intensive Interventionen.',
       K,
     ],
     correct: 1,
@@ -968,8 +997,8 @@ const raw: QuizQuestion[] = [
     q: 'Welche Störungen nehmen typischerweise erst nach der Pubertät zu?',
     options: [
       'Enuresis und Trennungsangst',
-      'Essstörungen, Depression und Substanzmissbrauch',
-      'Nur Trennungsangst',
+      'Essstörungen, Depression, Substanzmissbrauch',
+      'Trennungsangst, spezifische Ängste, Einnässen',
       'Alle psychischen Störungen gleichmässig',
       K,
     ],
@@ -980,10 +1009,10 @@ const raw: QuizQuestion[] = [
     id: 'st-depression-maedchen', ch: 'abweichungen',
     q: 'Was trägt nach den Befunden dazu bei, dass Mädchen ab dem Jugendalter häufiger depressive Symptome haben?',
     options: [
-      'Ein einzelnes Gen auf dem X-Chromosom',
-      'Das Zusammenwirken biologischer, psychologischer und sozialer Faktoren, z. B. Pubertätstiming und grübelnder Bewältigungsstil',
-      'Ausschliesslich schulische Überforderung',
-      'Ein bereits im Kindesalter bestehender grosser Geschlechtsunterschied',
+      'Ein einzelnes Gen auf dem X-Chromosom, das ab der Pubertät aktiv wird',
+      'Biologische, psychologische und soziale Faktoren, z. B. ein grübelnder Stil',
+      'Ausschliesslich die schulische Überforderung, die ab der Sekundarstufe steigt',
+      'Ein Geschlechtsunterschied, der schon im Kindesalter gross ist und bleibt',
       K,
     ],
     correct: 1,
@@ -1002,7 +1031,7 @@ const raw: QuizQuestion[] = [
       K,
     ],
     correct: 4,
-    why: 'Die evokative AUK bleibt über die Lebensspanne **gleich** bedeutsam. A = passiv, B und C = aktiv, D = passiv. Keine Aussage stimmt.',
+    why: 'Die evokative AUK bleibt über die Lebensspanne **gleich** bedeutsam. «Nimmt ab» und «Eltern geben Gene und Umwelt weiter» beschreiben die **passive**, «nimmt zu» und «sucht sich aktiv aus» die **aktive** AUK. Keine Aussage stimmt.',
   },
   {
     id: 'st-k-ainsworth', ch: 'bindung',
@@ -1019,12 +1048,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-k-piaget', ch: 'piaget',
-    q: 'Was zeigt der A-nicht-B-Suchfehler nach Piaget?',
+    q: "Der A-nicht-B-Suchfehler zeigt nach Piaget, dass das Kind …",
     options: [
-      'Dass das Kind noch gar keine Vorstellung von verdeckten Objekten hat',
-      'Dass das Kind bereits eine vollständige Objektpermanenz besitzt',
-      'Dass das Kind egozentrisch ist und die Perspektive anderer nicht übernehmen kann',
-      'Dass das Kind die Invarianz der Menge noch nicht verstanden hat',
+      "… noch gar keine Vorstellung von verdeckten Objekten hat.",
+      "… bereits eine vollständige Objektpermanenz besitzt.",
+      "… egozentrisch ist und die Perspektive anderer nicht übernehmen kann.",
+      "… die Invarianz der Menge noch nicht verstanden hat.",
       K,
     ],
     correct: 4,
@@ -1032,12 +1061,12 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-k-referenz', ch: 'emotionen',
-    q: 'Was wollten Sorce et al. mit dem Versuch an der visuellen Klippe zeigen, bei dem die Mutter lächelt oder Angst zeigt?',
+    q: "Untersucht man an der visuellen Klippe, wie sich Einjährige verhalten, wenn die Mutter lächelt oder Angst zeigt, stellt man fest, dass Säuglinge …",
     options: [
-      'Dass Säuglinge noch keine Tiefe wahrnehmen',
-      'Dass Säuglinge Emotionen nur durch Nachahmung lernen',
-      'Dass Säuglinge ab Geburt die Mimik der Mutter verstehen',
-      'Dass Säuglinge keine Angst vor Höhe haben',
+      "… noch keine Tiefe wahrnehmen.",
+      "… die Klippe unabhängig vom Gesichtsausdruck der Mutter gleich oft überqueren.",
+      "… den Gesichtsausdruck der Mutter erst ab dem Schulalter nutzen.",
+      "… keine Angst vor Höhe haben.",
       K,
     ],
     correct: 4,
@@ -1047,7 +1076,7 @@ const raw: QuizQuestion[] = [
   /* ═════════ Kprim ═════════ */
   {
     id: 'st-kp-theorien', ch: 'einfuehrung', kind: 'kprim',
-    q: 'Beurteilen Sie, ob die Zuordnung von Theorie und Kernaussage stimmt (richtig oder falsch).',
+    q: "Welche Kernaussagen lassen sich der jeweiligen Theorie zuordnen?",
     statements: [
       { text: 'Piaget: Kinder konstruieren ihr Wissen aktiv durch Assimilation und Akkommodation.', ok: true, why: 'Konstruktivismus: Subjekt aktiv, Umwelt passiv.' },
       { text: 'Wygotski: Kognitive Entwicklung verläuft weitgehend unabhängig von sozialer Interaktion.', ok: false, why: 'Bei Wygotski ist Entwicklung **sozial** vermittelt (Zone proximaler Entwicklung, Scaffolding).' },
@@ -1057,7 +1086,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-methoden-saeugling', ch: 'lernen', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu Methoden der Säuglingsforschung und dem, was sie zeigen (richtig oder falsch).',
+    q: "Welche Schlussfolgerungen aus Methoden der Säuglingsforschung sind zulässig?",
     statements: [
       { text: 'Dishabituation zeigt, dass der Säugling einen neuen Reiz vom bekannten unterscheidet.', ok: true, why: 'Erneutes Hinschauen = Unterscheidung.' },
       { text: 'Im Erwartungs-Enttäuschungs-Paradigma spricht eine längere Blickzeit beim unmöglichen Ereignis für eine verletzte Erwartung.', ok: true, why: 'Grundlogik der Befunde zum intuitiven Wissen (Baillargeon).' },
@@ -1067,7 +1096,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-plastizitaet', ch: 'physisch', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zur Gehirnentwicklung (richtig oder falsch).',
+    q: "Welche Aussagen zur Gehirnentwicklung treffen zu?",
     statements: [
       { text: 'Synapsen werden zunächst im Überschuss gebildet und dann nach dem Prinzip «use it or lose it» abgebaut.', ok: true, why: 'Synaptogenese → Synapseneliminierung.' },
       { text: 'Neue Nervenzellen werden vor allem nach der Geburt gebildet.', ok: false, why: 'Neurogenese findet **fast nur pränatal** statt.' },
@@ -1077,7 +1106,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-piaget-kritik', ch: 'piaget', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zur Kritik an Piaget (richtig oder falsch).',
+    q: "Welche Kritikpunkte an Piaget finden in der aktuellen Forschung am ehesten Zustimmung?",
     statements: [
       { text: 'Mit einfacheren Aufgaben gelingt die Perspektivenübernahme schon früher, als Piaget annahm.', ok: true, why: 'Bilderbuch-Aufgabe statt Drei-Berge-Versuch.' },
       { text: 'Vereinfachte False-Belief-Aufgaben werden schon von jüngeren Kindern gelöst als die klassischen.', ok: true, why: 'Setoh, Scott & Baillargeon: weniger Sprach- und Hemmungsanforderungen.' },
@@ -1087,7 +1116,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-intelligenz', ch: 'kognition2', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu Befunden der Intelligenzforschung (richtig oder falsch).',
+    q: "Welche Befunde der Intelligenzforschung finden am ehesten Zustimmung?",
     statements: [
       { text: 'Spearman nahm einen allgemeinen Faktor g an, der allen Intelligenzleistungen zugrunde liegt.', ok: true, why: 'g plus spezifische s-Faktoren.' },
       { text: 'Der Flynn-Effekt spricht für die Bedeutung von Umwelteinflüssen.', ok: true, why: 'Der Anstieg über Generationen ist zu schnell für genetische Ursachen.' },
@@ -1097,7 +1126,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-bindung-forschende', ch: 'bindung', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu Bindungsforschenden und ihren Befunden (richtig oder falsch).',
+    q: "Welche Aussagen zu Befunden der Bindungsforschung treffen zu?",
     statements: [
       { text: 'Van den Boom zeigte mit einem Feinfühligkeitstraining experimentell, dass Feinfühligkeit die Bindungssicherheit erhöht.', ok: true, why: 'Zufallszuteilung → kausaler Schluss.' },
       { text: 'Ainsworth entwickelte mit dem Fremde-Situations-Test ein Verfahren zur Erfassung der Bindungsqualität.', ok: true, why: 'Für 12–18 Monate alte Kinder.' },
@@ -1107,7 +1136,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-bindungsmuster', ch: 'bindung', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu den Bindungsmustern (richtig oder falsch).',
+    q: "Welche Aussagen zu den Bindungsmustern treffen zu?",
     statements: [
       { text: 'Beim unsicher-ambivalenten Muster ist das Kind bei der Wiedervereinigung schwer zu beruhigen und schwankt zwischen Nähe und Ärger.', ok: true, why: 'Waage zur Bindung verschoben.' },
       { text: 'Beim desorganisierten Muster ist die Bezugsperson zugleich Ziel der Annäherung und Quelle der Angst.', ok: true, why: '«Unlösbares Problem».' },
@@ -1117,7 +1146,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-emotion-forschung', ch: 'emotionen', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zur Emotionsforschung (richtig oder falsch).',
+    q: "Welche Aussagen zur Emotionsentwicklung finden in der Forschung am ehesten Zustimmung?",
     statements: [
       { text: 'Thomas & Chess unterschieden einfache, schwierige und langsam auftauende Kinder.', ok: true, why: 'Drei Temperamentstypen der New York Longitudinal Study.' },
       { text: 'Nach dem Passungsmodell ist ein schwieriges Temperament in jeder Umwelt ungünstig.', ok: false, why: 'Entscheidend ist die **Passung** zwischen Temperament und Umwelt.' },
@@ -1137,7 +1166,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-sprache-befunde', ch: 'sprache', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu Befunden der Sprachentwicklung (richtig oder falsch).',
+    q: "Welche Befunde zur frühen Sprachwahrnehmung finden in der Forschung am ehesten Zustimmung?",
     statements: [
       { text: 'Die Saugraten-Studie von Eimas et al. zeigt, dass Säuglinge Laute kategorial wahrnehmen.', ok: true, why: 'Unterschiede über eine Kategoriengrenze werden bemerkt, innerhalb nicht.' },
       { text: 'Ältere Säuglinge unterscheiden mehr fremdsprachige Lautkontraste als jüngere.', ok: false, why: 'Umgekehrt: Die Wahrnehmung **spezialisiert** sich auf die Umgebungssprache.' },
@@ -1147,7 +1176,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-selbst-modelle', ch: 'selbst', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu Modellen des Selbst (richtig oder falsch).',
+    q: "Welche Aussagen zu Modellen des Selbst treffen zu?",
     statements: [
       { text: 'Nach Shavelson ist das Selbstkonzept hierarchisch aufgebaut und an der Spitze am stabilsten.', ok: true, why: 'Globales Selbstkonzept oben.' },
       { text: 'Das I/E-Modell erklärt, warum Mathe- und Sprachselbstkonzept kaum korrelieren, obwohl die Leistungen korrelieren.', ok: true, why: 'Internaler Vergleich der eigenen Fächer.' },
@@ -1157,7 +1186,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-sozial', ch: 'sozial', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu Eltern und Peers (richtig oder falsch).',
+    q: "Welche Aussagen zu Eltern und Peers treffen zu?",
     statements: [
       { text: 'Der autoritative Erziehungsstil verbindet hohe Lenkung mit hoher Responsivität.', ok: true, why: 'Baumrind.' },
       { text: 'Beim permissiven Stil sind Eltern warm, setzen aber kaum Grenzen.', ok: true, why: 'Hohe Responsivität, tiefe Lenkung.' },
@@ -1167,7 +1196,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-jugend', ch: 'jugend', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zum Jugendalter (richtig oder falsch).',
+    q: "Welche Erklärungen für Besonderheiten des Jugendalters finden in der Forschung am ehesten Zustimmung?",
     statements: [
       { text: 'Nach Casey et al. reift der präfrontale Kortex früher als das limbische System.', ok: false, why: 'Umgekehrt: Der **präfrontale Kortex reift zuletzt**.' },
       { text: 'Früh reifende Mädchen haben ein erhöhtes Risiko für depressive Symptome.', ok: true, why: 'Ge, Conger & Elder.' },
@@ -1177,7 +1206,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-abweichung', ch: 'abweichungen', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zu problematischen Entwicklungen im Jugendalter (richtig oder falsch).',
+    q: "Welche Aussagen zu problematischen Entwicklungen im Jugendalter treffen zu?",
     statements: [
       { text: 'Die meisten delinquenten Jugendlichen hören im jungen Erwachsenenalter von selbst auf.', ok: true, why: 'Jugendbegrenzter Typ nach Moffitt.' },
       { text: 'Der lebenslang persistente Typ zeigt schon in der Kindheit Auffälligkeiten.', ok: true, why: 'Früher Beginn, schlechteste Prognose.' },
@@ -1187,7 +1216,7 @@ const raw: QuizQuestion[] = [
   },
   {
     id: 'st-kp-tom', ch: 'kognition2', kind: 'kprim',
-    q: 'Beurteilen Sie die Aussagen zur Theory of Mind (richtig oder falsch).',
+    q: "Welche Aussagen zur Theory of Mind treffen zu?",
     statements: [
       { text: 'False-Belief-Aufgaben prüfen, ob ein Kind versteht, dass jemand etwas Falsches glauben kann.', ok: true, why: 'Smarties-Versuch, Sally-Anne.' },
       { text: 'Zur Lösung muss das Kind sein eigenes Wissen hemmen.', ok: true, why: 'Zusätzliche Anforderung der klassischen Aufgaben.' },
