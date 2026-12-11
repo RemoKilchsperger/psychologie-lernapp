@@ -191,6 +191,8 @@ src/features/kognitiv/
   content/kap4-teil3-4.ts    Abschnitte Aufmerksamkeit Teil 3 und 4 (in kap4 angehängt)
   content/extras.ts          Schlüsselzahlen, Stolperfallen, Kontrollfragen
   content/quiz.ts            212 MC-Fragen (A-Typ mit 5 Optionen + Kprim; IDs e*, w*, v*, a1–a97, g1–g37)
+  content/quiz-levin.ts      Probeklausur 21.12.2023 (pk01–pk14) + Fragen in deren Stil (lv-*)
+  content/quiz-stil.ts       74 weitere Fragen im Probeklausur-Stil (ks-*): Theorie ↔ Studie, keine Studienwerte
   content/studien.ts         Studienpaare fürs Studien-Memory
   components/Widgets*.tsx    53 interaktive Grafiken; Widgets5.tsx = Aufm. Teil 3–4 (RSVP-, MOT-Selbstversuch, Gummilinse,
                              O'Craven …), WidgetsGedaechtnis.tsx = Gedächtnis (Sperling-, Zahlenspanne-, Serielle-Position- und

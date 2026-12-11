@@ -1,5 +1,6 @@
 import type { QuizQuestion } from '../model';
 import { quizLevin } from './quiz-levin';
+import { quizStil } from './quiz-stil';
 
 /**
  * Prüfungsformat: MC, 2 h; Typ A (1 aus 5; 1/0 Punkte) und Kprim (4 Aussagen richtig/falsch; 1, ½ oder 0 Punkte).
@@ -2392,5 +2393,5 @@ const quizBase: QuizQuestion[] = [
   },
 ];
 
-/** Alle Fragen: eigene Fragen + Probeklausur 2023 und Fragen in deren Stil (content/quiz-levin.ts) */
-export const quiz: QuizQuestion[] = [...quizBase, ...quizLevin];
+/** Alle Fragen: eigene Fragen + Probeklausur 2023 und Fragen in deren Stil (content/quiz-levin.ts, content/quiz-stil.ts) */
+export const quiz: QuizQuestion[] = [...quizBase, ...quizLevin, ...quizStil];
