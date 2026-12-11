@@ -11,7 +11,7 @@ export const kap2: Chapter = {
   kern: [
     '**Wahrnehmung** = Organisation und Interpretation sensorischer Information; Fragen: Was? Wo? Was kann ich damit tun? (F. 3)',
     'Das Netzhautbild ist **unterbestimmt** → Wahrnehmung ist **«Detektivarbeit»** mit Hinweisen. Probleme: **Ambiguität, Invarianz, fehlende Information, Generalisierung**. (F. 6, 9–10)',
-    'Drei Ebenen: **A Merkmalsextraktion → B Objektwahrnehmung → C Objekterkennung**; parallel **«Was»** (ventral/temporal) und **«Wo»** (dorsal/parietal). (F. 11, 20)',
+    'Drei Ebenen: **A Merkmalsextraktion** (Bild in Bausteine zerlegen: Kontrast, Linien mit Orientierung, Farbe, Bewegung) **→ B Objektwahrnehmung** (was gehört zusammen?) **→ C Objekterkennung** (was ist es?); parallel **«Was»** (ventral/temporal) und **«Wo»** (dorsal/parietal). (F. 11, 20)',
     '**Rezeptive Felder:** On-/Off-Zentrum-Zellen melden Kontrast; ihre Verschaltung ergibt **Balken- und Kantendetektoren**. (F. 22–25)',
     'Gruppierung über **Gestaltprinzipien** (gelten «ceteris paribus», können konkurrieren), Textursegmentierung, Figur-Grund. (F. 35–45)',
     'Objekterkennung: **Schablonenabgleich, Merkmalsanalyse, Geone (Biederman)** – jeweils mit Grenzen. (F. 51–76, 89–90)',
@@ -118,10 +118,56 @@ export const kap2: Chapter = {
       id: 'merkmale',
       title: 'A: Merkmalsextraktion',
       blocks: [
-        { t: 'p', text: 'Die Rezeptoren liefern nur eine **Matrix von Intensitätswerten**. (F. 21)' },
+        {
+          t: 'callout',
+          tone: 'merke',
+          title: 'Grundidee in einem Satz',
+          text: [
+            'Bevor das Gehirn weiss, **was** es sieht, zerlegt es das Bild in die **einfachsten Bausteine**: Hell-Dunkel-**Kontrast**, **Kanten und Linien mit einer Orientierung** (waagrecht, senkrecht, schräg), **Farbe**, **Bewegung** – jeweils mit ihrem **Ort**. (F. 21–26)',
+            'Das Ergebnis ist eine Art **Inventar**: «hier eine waagrechte Kante, dort eine senkrechte, alles schwarz». **Noch offen** ist, welche Bausteine zusammengehören (→ **B**) und welches Objekt das ist (→ **C**). (Zus. Levin: «Nach V1 kennen wir alle Merkmale, können sie aber noch nicht zusammenfügen.»)',
+          ],
+        },
+        {
+          t: 'p',
+          text: 'Warum dieser Umweg? Die Rezeptoren liefern nur eine **Matrix von Intensitätswerten** – wie ein Foto aus lauter einzelnen Pixeln, die nichts voneinander wissen. (F. 21) In einer gleichmässigen Fläche steckt kaum Information; das Interessante (wo ein Objekt aufhört, welche Form es hat) liegt an den **Kanten**, also dort, wo sich die Helligkeit ändert. Deshalb ist die erste Aufgabe: **Kontraste und Kanten finden**. [Ergänzung]',
+        },
+        {
+          t: 'p',
+          text: '**Beispiel zum Mitdenken:** Du siehst ein schwarzes **«T»** auf weissem Papier. Was wird auf den einzelnen Schritten der Merkmalsextraktion daraus?',
+        },
+        {
+          t: 'steps',
+          items: [
+            {
+              title: 'Rezeptoren: nur Helligkeit pro Punkt',
+              text: 'Jeder Rezeptor meldet bloss «hier hell» oder «hier dunkel». Ein «T», eine Linie oder eine Form kennt diese Stufe nicht. (F. 21)',
+            },
+            {
+              title: 'Ganglienzellen/CGL: «Hier ist Kontrast»',
+              text: 'Eine **On-Zentrum/Off-Umfeld-Zelle** feuert stark, wenn ihr Zentrum hell und ihr Umfeld dunkler ist. Mitten im weissen Papier (Zentrum **und** Umfeld hell) heben sich die beiden auf → **kaum Reaktion**. Liegt das Feld am **Rand** eines schwarzen T-Strichs → **starke Reaktion**. Die Zelle meldet also nicht Helligkeit, sondern **Unterschiede**. (F. 22–23)',
+            },
+            {
+              title: 'V1: «Hier ist eine waagrechte Linie»',
+              text: 'Mehrere runde Felder **in einer Reihe** auf eine V1-Zelle verschaltet ergeben einen **Balkendetektor**: Er feuert nur, wenn ein Balken **genau in seiner Orientierung** daliegt. Beim «T» feuern **Waagrecht-Detektoren** oben und **Senkrecht-Detektoren** in der Mitte; Schräg-Detektoren bleiben ruhig. **Kantendetektoren** (Reihe On-Off neben Reihe Off-On) melden die Hell-Dunkel-Grenzen. (F. 24–25)',
+            },
+            {
+              title: 'Merkmalskarten: getrennt nach Art',
+              text: 'Die Merkmale werden in **getrennten Pfaden/Karten** abgelegt: **Orientierung/Position** (zwei Linien), **Farbe** (schwarz), **Bewegung** (keine). Jede Karte sagt «**wo** ist **welcher** Wert». (F. 26; Livingstone & Hubel, 1988)',
+            },
+            {
+              title: 'Ergebnis nach Stufe A',
+              text: 'Eine Liste von Bausteinen mit Ort: «waagrechte Linie oben, senkrechte Linie Mitte, schwarz, unbewegt». Dass die zwei Linien **ein** Objekt bilden, ist Aufgabe von **B**, dass es der Buchstabe «T» ist, Aufgabe von **C**.',
+            },
+          ],
+        },
+        { t: 'widget', w: 'rezeptives-feld' },
         {
           t: 'defs',
           items: [
+            {
+              term: 'Merkmalsextraktion (Stufe A)',
+              text: 'Erste Stufe der Wahrnehmung: Das Netzhautbild wird in **elementare Merkmale** zerlegt (Kontrast, Kanten/Linien mit **Orientierung**, Farbe, Bewegung) samt ihrem **Ort**. Sagt **was wo** ist, aber noch nicht, **was zusammengehört** (B) oder **welches Objekt** es ist (C). (F. 21–26)',
+            },
             {
               term: 'Rezeptives Feld (On-Zentrum/Off-Umfeld)',
               text: '**Kuffler (1953):** Licht im **Zentrum erhöht**, Licht im **Umfeld senkt** die Feuerrate der Ganglienzelle; **Off-On-Zellen** umgekehrt; CGL-Zellen gleich. Solche Zellen melden **Kontrast**. (F. 22); (LB S. 30)',
@@ -132,10 +178,51 @@ export const kap2: Chapter = {
               term: 'Hypersäule',
               text: 'Organisationseinheit von V1 (**2 × 2 mm**): ein Ort im Gesichtsfeld, gegliedert nach **Auge** und **Orientierung** (**Hubel & Wiesel, 1977**). (LB S. 31)',
             },
+            {
+              term: 'Merkmalskarten (Wahrnehmung)',
+              text: 'Nach V1 werden Merkmale in **getrennten Pfaden** weiterverarbeitet (**Livingstone & Hubel, 1988**): magnozellulär → **Bewegung**, hoher Kontrast («Wo»); parvozellulär-Blobs → **Farbe** («Was»); parvozellulär-Interblobs → **Orientierung, Position** («Was»). (F. 26); (LB S. 31)',
+            },
           ],
         },
-        { t: 'widget', w: 'rezeptives-feld' },
         { t: 'widget', w: 'merkmalspfade' },
+        {
+          t: 'study',
+          title: 'Beleg 1: Zellen melden Kontrast, nicht Helligkeit',
+          source: 'Kuffler (1953) (F. 22–23); (LB S. 30)',
+          method: 'Ableitung einzelner **Ganglienzellen**; ein Lichtpunkt wird ins Zentrum, ins Umfeld oder über das ganze rezeptive Feld gelegt.',
+          result: 'Licht ins Zentrum → Feuerrate **steigt** (ganzes Zentrum = maximal); Licht ins Umfeld → Rate **sinkt** unter die Spontanrate; Zentrum + ganzes Umfeld → etwa **Spontanrate**.',
+          takeaway: 'Gleichmässiges Licht «lohnt» sich nicht: Die Zelle reagiert auf **Kontrast**. Das ist der Rohstoff für Kanten.',
+        },
+        {
+          t: 'study',
+          title: 'Beleg 2: V1-Zellen mögen Linien einer bestimmten Orientierung',
+          source: 'Hubel & Wiesel (LB S. 30–31); Detektoren: F. 24–25',
+          method: 'Ableitung von Zellen im **primären visuellen Kortex (V1)**; Balken in verschiedenen Orientierungen werden gezeigt.',
+          result: 'Viele V1-Zellen feuern nur bei einem **Balken oder einer Kante in einer bestimmten Orientierung** an einem bestimmten Ort. V1 ist in **Hypersäulen** organisiert (ein Ort, alle Orientierungen, beide Augen).',
+          takeaway: 'Das Gehirn hat **Detektoren für elementare Merkmale** – die neuronale Grundlage der Merkmalsextraktion.',
+        },
+        {
+          t: 'callout',
+          tone: 'achtung',
+          title: 'Grenzen: Merkmale allein ergeben noch kein Objekt',
+          text: [
+            '**Segmentierung:** Welche Kanten gehören zu welchem Objekt? Kanten-Algorithmen finden **zu wenige** (Kontrast verschwindet) oder **zu viele** Kanten (Textur). (F. 28–29)',
+            '**Illusorische Konturen** (Kanizsa-Dreieck): Wir sehen Kanten, wo **gar kein Kontrast** ist. → **Objektwahrnehmung ≠ Addition einfacher Merkmale**. (F. 32–33)',
+            '**Bindungsproblem:** Farbe und Orientierung liegen in **getrennten Karten**. Dass «schwarz» und «waagrecht» zum selben Strich gehören, muss erst verbunden werden – über den **Ort**, mit **Aufmerksamkeit** (vgl. Treisman, Kap. 4). (F. 42)',
+            '**Kein Einweg:** Erwartungen und Kontext wirken **top-down** auch auf frühe Stufen zurück. (Zus. Levin)',
+          ],
+        },
+        {
+          t: 'table',
+          head: ['', 'Merkmalsextraktion', 'Merkmalsanalyse', 'Schablonenabgleich', 'Geone (Biederman)'],
+          rows: [
+            ['Stufe', '**A** – ganz am Anfang', '**C** – Objekterkennung', '**C** – Objekterkennung', '**C** – Objekterkennung'],
+            ['Frage', '**Welche Bausteine** liegen wo?', 'Zu **welchem gespeicherten Muster** passen diese Merkmale?', 'Welche **ganze Schablone** passt?', 'Welche **3D-Teile** in welcher **Anordnung**?'],
+            ['Beispiel «T»', 'Waagrecht-Detektor oben, Senkrecht-Detektor Mitte feuern', '«1 waagrechte + 1 senkrechte Linie, Kreuzung oben» → «T»', 'Bild als Ganzes über die T-Schablone legen', '(für Buchstaben nicht gedacht; Tasse = Zylinder + Bogen seitlich)'],
+            ['Ebene', '**Neurone** (Kuffler, Hubel & Wiesel)', '**Modell** (Gibson, Pandämonium)', '**Modell**', '**Modell** (Biederman, 1987)'],
+          ],
+          caption: 'Nicht verwechseln: Merkmals**extraktion** (Stufe A, liefert die Bausteine) ≠ Merkmals**analyse** (Stufe C, nutzt die Bausteine zum Erkennen).',
+        },
       ],
     },
     {
@@ -209,8 +296,10 @@ export const kap2: Chapter = {
               sub: 'feature matching (F. 66–68)',
               bullets: [
                 '**Gibson (1969):** Buchstaben = Kombination definierender Merkmale (gerade/gekrümmte Linien, Überschneidung, Redundanz, Diskontinuität). (LB S. 35–36)',
+                'Beispiel: «A» = 2 schräge + 1 waagrechte Linie; «H» = 2 senkrechte + 1 waagrechte. Ob Arial oder Handschrift: die **Merkmalsliste bleibt gleich** → Vorteil gegenüber Schablonen.',
                 '**Pandämonium** (Selfridge, 1959).',
                 'Laut Folie für **keine prototypische Form** (Emu) → Kategorien. (F. 68)',
+                '**Grenze:** Die Liste sagt nur, **welche** Merkmale da sind, nicht **wie sie verbunden** sind: «T» und «L» haben beide 1 senkrechte + 1 waagrechte Linie. (Zus. Levin) Einzelne Exemplare (Gesicht, eigener Hund) schwer unterscheidbar. → Biederman ergänzt die **Anordnung**.',
               ],
             },
             {
@@ -289,6 +378,10 @@ export const kap2: Chapter = {
           items: [
             { term: 'Schablonenabgleich', text: 'Reiz **als Ganzes** mit gespeicherten Schablonen vergleichen; scheitert an kleinen Abweichungen (Schrift, Grösse, Orientierung, Blickwinkel). (F. 52); (LB S. 34)' },
             { term: 'Merkmalsanalyse', text: 'Erkennung über **definierende Merkmale** (Gibson 1969: gerade/gekrümmte Linien, Überschneidung …); Modell: Pandämonium. (F. 66–68); (LB S. 35–36)' },
+            {
+              term: 'Grenze der Merkmalsanalyse',
+              text: 'Sagt nur, **welche** Merkmale vorhanden sind, nicht **wie sie verbunden** sind («T» und «L»: je 1 senkrechte + 1 waagrechte Linie). Biederman ergänzt deshalb die **Anordnung** (strukturelle Beschreibung). (Zus. Levin)',
+            },
             {
               term: 'Pandämonium',
               text: '**Selfridge (1959):** Bild-Dämonen → Merkmals-Dämonen → kognitive Dämonen «schreien» je nach Merkmalsübereinstimmung → **Entscheidungs-Dämon** wählt den lautesten. (F. 67)',

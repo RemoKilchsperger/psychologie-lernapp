@@ -251,6 +251,33 @@ export const quizStil: QuizQuestion[] = [
     ],
   },
 
+  {
+    id: 'ks-w15', ch: 'wahrnehmung', oldExam: true,
+    q: 'Lisa liest auf einem Plakat ein «T». In V1 feuern Zellen, die auf eine waagrechte Linie oben und eine senkrechte Linie in der Mitte reagieren. Dieser Schritt gehört zur ___; dass solche Zellen auf Linien einer bestimmten Orientierung antworten, zeigten ___.',
+    options: [
+      'Merkmalsextraktion; Hubel & Wiesel',
+      'Merkmalsanalyse; Hubel & Wiesel',
+      'Objektwahrnehmung; Kuffler (1953)',
+      'Merkmalsextraktion; Biederman (1987)',
+      KEINE,
+    ],
+    correct: 0,
+    why: 'Linien und Kanten mit ihrer Orientierung zu melden ist Stufe A (Merkmalsextraktion); orientierungsspezifische Balken-/Kantendetektoren in V1 = Hubel & Wiesel. Kuffler beschrieb die runden Zentrum-Umfeld-Felder (Kontrast), Biederman die Geone (Stufe C). Merkmalsanalyse ist ein Modell der Objekterkennung (Stufe C). (F. 22–25); (LB S. 30–31)',
+  },
+  {
+    id: 'ks-w16', ch: 'wahrnehmung', oldExam: true,
+    q: 'Die Merkmalsanalyse tut sich schwer damit, ___ zu unterscheiden, weil ___.',
+    options: [
+      '«T» und «L»; sie nur festhält, welche Merkmale vorkommen',
+      '«A» und «H»; beide genau dieselben Linien enthalten',
+      'zwei Schriften; jede Schrift eine eigene Schablone braucht',
+      '«T» und «L»; sie die Orientierung der Linien nicht kennt',
+      KEINE,
+    ],
+    correct: 0,
+    why: 'Beide Buchstaben bestehen aus 1 senkrechten + 1 waagrechten Linie; die Merkmalsliste sagt nicht, wie die Linien verbunden sind. Biederman ergänzt deshalb die Anordnung (strukturelle Beschreibung). «A» hat schräge Linien, «H» senkrechte. Verschiedene Schriften sind gerade die Stärke der Merkmalsanalyse; Schablonen sind ein anderer Ansatz. (Zus. Levin); (F. 66–69)',
+  },
+
   /* ═════════ 3 Mentale Vorstellungen ═════════ */
   {
     id: 'ks-v1', ch: 'vorstellungen', oldExam: true,
