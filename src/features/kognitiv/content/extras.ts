@@ -201,6 +201,13 @@ export const pitfalls: Pitfall[] = [
   },
   {
     ch: 'wahrnehmung',
+    topic: 'Merkmalsextraktion vs. Merkmalsanalyse',
+    a: { label: 'Merkmalsextraktion', text: '**Stufe A:** Zellen zerlegen das Bild in Bausteine (Kontrast, Linien mit Orientierung, Farbe). Kuffler, Hubel & Wiesel.' },
+    b: { label: 'Merkmalsanalyse', text: '**Stufe C:** Modell der Objekterkennung – die Merkmalsliste wird mit gespeicherten Mustern verglichen. Gibson, Pandämonium.' },
+    tipp: 'Extraktion liefert die Bausteine, Analyse erkennt damit das Objekt.',
+  },
+  {
+    ch: 'wahrnehmung',
     topic: 'Schablone vs. Merkmal (Folie F. 68)',
     a: { label: 'Schablonenabgleich', text: '**Prototypische Form** (Rotkehlchen) → individuelle Entitäten.' },
     b: { label: 'Merkmalsanalyse', text: '**Keine prototypische Form** (Emu) → Kategorien.' },
