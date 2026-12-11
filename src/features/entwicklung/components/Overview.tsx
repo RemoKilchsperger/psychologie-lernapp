@@ -2,10 +2,12 @@ import { useState } from 'react';
 import type { ChapterId } from '../model';
 import { EXAM_INFO, chapterById, chapters, glossary } from '../content';
 import { ageBands } from '../content/extras';
-import { quiz } from '../content/quiz';
+import { deck } from '../deck';
 import { useProgress } from '../../../lib/progress';
 import { qFlag } from './QuizView';
 import { Rich } from './Rich';
+
+const quiz = deck.quiz;
 
 export type Tab = 'start' | 'kapitel' | 'karten' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
 
