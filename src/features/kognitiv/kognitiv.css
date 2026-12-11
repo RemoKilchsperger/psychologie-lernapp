@@ -491,3 +491,30 @@
   .kg-sp-grid { grid-template-columns: repeat(4, 34px); font-size: 1.4rem; }
 }
 .pk-detail .kg-bars .ew-bar-row { grid-template-columns: minmax(90px, 130px) minmax(60px, 1fr) 70px; }
+
+/* Gehirn-Übersicht (WidgetsHirn) */
+.kg-lobe { opacity: 0.16; }
+.kg-lobe.frontal { fill: #2563eb; }
+.kg-lobe.parietal { fill: #16a34a; }
+.kg-lobe.okzipital { fill: #ea580c; }
+.kg-lobe.temporal { fill: #a855f7; }
+.kg-lobe-label { font-style: italic; }
+.kg-hirn-outline { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.kg-hirn-cb { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+.kg-hirn-sehbahn { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.kg-hirn-pfad { fill: none; stroke-width: 3; opacity: 0.55; }
+.kg-hirn-pfad.was { stroke: #a855f7; }
+.kg-hirn-pfad.wo { stroke: #16a34a; }
+.kg-hirn-pfeilspitze { fill: var(--muted); }
+.kg-hirn-st circle { fill: var(--surface); stroke: var(--ch, var(--text)); stroke-width: 2.5; transition: r 0.15s; }
+.kg-hirn-st.innen circle { stroke-dasharray: 3 2; fill: var(--bg); }
+.kg-hirn-st.on circle, .kg-hirn-st:focus-visible circle { fill: var(--ch, var(--text)); stroke: var(--text); }
+.kg-hirn-st:hover circle { stroke: var(--text); }
+.kg-hirn-st.off { opacity: 0.2; }
+.kg-hirn .pk-t.s.b { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.kg-hirn-vork { margin: 0; padding-left: 0; list-style: none; }
+.kg-hirn-vork li { margin: 0 0 4px; }
+.kg-hirn-wrap .pk-svg.kg-hirn { display: block; width: 100%; max-width: 720px; margin: 0 auto; }
+.kg-hirn-wrap .pk-detail { margin-top: 10px; }
+.kg-hirn .pk-t.s { font-size: 12px; }
+.kg-hirn .pk-t.s.b { font-size: 12.5px; }

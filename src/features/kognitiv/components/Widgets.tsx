@@ -18,6 +18,7 @@ import {
 } from './Widgets3';
 import { CueSort, Cueing, DualPfad, Effizienz, Fit, Illusorisch, ProtoObjekt, Soa, Spotlight, SucheSort, VisuelleSuche } from './Widgets4';
 import { AttentionalBlink, Behrmann, Bewusstsein, Doppelaufgabe, GreenBavelier, Gummilinse, Mot, OCraven, OrtObjektSort, Praevalenz } from './Widgets5';
+import { HirnKarte } from './WidgetsHirn';
 import { ChaseSimon, Mehrspeicher, SeriellePosition, SpeicherSort, Sperling, Verarbeitungstiefe, Wiederholung, Zahlenspanne } from './WidgetsGedaechtnis';
 
 export function Widget({ id }: { id: WidgetId }) {
@@ -54,6 +55,8 @@ export function Widget({ id }: { id: WidgetId }) {
       return <ImageryDebate />;
     case 'scanning':
       return <Scanning />;
+    case 'hirnkarte':
+      return <HirnKarte />;
     case 'v1-karte':
       return <V1Karte />;
     case 'evidenz-leiter':

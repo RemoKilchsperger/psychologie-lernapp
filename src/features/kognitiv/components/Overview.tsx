@@ -6,6 +6,7 @@ import { quiz } from '../content/quiz';
 import { useProgress } from '../../../lib/progress';
 import { qFlag } from './QuizView';
 import { Rich } from './Rich';
+import { HirnKarte } from './WidgetsHirn';
 
 export type Tab = 'start' | 'kapitel' | 'karten' | 'memory' | 'fallen' | 'fragen' | 'quiz' | 'pruefung';
 
@@ -113,6 +114,11 @@ export function Overview({ readKey, onOpen, onTab }: { readKey: (id: ChapterId) 
             );
           })}
         </div>
+      </section>
+
+      <section style={{ ['--ch' as string]: chapterById.wahrnehmung.color }}>
+        <h3 className="ew-h">Gehirn-Übersicht</h3>
+        <HirnKarte />
       </section>
 
       <section>

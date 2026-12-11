@@ -80,6 +80,7 @@ export type WidgetId =
   | 'imagery-debate'
   | 'scanning'
   | 'v1-karte'
+  | 'hirnkarte'
   | 'evidenz-leiter'
   | 'dissoziation'
   | 'dichotisch-sort'

@@ -79,6 +79,7 @@ export const kap2: Chapter = {
           ],
         },
         { t: 'widget', w: 'sehbahn' },
+        { t: 'widget', w: 'hirnkarte' },
         {
           t: 'defs',
           items: [
@@ -92,7 +93,7 @@ export const kap2: Chapter = {
             },
             {
               term: 'V1 (Area striata)',
-              text: '**BA 17**; **Retinotopie** (benachbarte Netzhautpunkte → benachbarte V1-Punkte) und **kortikale Vergrösserung** der Fovea. (F. 19); (LB S. 29–30)',
+              text: '**Erste Station in der Grosshirnrinde:** Hier kommt das Sehsignal nach dem CGL (Thalamus) an, ganz **hinten im Hinterhauptslappen**. V1 zerlegt das Bild in **Linien und Kanten** (→ Merkmalsextraktion). **BA 17**; **Retinotopie** (benachbarte Netzhautpunkte → benachbarte V1-Punkte) und **kortikale Vergrösserung** der Fovea. (F. 19); (LB S. 29–30)',
             },
             {
               term: 'Was- und Wo-Bahn',
