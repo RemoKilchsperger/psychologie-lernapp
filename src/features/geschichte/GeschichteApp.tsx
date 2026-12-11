@@ -9,6 +9,7 @@ import { Timeline } from './components/Timeline';
 import { QuizView } from './components/QuizView';
 import { ExamSim } from '../../learn/ExamSim';
 import { ExplainView } from '../../learn/ExplainView';
+import { SubjectTabs } from '../../learn/SubjectTabs';
 import { deck } from './deck';
 import { Flashcards, Pitfalls, Questions } from './components/Study';
 import '../entwicklung/entwicklung.css';
@@ -53,13 +54,7 @@ export default function GeschichteApp({ progressKey }: { progressKey: string }) 
 
   return (
     <div className="ew gs">
-      <nav className="ew-tabs" role="tablist">
-        {TABS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? 'on' : ''} onClick={() => go(t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </nav>
+      <SubjectTabs tabs={TABS} active={tab} onSelect={(t) => go(t)} />
 
       {tab === 'kapitel' && (
         <div className="ew-chapter-nav gs-chapter-nav" role="tablist" aria-label="Blöcke">

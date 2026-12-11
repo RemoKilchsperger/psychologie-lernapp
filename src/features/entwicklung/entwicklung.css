@@ -27,15 +27,7 @@
 .ew-link { font: inherit; background: none; border: none; color: var(--muted); cursor: pointer; text-decoration: underline; padding: 0; }
 .ew .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* Haupt-Tabs */
-.ew-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 18px 0 20px; overflow-x: auto; scrollbar-width: thin; }
-.ew-tabs button {
-  font: inherit; background: none; border: none; padding: 10px 14px; cursor: pointer; color: var(--muted); white-space: nowrap;
-  border-bottom: 3px solid transparent; margin-bottom: -1px;
-}
-.ew-tabs button:hover { color: var(--text); }
-.ew-tabs button.on { color: var(--text); border-color: var(--accent); font-weight: 600; }
-
+/* Haupt-Tabs: siehe src/learn/subject-tabs.css */
 /* Kapitel-Navigation */
 .ew-chapter-nav { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; }
 .ew-chapter-nav button {
