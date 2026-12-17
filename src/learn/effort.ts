@@ -1,17 +1,17 @@
 /**
  * Geschätzter Lernaufwand pro Kapitel und Abschnitt, aus dem Stoff selbst berechnet.
  *
- * Lesen & Verstehen: Wörter / 60 pro Minute (dichter Fachtext mit Notizen, ca. 3–4× langsamer als normales Lesen)
- * plus Zuschläge für Elemente, die Zeit brauchen: interaktive Grafik 4 min, Abbildung 1.5 min, Formel 3 min,
- * Rechenbeispiel 4 min, Fallübung 6 min, Studie 2 min.
- * Üben: Karteikarte 0.5 min, Quizfrage 0.75 min (erster Durchgang).
+ * Lesen & Verstehen: Wörter / 45 pro Minute (dichter Fachtext mit Notizen und Mitdenken, ca. 4–5× langsamer als normales Lesen)
+ * plus Zuschläge für Elemente, die Zeit brauchen: interaktive Grafik 5 min, Abbildung 2 min, Formel 4 min,
+ * Rechenbeispiel 5 min, Fallübung 8 min, Studie 3 min.
+ * Üben: Karteikarte 0.6 min, Quizfrage 1 min (erster Durchgang inkl. Erklärung lesen).
  */
 
-export const STUDY_WPM = 60;
-const EXTRA: Record<string, number> = { widget: 4, figure: 1.5, formula: 3, example: 4, uebung: 6, study: 2 };
+export const STUDY_WPM = 45;
+const EXTRA: Record<string, number> = { widget: 5, figure: 2, formula: 4, example: 5, uebung: 8, study: 3 };
 const SKIP_KEYS = new Set(['id', 't', 'color', 'src', 'img', 'fig', 'widget', 'key', 'ch']);
-export const CARD_MIN = 0.5;
-export const QUESTION_MIN = 0.75;
+export const CARD_MIN = 0.6;
+export const QUESTION_MIN = 1;
 
 export interface UnitEffort {
   /** Abschnitts-ID */

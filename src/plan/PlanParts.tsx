@@ -28,6 +28,7 @@ export function chapterName(deck: Deck, ch: string) {
 
 export function itemTitle(item: PlanItem, deck: Deck) {
   if (item.kind === 'chapter' || item.kind === 'practice') return chapterName(deck, item.ch);
+  if (item.kind === 'repeat') return item.ch ? `Repetition ${chapterName(deck, item.ch)}` : 'Repetition: gelernter Stoff gemischt';
   if (item.kind === 'review') return 'Wiederholen: fällige Karten, Stolperfallen, schwache Kapitel';
   return 'Prüfungssimulation';
 }
@@ -39,6 +40,10 @@ function itemSub(item: PlanItem, deck: Deck) {
     const qs = deck.quiz.filter((q) => q.ch === item.ch).length;
     return `Üben${item.parts > 1 ? ` ${item.part}/${item.parts}` : ''}: ${cards} Karteikarten, ${qs} Quizfragen`;
   }
+  if (item.kind === 'repeat')
+    return item.ch
+      ? 'Kurz auffrischen: Kernaussagen laut erklären, Karten des Kapitels durchgehen'
+      : 'Fällige Karten, Quiz «Fällig zur Wiederholung», schwache Kapitel nochmals anschauen';
   return null;
 }
 
@@ -51,7 +56,7 @@ export function PlanRow({ item, plan, progress, showDate }: { item: PlanItem; pl
   const auto = item.kind === 'exam';
 
   const toggle = () => {
-    if (item.kind === 'review') {
+    if (item.kind === 'review' || item.kind === 'repeat') {
       setPlan((p) => ({ ...p, done: { ...p.done, [item.key]: !done } }));
       return;
     }
@@ -83,7 +88,17 @@ export function PlanRow({ item, plan, progress, showDate }: { item: PlanItem; pl
   const showMastery = item.kind === 'practice' || (item.kind === 'chapter' && !chapterItems(plan, item.deck, item.ch).some((s) => s.kind === 'practice'));
   const m = showMastery && (item.kind === 'chapter' || item.kind === 'practice') ? chapterMastery(deck, item.ch, progress) : null;
   const link =
-    item.kind === 'chapter' ? chapterLink(deck, item.ch) : item.kind === 'practice' ? tabLink(deck, 'karten') : item.kind === 'exam' ? tabLink(deck, 'pruefung') : '/heute';
+    item.kind === 'chapter'
+      ? chapterLink(deck, item.ch)
+      : item.kind === 'practice'
+        ? tabLink(deck, 'karten')
+        : item.kind === 'exam'
+          ? tabLink(deck, 'pruefung')
+          : item.kind === 'repeat' && item.ch
+            ? chapterLink(deck, item.ch)
+            : item.kind === 'repeat'
+              ? tabLink(deck, 'quiz')
+              : '/heute';
   const sub = itemSub(item, deck);
 
   return (
@@ -105,7 +120,12 @@ export function PlanRow({ item, plan, progress, showDate }: { item: PlanItem; pl
           <span className="lp-name">{itemTitle(item, deck)}</span>
           <span className="lp-min">≈ {fmtMin(item.min)}</span>
         </div>
-        {sub && <div className="lp-sub">{sub}</div>}
+        {sub && (
+          <div className="lp-sub">
+            {sub}
+            {item.note && ` (${item.note})`}
+          </div>
+        )}
         {m && m.total > 0 && (
           <div className="lp-mastery" title="Karteikarten und Quizfragen dieses Kapitels, die du schon gewusst hast">
             <span className="lp-bar">
@@ -117,7 +137,7 @@ export function PlanRow({ item, plan, progress, showDate }: { item: PlanItem; pl
         {auto && <div className="lp-sub">{done ? 'Gemacht' : 'Hakt sich ab, sobald du eine Simulation gemacht hast'}</div>}
       </div>
       <Link className="btn small ghost lp-open" to={link}>
-        {item.kind === 'chapter' ? 'Öffnen' : item.kind === 'practice' ? 'Üben' : item.kind === 'exam' ? 'Starten' : 'Heute lernen'}
+        {item.kind === 'chapter' || (item.kind === 'repeat' && item.ch) ? 'Öffnen' : item.kind === 'practice' ? 'Üben' : item.kind === 'exam' ? 'Starten' : item.kind === 'repeat' ? 'Quiz' : 'Heute lernen'}
       </Link>
     </li>
   );

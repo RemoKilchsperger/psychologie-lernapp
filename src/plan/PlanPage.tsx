@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useProgress, type Progress } from '../lib/progress';
 import { decks } from '../learn/decks';
 import { today } from '../learn/srs';
-import { addDay, chapterEstimate, chapterReadKey, dayCapacity, daysBetween, DEFAULT_TEMPLATE, generatePlan, isCurrentPlan, itemDone, KNOWN_EXAMS, plannedMinutes, WEEKDAYS, type PlanModule, type StudyPlan } from './model';
+import { REP_MIN, addDay, chapterEstimate, chapterReadKey, dayCapacity, daysBetween, DEFAULT_TEMPLATE, generatePlan, isCurrentPlan, itemDone, KNOWN_EXAMS, plannedMinutes, WEEKDAYS, type PlanModule, type StudyPlan } from './model';
 import { fmtMin, STUDY_WPM } from '../learn/effort';
 import { fmtHours, HOUR_OPTIONS, PlanCalendar } from './PlanCalendar';
 import { deckById, dueItems, fmtDay, PlanRow } from './PlanParts';
@@ -69,7 +69,8 @@ function Generator({ progress, old, onDone, onCancel }: { progress: Progress; ol
       d.chapters
         .filter((c) => includeRead || !progress.read[chapterReadKey(d, c.id)])
         .reduce((x, c) => x + chapterEstimate(d, c.id).total, 0) +
-      Math.min(150, d.exam.minutes) + 75,
+      Math.min(150, d.exam.minutes) + 75 +
+      2 * REP_MIN * d.chapters.filter((c) => includeRead || !progress.read[chapterReadKey(d, c.id)]).length,
     0,
   );
   const canCreate = chosen.length > 0 && !missing.length && !past.length && available > 0;
@@ -117,8 +118,9 @@ function Generator({ progress, old, onDone, onCancel }: { progress: Progress; ol
     <div className="lp-card lp-gen">
       <p className="muted">
         Trag im Kalender ein, an welchen Tagen du wie viel Zeit hast. Der Plan schätzt den Aufwand jedes Kapitels aus dem Stoff (Textmenge,
-        Grafiken, Karteikarten, Quizfragen) und füllt deine Lerntage bis zur jeweiligen Prüfung. Vor jeder Prüfung sind eine Wiederholung und
-        eine Prüfungssimulation eingeplant. Abgehakt wird wie im Modul mit «Als gelernt markieren» – Plan und Module zeigen immer denselben Stand.
+        Grafiken, Karteikarten, Quizfragen) und füllt deine Lerntage voll aus – höchstens zwei Module pro Tag, gut durchmischt, mit kurzen
+        Repetitionen. So bist du möglichst früh durch, und die restliche Zeit bis zur Prüfung dient der Repetition. Vor jeder Prüfung sind
+        eine Wiederholung und eine Prüfungssimulation eingeplant. Abgehakt wird wie im Modul mit «Als gelernt markieren» – Plan und Module zeigen immer denselben Stand.
         {old && ' Ein neuer Plan ersetzt den bisherigen; deine abgehakten Kapitel bleiben abgehakt.'}
       </p>
 
@@ -160,10 +162,11 @@ function Generator({ progress, old, onDone, onCancel }: { progress: Progress; ol
       <details className="lp-howto">
         <summary>Wie wird der Aufwand geschätzt?</summary>
         <p className="small muted">
-          Lesen & Verstehen: Textmenge des Kapitels mit ca. {STUDY_WPM} Wörtern pro Minute (dichter Fachtext, mit Mitdenken), plus 4 min pro
-          interaktive Grafik, 1½ min pro Abbildung, 2 min pro Studie, 3 min pro Formel, 4–6 min pro Rechenbeispiel bzw. Fallübung. Üben: ½ min pro
-          Karteikarte und ¾ min pro Quizfrage im ersten Durchgang. Prüfungssimulation: Dauer der Prüfung + 15 min Auswertung, Wiederholung 1 h.
-          Grosse Kapitel werden nach Abschnitten auf mehrere Tage verteilt.
+          Lesen & Verstehen: Textmenge des Kapitels mit ca. {STUDY_WPM} Wörtern pro Minute (dichter Fachtext, mit Mitdenken), plus 5 min pro
+          interaktive Grafik, 2 min pro Abbildung, 3 min pro Studie, 4 min pro Formel, 5–8 min pro Rechenbeispiel bzw. Fallübung. Üben: 0.6 min
+          pro Karteikarte und 1 min pro Quizfrage im ersten Durchgang. Prüfungssimulation: Dauer der Prüfung + 15 min Auswertung, Wiederholung 1 h.
+          Grosse Kapitel werden nach Abschnitten auf mehrere Tage verteilt. Nach jedem Kapitel kommen zwei Kurz-Repetitionen (je {REP_MIN} min, nach 2
+          und 6 Tagen); höchstens zwei Module pro Tag. Freie Zeit wird mit Repetition gefüllt.
         </p>
       </details>
 

@@ -15,7 +15,7 @@ export default function PlanHint({ path }: { path: string }) {
   const open = plan.items.filter((i) => i.deck === deck.id && !itemDone(i, plan, deck, progress));
   const mine = plan.items.filter((i) => i.deck === deck.id);
   if (!mine.length) return null;
-  const next = open[0];
+  const next = open.find((i) => i.kind !== 'repeat') ?? open[0];
   const behind = open.filter((i) => i.date < t).length;
 
   return (
