@@ -25,6 +25,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Dateien der bisher veröffentlichten Version mitliefern, damit noch offene
+      # ältere App-Fenster ihre Code-Dateien weiterhin finden (sonst 404 nach Deploy).
+      - name: Assets der vorherigen Version behalten
+        continue-on-error: true
+        run: |
+          BASE="https://remokilchsperger.github.io/psychologie-lernapp"
+          curl -fsSL "$BASE/sw.js" -o /tmp/old-sw.js || exit 0
+          grep -oE '"assets/[^"]+"' /tmp/old-sw.js | tr -d '"' | sort -u | while read -r f; do
+            [ -e "dist/$f" ] || curl -fsSL "$BASE/$f" -o "dist/$f" || true
+          done
+          echo "Behaltene alte Dateien: $(ls dist/assets | wc -l) total in dist/assets"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
