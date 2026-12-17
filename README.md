@@ -91,6 +91,23 @@ src/learn/
 Jedes Modul hat eine `features/<fach>/deck.ts`, die Inhalte und Prüfungsformat an die Bausteine übergibt.
 Neues Modul: `deck.ts` anlegen und in `src/learn/decks.ts` eintragen.
 
+## Lernplan
+
+`#/lernplan` (Kachel auf der Startseite): Module wählen, Prüfungsdaten und Lerntage eintragen, «Plan erstellen».
+Die noch nicht abgehakten Kapitel werden nach Umfang (Anzahl Karten + Quizfragen) auf die Lerntage bis zur jeweiligen
+Prüfung verteilt; die letzten Lerntage sind für Wiederholung und eine Prüfungssimulation reserviert, und volle Tage werden
+modulübergreifend ausgeglichen. Abhaken im Plan setzt denselben Schlüssel wie «Als gelernt markieren» im Modul (und umgekehrt),
+die Simulation hakt sich selbst ab. Überfälliges erscheint unter «Nachholen»; «Neuen Plan erstellen» verteilt alles Offene neu.
+Der Plan liegt im Fortschritt (`progress.plan`) und wird mit Dropbox synchronisiert (neuerer Plan gewinnt).
+
+```
+src/plan/
+  model.ts       Planerstellung, bekannte Prüfungsdaten, Erledigt-Status
+  PlanPage.tsx   Erstellen, Tagesansicht, Stand pro Modul
+  PlanCard.tsx   «Lernplan heute» auf der Startseite
+  PlanHint.tsx   Hinweis oben in jedem Modul (nächstes Kapitel laut Plan)
+```
+
 ## Vorlesen
 
 Jedes Kapitel der Lernumgebungen kann vorgelesen werden (Knopf «Kapitel vorlesen» oben im Kapitel,

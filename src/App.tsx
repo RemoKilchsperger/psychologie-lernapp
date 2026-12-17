@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import SubjectPage from './pages/SubjectPage';
 
 const TodayPage = lazyWithReload(() => import('./learn/TodayPage'));
+const PlanPage = lazyWithReload(() => import('./plan/PlanPage'));
 
 export default function App() {
   return (
@@ -22,6 +23,14 @@ export default function App() {
             element={
               <Suspense fallback={<p className="muted">Lade …</p>}>
                 <TodayPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/lernplan"
+            element={
+              <Suspense fallback={<p className="muted">Lade …</p>}>
+                <PlanPage />
               </Suspense>
             }
           />
