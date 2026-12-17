@@ -49,6 +49,16 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
     const list = [...byAt.values()].sort((x, y) => x.at.localeCompare(y.at)).slice(-20);
     if (list.length) out.exams[deck] = list;
   }
+
+  // Lernplan: der zuletzt geänderte gilt (auch das Löschen)
+  const pa = a.t.plan ?? 0;
+  const pb = b.t.plan ?? 0;
+  const plan = pb > pa ? b.plan : a.plan ?? (pa === pb ? b.plan : undefined);
+  const pt = Math.max(pa, pb);
+  if (pt >= resetAt && pt > 0) {
+    out.t.plan = pt;
+    if (plan) out.plan = plan;
+  }
   return out;
 }
 

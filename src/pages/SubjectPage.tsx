@@ -13,6 +13,7 @@ const PersoenlichkeitApp = lazyWithReload(() => import('../features/persoenlichk
 const KognitivApp = lazyWithReload(() => import('../features/kognitiv/KognitivApp'));
 const QuantApp = lazyWithReload(() => import('../features/quant/QuantApp'));
 const MethodenApp = lazyWithReload(() => import('../features/methoden/MethodenApp'));
+const PlanHint = lazyWithReload(() => import('../plan/PlanHint'));
 
 type Tab = 'theorie' | 'studien' | 'quiz';
 
@@ -44,6 +45,9 @@ export default function SubjectPage() {
           <Link to="/">Übersicht</Link> / <span>{semester.title}</span>
         </nav>
         <h1>{subject.title}</h1>
+        <Suspense fallback={null}>
+          <PlanHint path={`/${key}`} />
+        </Suspense>
         <Suspense fallback={<p className="muted">Lädt …</p>}>
           <App progressKey={key} />
         </Suspense>

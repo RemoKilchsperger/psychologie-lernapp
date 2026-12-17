@@ -6,6 +6,7 @@ import { Suspense, type CSSProperties } from 'react';
 import SyncPanel from '../sync/SyncPanel';
 
 const TodayCard = lazyWithReload(() => import('../learn/TodayCard'));
+const PlanCard = lazyWithReload(() => import('../plan/PlanCard'));
 
 export default function Home() {
   const { progress, reset } = useProgress();
@@ -19,6 +20,10 @@ export default function Home() {
 
       <Suspense fallback={<div className="lr-today-card placeholder" />}>
         <TodayCard />
+      </Suspense>
+
+      <Suspense fallback={<div className="lr-today-card placeholder" />}>
+        <PlanCard />
       </Suspense>
 
       {semesters.map((sem) => (

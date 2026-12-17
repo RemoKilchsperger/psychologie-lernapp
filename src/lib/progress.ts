@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { nextEntry, type SrsEntry } from '../learn/srs';
+import type { StudyPlan } from '../plan/model';
 
 /** Ergebnis einer Prüfungssimulation */
 export interface ExamResult {
@@ -31,6 +32,8 @@ export interface Progress {
   t: Record<string, number>;
   /** Zeitpunkt des letzten «Fortschritt zurücksetzen» (ms); ältere Einträge gelten als gelöscht */
   resetAt?: number;
+  /** aktueller Lernplan (Zeitstempel in t.plan); abgehakte Kapitel stehen in `read` */
+  plan?: StudyPlan;
 }
 
 export const empty = (): Progress => ({ read: {}, quizBest: {}, flags: {}, srs: {}, exams: {}, t: {} });
@@ -123,9 +126,30 @@ export function useProgress() {
     save(p);
   }, []);
 
+  /** Kapitel als gelernt markieren bzw. die Markierung entfernen (gleicher Schlüssel wie im Modul) */
+  const setRead = useCallback((key: string, value: boolean) => {
+    const p = load();
+    if (!!p.read[key] === value) return;
+    p.read[key] = value;
+    p.t[`read:${key}`] = Date.now();
+    save(p);
+  }, []);
+
+  /** Lernplan speichern, ändern oder löschen (null) */
+  const setPlan = useCallback((plan: StudyPlan | null | ((prev: StudyPlan) => StudyPlan)) => {
+    const p = load();
+    if (typeof plan === 'function') {
+      if (!p.plan) return;
+      p.plan = plan(p.plan);
+    } else if (plan) p.plan = plan;
+    else delete p.plan;
+    p.t.plan = Date.now();
+    save(p);
+  }, []);
+
   const reset = useCallback(() => save({ ...empty(), resetAt: Date.now() }), []);
 
-  return { progress, toggleRead, recordQuiz, setFlag, review, reviewMany, recordExam, reset };
+  return { progress, toggleRead, setRead, recordQuiz, setFlag, review, reviewMany, recordExam, setPlan, reset };
 }
 
 /**

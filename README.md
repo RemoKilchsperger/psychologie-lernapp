@@ -91,6 +91,32 @@ src/learn/
 Jedes Modul hat eine `features/<fach>/deck.ts`, die Inhalte und Prüfungsformat an die Bausteine übergibt.
 Neues Modul: `deck.ts` anlegen und in `src/learn/decks.ts` eintragen.
 
+## Lernplan
+
+`#/lernplan` (Kachel auf der Startseite): Module und Prüfungsdaten wählen, im Kalender eintragen, an welchen Tagen
+wie viel Zeit da ist (Wochenvorlage + einzelne Tage), «Plan erstellen».
+
+- **Aufwand** pro Kapitel wird aus dem Stoff geschätzt (`src/learn/effort.ts`, im Deck als `effort`): Textmenge mit
+  45 Wörtern/min plus Zuschläge für Grafiken, Abbildungen, Studien, Formeln, Übungen; Üben = 0.6 min pro Karte + 1 min pro Quizfrage.
+- **Verteilung** (`src/plan/model.ts`): grosse Kapitel werden nach Abschnitten in Blöcke (30–90 min, je nach typischer
+  Tageszeit) zerlegt, danach folgt «Üben». Höchstens zwei Module pro Tag, gewählt nach nötigem Tempo (Stoff pro
+  verbleibendem Lerntag) und danach, wie lange ein Modul nicht dran war (durchmischen); wird es knapp, frühere Prüfung zuerst.
+  Jeder Tag wird voll genutzt: fällige Kurz-Repetitionen (10 min, 2 und 6 Tage nach einem Kapitel), neuer Stoff (Blöcke
+  werden bei Bedarf geteilt), Rest = Repetition. So ist der Stoff früh durch und die Zeit danach dient der Repetition.
+  Vor jeder Prüfung: Wiederholung (1 h) und Prüfungssimulation. Was nicht passt, steht unter «Passt nicht mehr vor die Prüfung».
+- **Synchron mit den Modulen:** Ist das Kapitel im Modul «gelernt», sind alle seine Plan-Einträge erledigt. Wer im Plan
+  den letzten offenen Teil eines Kapitels abhakt, markiert das Kapitel im Modul als gelernt. Die Simulation hakt sich selbst ab.
+- Der Plan liegt im Fortschritt (`progress.plan`) und wird mit Dropbox synchronisiert (neuerer Plan gewinnt).
+
+```
+src/plan/
+  model.ts         Planerstellung, bekannte Prüfungsdaten, Erledigt-Status
+  PlanPage.tsx     Erstellen (Kalender), Tagesansicht, Stand pro Modul
+  PlanCalendar.tsx Monatskalender mit Lernzeit pro Tag
+  PlanCard.tsx     «Lernplan heute» auf der Startseite
+  PlanHint.tsx     Hinweis oben in jedem Modul (nächstes Kapitel laut Plan)
+```
+
 ## Vorlesen
 
 Jedes Kapitel der Lernumgebungen kann vorgelesen werden (Knopf «Kapitel vorlesen» oben im Kapitel,

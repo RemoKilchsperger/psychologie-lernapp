@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { UnitEffort } from './effort';
 
 /**
  * Gemeinsames Datenmodell für Karteikarten, Quiz, Prüfungssimulation und «Heute lernen».
@@ -151,6 +152,8 @@ export interface Deck {
   examPresets?: ExamPreset[];
   /** offene Erklärfragen für «Aktives Erklären» */
   explain?: ExplainPrompt[];
+  /** geschätzter Lese-Aufwand pro Kapitel und Abschnitt (learn/effort.ts), für den Lernplan */
+  effort?: Record<string, UnitEffort[]>;
 }
 
 export const cardKey = (deck: Pick<Deck, 'id'>, term: string) => `${deck.id}:fc:${term}`;
