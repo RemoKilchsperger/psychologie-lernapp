@@ -63,9 +63,48 @@ a.lp-home:hover { border-color: var(--accent); }
   .lp-open { margin-left: 40px; }
 }
 .lp a.btn, .lp-home a.btn, a.lp-open { text-decoration: none; }
-.lp-mod strong { overflow-wrap: anywhere; }
+.lp-mod strong { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 560px) {
   .lp-modgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .lp-mod { padding: 10px; font-size: 0.85rem; }
   .lp-mod .small { font-size: 0.78rem; }
+}
+
+/* Kalender und Zeitbudget */
+.lp-template { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 14px; }
+.lp-template label { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; color: var(--muted); }
+.lp select { font: inherit; padding: 5px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+.lp-cal-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.lp-cal-title { font-weight: 600; margin-bottom: 6px; }
+.lp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.lp-cal-wd { font-size: 0.72rem; color: var(--muted); text-align: center; }
+.lp-day {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; min-height: 50px; padding: 4px 2px;
+  border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font: inherit; color: var(--text);
+  background: color-mix(in srgb, var(--accent) calc(var(--fill) * 40%), var(--surface));
+}
+.lp-day.out { opacity: 0.3; cursor: default; background: transparent; }
+.lp-day.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lp-day.exam { border-color: var(--bad); border-width: 2px; }
+.lp-day-nr { font-size: 0.85rem; font-weight: 600; }
+.lp-day-h { font-size: 0.7rem; color: var(--muted); }
+.lp-day.on .lp-day-h { color: var(--text); }
+.lp-day-pl { font-size: 0.62rem; color: var(--muted); line-height: 1.1; text-align: center; }
+.lp-day-dots { position: absolute; top: 3px; right: 3px; display: flex; gap: 2px; }
+.lp-day-dots span { width: 7px; height: 7px; border-radius: 50%; }
+.lp-daypick { position: sticky; bottom: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 10px; background: var(--surface); box-shadow: 0 4px 18px rgb(0 0 0 / 0.12); }
+.lp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.lp-chips button { font: inherit; font-size: 0.85rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.lp-chips button:hover { background: var(--accent); color: #fff; }
+.lp-budget { margin: 16px 0 0; }
+.lp-howto { margin-top: 10px; }
+.lp-howto summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+.lp-sub { font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+.lp-min { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.lp-load { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.lp-plain { padding-left: 18px; margin: 0; }
+.lp-plain li { margin: 2px 0; }
+@media (max-width: 640px) {
+  body.has-tabbar .lp-daypick { bottom: 76px; }
+  .lp-cal-wrap { grid-template-columns: 1fr; }
 }

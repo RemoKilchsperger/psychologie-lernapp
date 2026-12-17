@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useProgress } from '../lib/progress';
-import { dueItems, itemKey, PlanRow } from './PlanParts';
+import { dueItems, PlanRow } from './PlanParts';
+import { isCurrentPlan } from './model';
 import './plan.css';
 
 /** Kachel auf der Startseite: heutige Einträge des Lernplans zum direkten Abhaken */
 export default function PlanCard() {
   const { progress } = useProgress();
-  const plan = progress.plan;
+  const plan = isCurrentPlan(progress.plan) ? progress.plan : undefined;
 
   if (!plan)
     return (
@@ -31,7 +32,7 @@ export default function PlanCard() {
       {todayItems.length ? (
         <ul className="lp-list">
           {todayItems.map((i) => (
-            <PlanRow key={itemKey(i)} item={i} plan={plan} progress={progress} />
+            <PlanRow key={i.key} item={i} plan={plan} progress={progress} />
           ))}
         </ul>
       ) : (

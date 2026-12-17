@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useProgress } from '../lib/progress';
 import { today } from '../learn/srs';
-import { chapterLink, itemDone } from './model';
+import { chapterLink, isCurrentPlan, itemDone } from './model';
 import { deckById, fmtDay, itemTitle } from './PlanParts';
 import './plan.css';
 
 /** Hinweis oben in einem Modul: was der Lernplan hier als Nächstes vorsieht */
 export default function PlanHint({ path }: { path: string }) {
   const { progress } = useProgress();
-  const plan = progress.plan;
+  const plan = isCurrentPlan(progress.plan) ? progress.plan : undefined;
   const deck = Object.values(deckById).find((d) => d.path === path);
   if (!plan || !deck) return null;
   const t = today();

@@ -1,3 +1,4 @@
+import { chapterEffort } from '../../learn/effort';
 import { withOptionWhy, type Deck } from '../../learn/types';
 import { optionWhy } from './content/erklaerungen';
 import { explain } from './content/erklaeren';
@@ -13,6 +14,7 @@ export const deck: Deck = {
   path: '/semester-1/entwicklungspsychologie',
   accent: '#f59e0b',
   chapters: chapters.map((c) => ({ id: c.id, nr: c.nr, short: c.short, color: c.color })),
+  effort: chapterEffort(chapters),
   cards: glossary.map((g) => ({ ch: g.ch, term: g.term, text: g.text })),
   quiz: withOptionWhy([...quiz, ...stilQuiz], optionWhy),
   Rich,

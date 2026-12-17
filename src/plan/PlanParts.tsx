@@ -3,8 +3,9 @@ import type { CSSProperties } from 'react';
 import { useProgress, type Progress } from '../lib/progress';
 import { decks } from '../learn/decks';
 import type { Deck } from '../learn/types';
+import { fmtMin } from '../learn/effort';
 import { today } from '../learn/srs';
-import { chapterLink, chapterMastery, chapterReadKey, itemDone, itemKey, parseDay, tabLink, WEEKDAYS, type PlanItem, type StudyPlan } from './model';
+import { chapterItems, chapterLink, chapterMastery, chapterReadKey, itemDone, parseDay, tabLink, WEEKDAYS, type PlanItem, type StudyPlan } from './model';
 import './plan.css';
 
 export const deckById: Record<string, Deck> = Object.fromEntries(decks.map((d) => [d.id, d]));
@@ -20,28 +21,70 @@ export function fmtDay(s: string, relative = true) {
   return `${WEEKDAYS[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
 }
 
+export function chapterName(deck: Deck, ch: string) {
+  const c = deck.chapters.find((x) => x.id === ch);
+  return c ? `Kap. ${c.nr} · ${c.short}` : ch;
+}
+
 export function itemTitle(item: PlanItem, deck: Deck) {
-  if (item.kind === 'chapter') {
-    const ch = deck.chapters.find((c) => c.id === item.ch);
-    return ch ? `Kap. ${ch.nr} · ${ch.short}` : item.ch;
-  }
+  if (item.kind === 'chapter' || item.kind === 'practice') return chapterName(deck, item.ch);
   if (item.kind === 'review') return 'Wiederholen: fällige Karten, Stolperfallen, schwache Kapitel';
   return 'Prüfungssimulation';
 }
 
-/** Eine Zeile im Plan: Abhaken, Titel, Stand, Link ins Modul */
+function itemSub(item: PlanItem, deck: Deck) {
+  if (item.kind === 'chapter') return `Lesen & verstehen${item.parts > 1 ? ` ${item.part}/${item.parts}` : ''}${item.label ? `: ${item.label}` : ''}`;
+  if (item.kind === 'practice') {
+    const cards = deck.cards.filter((c) => c.ch === item.ch).length;
+    const qs = deck.quiz.filter((q) => q.ch === item.ch).length;
+    return `Üben${item.parts > 1 ? ` ${item.part}/${item.parts}` : ''}: ${cards} Karteikarten, ${qs} Quizfragen`;
+  }
+  return null;
+}
+
+/** Eine Zeile im Plan: Abhaken, Titel, Zeit, Stand, Link ins Modul */
 export function PlanRow({ item, plan, progress, showDate }: { item: PlanItem; plan: StudyPlan; progress: Progress; showDate?: boolean }) {
   const { setRead, setPlan } = useProgress();
   const deck = deckById[item.deck];
   if (!deck) return null;
   const done = itemDone(item, plan, deck, progress);
   const auto = item.kind === 'exam';
+
   const toggle = () => {
-    if (item.kind === 'chapter') setRead(chapterReadKey(deck, item.ch), !done);
-    else if (item.kind === 'review') setPlan((p) => ({ ...p, done: { ...p.done, [item.id]: !done } }));
+    if (item.kind === 'review') {
+      setPlan((p) => ({ ...p, done: { ...p.done, [item.key]: !done } }));
+      return;
+    }
+    if (item.kind !== 'chapter' && item.kind !== 'practice') return;
+    const siblings = chapterItems(plan, item.deck, item.ch);
+    const readKey = chapterReadKey(deck, item.ch);
+    if (done) {
+      // rückgängig: nur dieser Teil wird offen, die anderen bleiben abgehakt
+      const wasRead = !!progress.read[readKey];
+      setPlan((p) => {
+        const d = { ...p.done, [item.key]: false };
+        if (wasRead) for (const s of siblings) if (s.key !== item.key) d[s.key] = true;
+        return { ...p, done: d };
+      });
+      if (wasRead) setRead(readKey, false);
+    } else {
+      // letzter offener Teil → Kapitel im Modul als gelernt markieren; die Einzelhäkchen braucht es dann nicht mehr,
+      // damit «nicht gelernt» im Modul den ganzen Kapitel-Eintrag im Plan wieder öffnet
+      const complete = siblings.every((s) => s.key === item.key || plan.done[s.key]);
+      setPlan((p) => {
+        const d = { ...p.done, [item.key]: true };
+        if (complete) for (const s of siblings) delete d[s.key];
+        return { ...p, done: d };
+      });
+      if (complete) setRead(readKey, true);
+    }
   };
-  const m = item.kind === 'chapter' ? chapterMastery(deck, item.ch, progress) : null;
-  const link = item.kind === 'chapter' ? chapterLink(deck, item.ch) : item.kind === 'exam' ? tabLink(deck, 'pruefung') : '/heute';
+
+  const showMastery = item.kind === 'practice' || (item.kind === 'chapter' && !chapterItems(plan, item.deck, item.ch).some((s) => s.kind === 'practice'));
+  const m = showMastery && (item.kind === 'chapter' || item.kind === 'practice') ? chapterMastery(deck, item.ch, progress) : null;
+  const link =
+    item.kind === 'chapter' ? chapterLink(deck, item.ch) : item.kind === 'practice' ? tabLink(deck, 'karten') : item.kind === 'exam' ? tabLink(deck, 'pruefung') : '/heute';
+  const sub = itemSub(item, deck);
 
   return (
     <li className={'lp-row' + (done ? ' done' : '')} style={{ '--deck': deck.accent } as CSSProperties}>
@@ -59,20 +102,22 @@ export function PlanRow({ item, plan, progress, showDate }: { item: PlanItem; pl
         <div className="lp-row-title">
           {showDate && <span className="lp-date">{fmtDay(item.date)}</span>}
           <span className="lp-deck">{deck.title}</span>
-          <span>{itemTitle(item, deck)}</span>
+          <span className="lp-name">{itemTitle(item, deck)}</span>
+          <span className="lp-min">≈ {fmtMin(item.min)}</span>
         </div>
+        {sub && <div className="lp-sub">{sub}</div>}
         {m && m.total > 0 && (
           <div className="lp-mastery" title="Karteikarten und Quizfragen dieses Kapitels, die du schon gewusst hast">
             <span className="lp-bar">
               <span style={{ width: `${(100 * m.known) / m.total}%` }} />
             </span>
-            {m.known}/{m.total} Karten & Fragen gewusst
+            {m.known}/{m.total} gewusst
           </div>
         )}
-        {auto && <div className="lp-mastery">{done ? 'Gemacht' : 'Hakt sich ab, sobald du eine Simulation gemacht hast'}</div>}
+        {auto && <div className="lp-sub">{done ? 'Gemacht' : 'Hakt sich ab, sobald du eine Simulation gemacht hast'}</div>}
       </div>
       <Link className="btn small ghost lp-open" to={link}>
-        {item.kind === 'chapter' ? 'Öffnen' : item.kind === 'exam' ? 'Starten' : 'Heute lernen'}
+        {item.kind === 'chapter' ? 'Öffnen' : item.kind === 'practice' ? 'Üben' : item.kind === 'exam' ? 'Starten' : 'Heute lernen'}
       </Link>
     </li>
   );
@@ -87,5 +132,3 @@ export function dueItems(plan: StudyPlan, p: Progress) {
     todayItems: plan.items.filter((i) => i.date === t),
   };
 }
-
-export { itemKey };
