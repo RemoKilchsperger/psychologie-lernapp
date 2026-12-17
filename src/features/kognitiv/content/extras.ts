@@ -91,9 +91,17 @@ export const keyNumbers: KeyNumber[] = [
   { ch: 'gedaechtnis', value: '11 / 7 / 13 %', text: 'Glenberg et al. (1977): freies Erinnern nach 2 / 6 / 18 s Wiederholen', src: 'F. 19' },
   { ch: 'gedaechtnis', value: '75 % vs. 57 %', text: 'Kapur et al. (1994): tief vs. flach bei gleicher Betrachtungszeit', src: 'LB S. 121' },
   { ch: 'gedaechtnis', value: '10 / 14 / 29 %', text: 'Craik & Tulving (1975): Aussehen / Klang / Bedeutung bei 1 Darbietung (Bedeutung 2×: ≈ 68 %)', src: 'F. 27' },
-  { ch: 'gedaechtnis', value: '≈ 4 Items · 900 ms', text: 'Luck & Vogel (1997): KZG-Grenze bei der Change Detection; 900 ms Pause = sicher nicht mehr sensorisch', src: 'Zus. Levin' },
-  { ch: 'gedaechtnis', value: '1,5–2 s', text: 'Spanne der phonologischen Schleife: was in dieser Zeit artikuliert werden kann', src: 'Zus. Levin' },
-  { ch: 'gedaechtnis', value: '≈ 3 %', text: 'Baddeley & Hitch: Fehlerrate der Denkaufgabe, egal ob 1 oder 8 Ziffern behalten', src: 'Zus. Levin' },
+  { ch: 'gedaechtnis', value: '13,5 / 8,6 · 11,4 / 8,4', text: 'Godden & Baddeley (1975): Wörter Land→Land / Land→Wasser · Wasser→Wasser / Wasser→Land (gekreuztes Muster)', src: 'F. 29' },
+  { ch: 'gedaechtnis', value: '0,32 / 0,27 vs. 0,17', text: 'Eich & Metcalfe (1989): gleiche Stimmung (glücklich / traurig) vs. Stimmungswechsel', src: 'F. 30' },
+  { ch: 'gedaechtnis', value: '2,1 → 2,9 s · 2–4 %', text: 'Baddeley & Hitch (1974): Lösungszeit steigt leicht, Fehler ohne Trend – bei 1 bis 8 behaltenen Zahlen', src: 'F. 33' },
+  { ch: 'gedaechtnis', value: '1,5–2 s', text: 'Kapazität der phonologischen Schleife: gesprochenes Material, das man wiederholen kann', src: 'F. 36; LB S. 122' },
+  { ch: 'gedaechtnis', value: '4,5 vs. 2,6 von 5', text: 'Wortlängeneffekt: einsilbige vs. fünfsilbige Wörter (Baddeley, Thomson & Buchanan, 1975)', src: 'F. 36; LB S. 122' },
+  { ch: 'gedaechtnis', value: '≈ 4 Objekte · 900 ms', text: 'Luck & Vogel (1997): Limit des visuellen AG (Objekte, nicht Merkmale); 100 ms Display, 900 ms Pause', src: 'F. 37' },
+  { ch: 'gedaechtnis', value: '59 % vs. 37 %', text: 'Popcorn-Studie (2013): Wahl der beworbenen Option, Kontrolle (Zuckerwürfel) vs. Kauen', src: 'F. 39' },
+  { ch: 'gedaechtnis', value: '35–40 % → 25 %', text: 'Ebbinghaus-Vergessenskurve: Ersparnis nach wenigen Stunden → nach 31 Tagen', src: 'F. 40' },
+  { ch: 'gedaechtnis', value: '≈ 5,5 vs. 0,5–1,5', text: 'Jenkins & Dallenbach (1924): Silben nach 8 Std. Schlaf vs. Wachsein', src: 'F. 44' },
+  { ch: 'gedaechtnis', value: '≈ 90 → 30 % · Berufe ≈ 68 %', text: 'Wickens et al. (1976): Abfall über Durchgänge 1–3; Erholung im Wechseldurchgang (Obst-Kontrolle ≈ 28 %)', src: 'F. 46' },
+  { ch: 'gedaechtnis', value: '62 / 45 / 73 %', text: 'Bradshaw & Anderson (1982), nach 1 Woche: Einzelfakt / unverbunden / begründend (sofort 92 / 80 / 94 %)', src: 'F. 47–48' },
   { ch: 'gedaechtnis', value: '≈ 20 %', text: 'Loftus, Miller & Burns (1978): richtige Dia-Wahl nach irreführender Frage', src: 'Zus. Levin' },
   { ch: 'gedaechtnis', value: '≈ ¼', text: 'Loftus & Pickrell (1995): «erinnern» die erfundene Episode (im Einkaufszentrum verloren)', src: 'Zus. Levin' },
   { ch: 'gedaechtnis', value: '21 von 30', text: 'Shaw & Porter (2015): halten eine eingepflanzte Straftat für wahr', src: 'Zus. Levin' },
@@ -496,15 +504,15 @@ export const pitfalls: Pitfall[] = [
   {
     ch: 'gedaechtnis',
     topic: 'Proaktiv vs. retroaktiv',
-    a: { label: 'Proaktiv (vorwärts)', text: '**Altes** stört **Neues** – Wickens: Früchte 1–4 stören, Wechsel zu Berufen befreit. (Zus. Levin)' },
-    b: { label: 'Retroaktiv (rückwärts)', text: '**Neues** stört **Altes** – Jenkins & Dallenbach: wach < Schlaf; Loftus: nachträgliche Falschinfo. (Zus. Levin)' },
-    tipp: 'Frage dich: Was wird abgerufen? Wird das Alte abgerufen und stört das Neue → retroaktiv.',
+    a: { label: 'Proaktiv (vorwärts)', text: '**Altes** stört **Neues** – Wickens et al.: Obst in Durchgang 1–4 stört, Kategorienwechsel befreit. Im Design wird die **zweite Liste (A-C)** getestet. (F. 42–46)' },
+    b: { label: 'Retroaktiv (rückwärts)', text: '**Neues** stört **Altes** – Jenkins & Dallenbach: wach < Schlaf; Loftus: nachträgliche Falschinfo. Im Design wird die **erste Liste (A-B)** getestet. (F. 42–44)' },
+    tipp: 'Benannt nach der Richtung der Störung. Frage dich: Was wird abgerufen? Wird das Alte abgerufen und stört das Neue → retroaktiv.',
   },
   {
     ch: 'gedaechtnis',
     topic: 'Enkodierungsspezifität vs. zustandsabhängig',
-    a: { label: 'Enkodierungsspezifität', text: '**äusserer** Kontext (Land / unter Wasser; Godden & Baddeley). (Zus. Levin)' },
-    b: { label: 'Zustandsabhängig', text: '**innerer** Zustand (Stimmung; Eich & Metcalfe). (Zus. Levin)' },
+    a: { label: 'Enkodierungsspezifität', text: '**äusserer** Kontext (Land / unter Wasser; Godden & Baddeley). (F. 29)' },
+    b: { label: 'Zustandsabhängig', text: '**innerer** Zustand (Stimmung; Eich & Metcalfe). (F. 30)' },
     tipp: 'Beide: Passung von Lern- und Abrufsituation hilft.',
   },
   {
@@ -513,6 +521,41 @@ export const pitfalls: Pitfall[] = [
     a: { label: 'KZG (Atkinson & Shiffrin)', text: '**ein** Speicher, Information nur **halten**.' },
     b: { label: 'Arbeitsgedächtnis (Baddeley & Hitch)', text: '**drei** Komponenten, Information **halten und bearbeiten**. (Zus. Levin)' },
     tipp: 'Telefonnummer behalten = KZG; Telefonnummer rückwärts aufsagen = Arbeitsgedächtnis.',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Zustandsabhängig vs. Stimmungskongruenz',
+    a: { label: 'Zustandsabhängiges Lernen', text: 'Passung **Lernstimmung ↔ Abrufstimmung** (Eich & Metcalfe). (F. 30; LB S. 153)' },
+    b: { label: 'Stimmungskongruenz', text: 'Passung **Inhalt ↔ aktuelle Stimmung**: Fröhliches wird fröhlich besser erinnert, egal wie gelernt. (LB S. 153)' },
+    tipp: 'Kommt es auf die Stimmung beim Lernen an? Ja → zustandsabhängig. Nein, nur auf den Inhalt → Stimmungskongruenz.',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Godden & Baddeley: Was zeigt das Muster?',
+    a: { label: 'Richtig', text: '**Interaktion:** Am besten, wo auch gelernt wurde – die **Passung** zählt. (F. 29)' },
+    b: { label: 'Falsch', text: '«Unter Wasser lernt man schlechter» – ein **Haupteffekt des Ortes** liegt nicht vor.' },
+    tipp: 'Gekreuztes Muster = Interaktion von Lern- und Abrufort.',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Baddeley & Hitch: Welcher Effekt?',
+    a: { label: 'Richtig', text: 'Volles KZG macht das Denken **etwas langsamer**, aber **nicht fehlerhafter**. (F. 33)' },
+    b: { label: 'Falsch', text: '«Gar kein Effekt» oder «Denken bricht zusammen».' },
+    tipp: 'Kein Zusammenbruch → kein einheitlicher Speicher → Arbeitsgedächtnis.',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Kapazitäten nicht vermischen',
+    a: { label: 'Phonologische Schleife', text: '≈ **1,5–2 s Sprechdauer** (Wortlängeneffekt). (F. 36)' },
+    b: { label: 'Visuelles AG / KZG-Spanne', text: '≈ **4 Objekte**, nicht Merkmale (Luck & Vogel, F. 37) · klassische KZG-Spanne ≈ **7**.' },
+    tipp: 'Zeit (Schleife) – Objekte (Notizblock) – Chunks (KZG).',
+  },
+  {
+    ch: 'gedaechtnis',
+    topic: 'Mehr Fakten = mehr Interferenz?',
+    a: { label: 'Unverbundene Fakten', text: '**Interferieren** (B: 45 % nach 1 Woche). (F. 47–48)' },
+    b: { label: 'Begründende Fakten', text: 'Wirken **redundant** und **helfen** (C: 73 %) – der Zielfakt lässt sich erschliessen. (F. 47–48)' },
+    tipp: 'Lerntipp: Stoff vernetzen und begründen statt isolierte Fakten sammeln.',
   },
 ];
 
@@ -890,6 +933,51 @@ export const controlQuestions: ControlQuestion[] = [
     answer: [
       'Beide schliessen aus einem **linearen Anstieg der RT** auf einen geistigen Prozess: pro Ziffer ein Vergleich (38 ms) bzw. pro Grad Drehung ein Stück Rotation.',
       'Beide nutzen die **Reaktionszeit als Fenster** zu geistigen Prozessen (Tradition seit Donders).',
+    ],
+  },
+  /* ── Kontrollfragen der Zusammenfassung «Gedächtnis Teil 2» ── */
+  {
+    ch: ['gedaechtnis'],
+    q: 'Erklären Sie das gekreuzte Ergebnismuster bei Godden & Baddeley (1975). Welches Prinzip belegt es, und wie überträgt Eich & Metcalfe (1989) es auf innere Zustände?',
+    answer: [
+      'Wer an Land lernte, erinnerte an Land mehr (13,5 vs. 8,6), wer unter Wasser lernte, unter Wasser (11,4 vs. 8,4) → **Interaktion**: Entscheidend ist die **Passung** von Lern- und Abrufkontext, nicht der Ort. (F. 29)',
+      'Prinzip: **Enkodierspezifität** – der Lernkontext wird mitgespeichert und dient als Abrufhinweis. (LB S. 152)',
+      'Eich & Metcalfe: gleiches gekreuztes Muster für die **Stimmung** (glücklich/traurig) → **zustandsabhängiges Lernen**. (F. 30)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Warum widerlegen die Ergebnisse der Mehrfachtätigkeitsaufgabe die Annahme eines einheitlichen KZG? Nennen Sie UV, AV und Befund.',
+    answer: [
+      '**UV:** Anzahl zu behaltender Zahlen (1–8); **AV:** Lösungszeit und Fehler bei der gleichzeitigen Satzverifikation. (F. 32)',
+      '**Befund:** Lösungszeit steigt nur leicht (≈ 2,1 → 2,9 s), Fehler bleiben ohne Trend (≈ 2–4 %). (F. 33)',
+      'Ein einziger Speicher mit ca. 7 Plätzen müsste bei 7–8 Zahlen das Denken **blockieren** → es gibt **mehrere Komponenten** mit getrennten Ressourcen (Arbeitsgedächtnis). (LB S. 121–122)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Beschreiben Sie die drei Komponenten des Arbeitsgedächtnisses und ordnen Sie zu: Wortlängeneffekt, Change Detection (4 Items), Stroop-Aufgabe.',
+    answer: [
+      '**Phonologische Schleife:** sprachliche Information, Speicher + innere Stimme, ≈ 1,5–2 s → **Wortlängeneffekt**. (F. 36)',
+      '**Visuell-räumlicher Notizblock:** visuelle/räumliche Information, ≈ 4 Objekte → **Change Detection** (Luck & Vogel). (F. 37)',
+      '**Zentrale Exekutive:** steuert die Hilfssysteme; Inhibition, Shifting, Updating → **Stroop** (Inhibition). (F. 35)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Skizzieren Sie das Paarassoziations-Design für proaktive und für retroaktive Interferenz. Welche Liste wird jeweils getestet?',
+    answer: [
+      '**Proaktiv:** Experimental A-B → A-C, Kontrolle nur A-C; getestet wird **A-C** (die zweite Liste).',
+      '**Retroaktiv:** Experimental A-B → A-C, Kontrolle nur A-B; getestet wird **A-B** (die erste Liste).',
+      'Die Gruppen unterscheiden sich nur in der jeweils anderen Lernphase; Experimentalgruppen schneiden schlechter ab. (F. 43; LB S. 142)',
+    ],
+  },
+  {
+    ch: ['gedaechtnis'],
+    q: 'Was zeigen Jenkins & Dallenbach (1924) und Bradshaw & Anderson (1982) jeweils über die Grenzen von Zerfall bzw. Interferenz?',
+    answer: [
+      '**Jenkins & Dallenbach:** Gleiche Zeit, aber nach Schlaf weniger Vergessen als nach Wachsein → Zeit allein (**Zerfall**) erklärt das Vergessen nicht; Eindrücke im Wachzustand interferieren (retroaktiv). Einschränkung: auch Tageszeit zählt; beide Mechanismen tragen bei. (F. 44; LB S. 144–145)',
+      '**Bradshaw & Anderson:** Zusätzliche Fakten stören nur, wenn sie **unverbunden** sind; **begründende** Fakten helfen (Redundanz) → schränkt die **Interferenztheorie** ein. (F. 47–48)',
     ],
   },
   /* ── Leitfragen zum Gedächtnis aus Levins Zusammenfassung (nur, was oben noch fehlte) ── */

@@ -45,6 +45,16 @@ import chaseSimon from './img/chase-simon.png';
 import seriellePosition from './img/serielle-position.png';
 import ebbinghaus from './img/ebbinghaus.png';
 import craikTulving from './img/craik-tulving.png';
+import goddenBaddeley from './img/godden-baddeley.png';
+import eichMetcalfe from './img/eich-metcalfe.png';
+import baddeleyHitch from './img/baddeley-hitch.png';
+import arbeitsgedaechtnis from './img/arbeitsgedaechtnis.png';
+import luckVogel from './img/luck-vogel.png';
+import popcorn from './img/popcorn.png';
+import vergessenskurve from './img/vergessenskurve.png';
+import interferenzRichtung from './img/interferenz-richtung.png';
+import jenkinsDallenbach from './img/jenkins-dallenbach.png';
+import wickens from './img/wickens.png';
 
 export interface Figure {
   nr: number;
@@ -402,5 +412,75 @@ export const figures: Record<FigureKey, Figure> = {
     title: 'Craik & Tulving (1975): Verarbeitungstiefe',
     caption: 'Erinnerte Wörter je Verarbeitungsebene; schwarz = 1, weiss = 2 Darbietungen. Aussehen ≈ 10/17 %, Klang ≈ 14/30 %, Bedeutung ≈ 29/68 %.',
     source: 'Gedächtnis F. 27',
+  },
+  'godden-baddeley': {
+    nr: 47,
+    src: goddenBaddeley,
+    title: 'Godden & Baddeley (1975): Lernen an Land / unter Wasser',
+    caption: 'Ø reproduzierte Wörter nach Lern- und Reproduktionsort: Land→Land 13,5 vs. Land→Wasser 8,6; Wasser→Wasser 11,4 vs. Wasser→Land 8,4. Gekreuztes Muster = Interaktion: Die Passung zählt.',
+    source: 'Gedächtnis F. 29',
+  },
+  'eich-metcalfe': {
+    nr: 48,
+    src: eichMetcalfe,
+    title: 'Eich & Metcalfe (1989): zustandsabhängiges Lernen',
+    caption: 'Anteil reproduzierter Wörter nach Stimmung bei Enkodierung und Reproduktion (Achse «in %», Werte = Anteile): glücklich→glücklich 0,32, traurig→traurig 0,27, bei Wechsel je 0,17.',
+    source: 'Gedächtnis F. 30',
+  },
+  'baddeley-hitch': {
+    nr: 49,
+    src: baddeleyHitch,
+    title: 'Baddeley & Hitch (1974): Mehrfachtätigkeitsaufgabe',
+    caption: 'Lösungszeit (weiss, linke Achse) steigt mit der Zahl zu behaltender Zahlen nur leicht (≈ 2,1 → 2,9 s); Fehler (schwarz, rechte Achse) bleiben bei ≈ 2–4 % ohne Trend.',
+    source: 'Gedächtnis F. 33',
+  },
+  'arbeitsgedaechtnis': {
+    nr: 50,
+    src: arbeitsgedaechtnis,
+    title: 'Arbeitsgedächtnis: 3-Komponenten-Modell',
+    caption: 'Zentrale Exekutive steuert phonologische Schleife und visuell-räumlichen Notizblock. «LFXPVBG» behalten = Speichern; zusätzlich alphabetisch ordnen = Manipulation (zentrale Exekutive).',
+    source: 'Gedächtnis F. 34',
+  },
+  'luck-vogel': {
+    nr: 51,
+    src: luckVogel,
+    title: 'Luck & Vogel (1997): Change Detection',
+    caption: 'Oben: Quadrate 100 ms → 900 ms Pause → Testdisplay 2000 ms (gleich oder verschieden?). Unten: % korrekt nach Anzahl Quadrate – bis 3 fast perfekt, danach Abfall → oberes Limit ≈ 4 Items.',
+    source: 'Gedächtnis F. 37',
+  },
+  'popcorn': {
+    nr: 52,
+    src: popcorn,
+    title: 'Popcorn-Studie (Topolinski et al., 2013)',
+    caption: 'Wahrscheinlichkeit, die beworbene Option zu wählen: weiss = Kontrolle (Zuckerwürfel) meist > 0,5, schwarz = orale Interferenz (Popcorn/Kaugummi) < 0,5.',
+    source: 'Gedächtnis F. 39',
+  },
+  'vergessenskurve': {
+    nr: 53,
+    src: vergessenskurve,
+    title: 'Ebbinghaus (1885): Vergessenskurve',
+    caption: 'Ersparnis in % nach dem Behaltensintervall: Absturz in den ersten Stunden auf ≈ 35–40 %, danach sehr flach bis ≈ 25 % nach 31 Tagen.',
+    source: 'Gedächtnis F. 40',
+  },
+  'interferenz-richtung': {
+    nr: 54,
+    src: interferenzRichtung,
+    title: 'Proaktive und retroaktive Interferenz',
+    caption: 'Proaktiv: früher gelerntes A stört neues B. Retroaktiv: später gelerntes B stört altes A.',
+    source: 'Gedächtnis F. 42',
+  },
+  'jenkins-dallenbach': {
+    nr: 55,
+    src: jenkinsDallenbach,
+    title: 'Jenkins & Dallenbach (1924): Schlaf vs. Wachsein',
+    caption: 'Erinnerte Silben nach 1–8 Std.: nach Schlaf ab 2 Std. stabil (≈ 5,5), im Wachzustand weiter abfallend (≈ 0,5–1,5 nach 8 Std.) → retroaktive Interferenz.',
+    source: 'Gedächtnis F. 44',
+  },
+  'wickens': {
+    nr: 56,
+    src: wickens,
+    title: 'Wickens et al. (1976): Release from PI',
+    caption: '% korrekt über die Durchgänge: Abfall mit gleicher Kategorie (Obst), Erholung im Wechseldurchgang – am stärksten bei Berufen, kaum bei Gemüse.',
+    source: 'Gedächtnis F. 46',
   },
 };

@@ -318,4 +318,47 @@ export const explain: ExplainPrompt[] = [
     model:
       'Craik & Lockhart nehmen an, dass Inhalte umso besser behalten werden, je tiefer, also bedeutungshaltiger, sie verarbeitet werden. Craik & Tulving stellten zu Wörtern Fragen zur Schreibweise, zum Reim oder zur Bedeutung und testeten danach unangekündigt. Wörter mit Bedeutungsfragen wurden am besten erinnert. Kritisiert wird, dass die Theorie zirkulär ist, weil Tiefe oft erst über das Behalten bestimmt wird.',
   },
+  {
+    id: 'x-enkodierspezifitaet',
+    ch: 'gedaechtnis',
+    q: 'Erkläre die Enkodierspezifität mit Godden & Baddeley (1975) und grenze zustandsabhängiges Lernen und Stimmungskongruenz davon ab.',
+    points: [
+      'Der **Lernkontext wird mitgespeichert** und dient beim Abruf als Hinweis',
+      'Godden & Baddeley: **gekreuztes Muster** (Interaktion) – die **Passung** von Lern- und Abrufort zählt, nicht der Ort',
+      'Eich & Metcalfe: dasselbe für den **inneren Zustand** (Stimmung) → zustandsabhängiges Lernen',
+      '**Stimmungskongruenz:** Inhalt passt zur aktuellen Stimmung, egal in welcher Stimmung gelernt wurde',
+    ],
+    model:
+      'Nach dem Prinzip der Enkodierspezifität wird der Kontext beim Lernen mitgespeichert und hilft später als Abrufhinweis. Godden & Baddeley liessen Taucher an Land oder unter Wasser lernen und abrufen: Am besten erinnerten sie jeweils dort, wo sie gelernt hatten. Das gekreuzte Muster zeigt, dass die Passung zählt und nicht der Ort selbst. Eich & Metcalfe fanden dasselbe für die Stimmung, das nennt man zustandsabhängiges Lernen. Davon zu unterscheiden ist die Stimmungskongruenz, bei der Inhalte erinnert werden, die zur aktuellen Stimmung passen.',
+    hint: 'Was würde ein reiner Ortseffekt im Diagramm zeigen?',
+  },
+  {
+    id: 'x-arbeitsgedaechtnis',
+    ch: 'gedaechtnis',
+    q: 'Erkläre, warum Baddeley & Hitch (1974) das einheitliche KZG durch ein Arbeitsgedächtnis ersetzten, und beschreibe dessen drei Komponenten mit je einem Beleg.',
+    points: [
+      'Mehrspeichermodell: **ein** begrenztes KZG → voller Speicher müsste das Denken blockieren',
+      'Mehrfachtätigkeitsaufgabe: Denken nur **etwas langsamer**, **nicht fehlerhafter** → mehrere Komponenten',
+      '**Phonologische Schleife** (≈ 1,5–2 s): Wortlängeneffekt, Ähnlichkeitseffekt, Popcorn-Studie',
+      '**Visuell-räumlicher Notizblock** (≈ 4 Objekte): Luck & Vogel',
+      '**Zentrale Exekutive** steuert: Inhibition (Stroop), Shifting, Updating',
+    ],
+    model:
+      'Im Mehrspeichermodell ist das KZG ein einziger begrenzter Speicher. Baddeley & Hitch liessen Personen bis zu acht Zahlen behalten und gleichzeitig logische Sätze prüfen. Das Denken wurde nur etwas langsamer und nicht fehlerhafter, also kann es keinen einzigen vollen Speicher geben. Sie nahmen darum ein Arbeitsgedächtnis an: Die phonologische Schleife hält sprachliches Material, was der Wortlängeneffekt zeigt. Der visuell-räumliche Notizblock hält Bilder, laut Luck & Vogel etwa vier Objekte. Die zentrale Exekutive steuert beide, etwa beim Hemmen des Lesens im Stroop-Test.',
+    hint: 'Was hätte passieren müssen, wenn es nur einen KZG-Speicher gäbe?',
+  },
+  {
+    id: 'x-interferenz',
+    ch: 'gedaechtnis',
+    q: 'Erkläre proaktive und retroaktive Interferenz und je eine Studie, die sie belegt. Wo stösst die Interferenztheorie an Grenzen?',
+    points: [
+      '**Proaktiv:** Altes stört Neues; im Design wird die **zweite Liste (A-C)** getestet',
+      '**Retroaktiv:** Neues stört Altes; getestet wird die **erste Liste (A-B)**',
+      '**Jenkins & Dallenbach:** nach Schlaf weniger Vergessen bei gleicher Zeit → retroaktive Interferenz statt reinem Zerfall',
+      '**Wickens et al.:** PI baut sich auf, Kategorienwechsel befreit → bedeutungsabhängig',
+      '**Bradshaw & Anderson:** begründende Zusatzfakten helfen (Redundanz) → nicht jede Zusatzinfo stört',
+    ],
+    model:
+      'Bei proaktiver Interferenz stört früher Gelerntes den Abruf von Neuem, bei retroaktiver stört später Gelerntes das Alte. Jenkins & Dallenbach zeigten, dass nach Schlaf bei gleicher Zeit weniger vergessen wird als im Wachzustand, was für retroaktive Interferenz spricht. Wickens und Kollegen zeigten, dass sich proaktive Interferenz über Durchgänge mit derselben Kategorie aufbaut und beim Wechsel zu einer unähnlichen Kategorie löst. Bradshaw & Anderson schränken die Theorie ein: Zusatzfakten, die einen Fakt begründen, stören nicht, sondern helfen beim Erinnern.',
+  },
 ];

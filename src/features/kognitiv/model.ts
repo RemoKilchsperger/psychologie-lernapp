@@ -1,5 +1,5 @@
 /**
- * Datenmodell des Lernmoduls Kognitive Psychologie (Vorlesungen 1–5: Aufmerksamkeit Teil 1–4, Gedächtnis Teil 1; HS 2026).
+ * Datenmodell des Lernmoduls Kognitive Psychologie (Vorlesungen 1–5: Aufmerksamkeit Teil 1–4, Gedächtnis Teil 1–2; HS 2026).
  * Ein Kapitel entspricht einem Kapitel der Zusammenfassung, besteht aus Abschnitten,
  * und jeder Abschnitt aus einer Folge von Inhaltsblöcken.
  *
@@ -60,7 +60,17 @@ export type FigureKey =
   | 'chase-simon'
   | 'serielle-position'
   | 'ebbinghaus'
-  | 'craik-tulving';
+  | 'craik-tulving'
+  | 'godden-baddeley'
+  | 'eich-metcalfe'
+  | 'baddeley-hitch'
+  | 'arbeitsgedaechtnis'
+  | 'luck-vogel'
+  | 'popcorn'
+  | 'vergessenskurve'
+  | 'interferenz-richtung'
+  | 'jenkins-dallenbach'
+  | 'wickens';
 
 export type WidgetId =
   | 'interpretiert'

@@ -564,7 +564,7 @@ export const quizLevin: QuizQuestion[] = [
   },
   {
     id: 'lv-g7', ch: 'gedaechtnis', oldExam: true,
-    q: 'Wer im Kino Popcorn isst, wird von der Werbung für unbekannte Marken weniger beeinflusst. Welche Erklärung liefern Topolinski et al. (2014)?',
+    q: 'Wer im Kino Popcorn isst, wird von der Werbung für unbekannte Marken weniger beeinflusst. Welche Erklärung liefern Topolinski et al. (2013)?',
     options: [
       'Kauen stört das innere Wiederholen der Namen.',
       'Popcorn lenkt die visuelle Aufmerksamkeit von der Leinwand ab.',
